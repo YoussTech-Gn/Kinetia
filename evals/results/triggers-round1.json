@@ -1,0 +1,253 @@
+{
+  "label": "round1",
+  "model": "sonnet",
+  "runs": 3,
+  "date": "2026-12-03T20:25:22.119Z",
+  "description": "Designs, implements, and verifies interface motion for websites and web apps (CSS, Tailwind v4, React, Next.js, Motion, GSAP) and React Native or Expo apps (Reanimated 4, Gesture Handler). Use when adding, tuning, debugging, or reviewing animations, transitions, springs, gestures, scroll effects, or reduced-motion and RTL motion behavior, including deciding that no animation is better. Not for visual redesigns, design systems, or layouts with no motion question (use Provenia), and not for full UX or accessibility audits (use Lumeni).",
+  "descriptionChars": 539,
+  "train": 1,
+  "validation": 1,
+  "siblingLeaks": [],
+  "rows": [
+    {
+      "id": "t01",
+      "split": "train",
+      "expect": "trigger",
+      "owner": "kinetia",
+      "answers": [
+        "kinetia",
+        "kinetia",
+        "kinetia"
+      ],
+      "pass": true
+    },
+    {
+      "id": "t02",
+      "split": "train",
+      "expect": "trigger",
+      "owner": "kinetia",
+      "answers": [
+        "kinetia",
+        "kinetia",
+        "kinetia"
+      ],
+      "pass": true
+    },
+    {
+      "id": "t03",
+      "split": "train",
+      "expect": "trigger",
+      "owner": "kinetia",
+      "answers": [
+        "kinetia",
+        "kinetia",
+        "kinetia"
+      ],
+      "pass": true
+    },
+    {
+      "id": "t04",
+      "split": "train",
+      "expect": "trigger",
+      "owner": "kinetia",
+      "answers": [
+        "kinetia",
+        "kinetia",
+        "kinetia"
+      ],
+      "pass": true
+    },
+    {
+      "id": "t05",
+      "split": "train",
+      "expect": "trigger",
+      "owner": "kinetia",
+      "answers": [
+        "kinetia",
+        "kinetia",
+        "kinetia"
+      ],
+      "pass": true
+    },
+    {
+      "id": "t06",
+      "split": "train",
+      "expect": "trigger",
+      "owner": "kinetia",
+      "answers": [
+        "kinetia",
+        "kinetia",
+        "kinetia"
+      ],
+      "pass": true
+    },
+    {
+      "id": "t07",
+      "split": "validation",
+      "expect": "trigger",
+      "owner": "kinetia",
+      "answers": [
+        "kinetia",
+        "kinetia",
+        "kinetia"
+      ],
+      "pass": true
+    },
+    {
+      "id": "t08",
+      "split": "validation",
+      "expect": "trigger",
+      "owner": "kinetia",
+      "answers": [
+        "kinetia",
+        "kinetia",
+        "kinetia"
+      ],
+      "pass": true
+    },
+    {
+      "id": "t09",
+      "split": "validation",
+      "expect": "trigger",
+      "owner": "kinetia",
+      "answers": [
+        "kinetia",
+        "kinetia",
+        "kinetia"
+      ],
+      "pass": true
+    },
+    {
+      "id": "t10",
+      "split": "validation",
+      "expect": "trigger",
+      "owner": "kinetia",
+      "answers": [
+        "kinetia",
+        "kinetia",
+        "kinetia"
+      ],
+      "pass": true
+    },
+    {
+      "id": "n11",
+      "split": "train",
+      "expect": "no_trigger",
+      "owner": "provenia",
+      "answers": [
+        "provenia",
+        "provenia",
+        "provenia"
+      ],
+      "pass": true
+    },
+    {
+      "id": "n12",
+      "split": "train",
+      "expect": "no_trigger",
+      "owner": "provenia",
+      "answers": [
+        "provenia",
+        "provenia",
+        "provenia"
+      ],
+      "pass": true
+    },
+    {
+      "id": "n13",
+      "split": "train",
+      "expect": "no_trigger",
+      "owner": "provenia",
+      "answers": [
+        "provenia",
+        "provenia",
+        "provenia"
+      ],
+      "pass": true
+    },
+    {
+      "id": "n14",
+      "split": "validation",
+      "expect": "no_trigger",
+      "owner": "lumeni",
+      "answers": [
+        "lumeni",
+        "lumeni",
+        "lumeni"
+      ],
+      "pass": true
+    },
+    {
+      "id": "n15",
+      "split": "validation",
+      "expect": "no_trigger",
+      "owner": "lumeni",
+      "answers": [
+        "lumeni",
+        "lumeni",
+        "lumeni"
+      ],
+      "pass": true
+    },
+    {
+      "id": "n16",
+      "split": "train",
+      "expect": "no_trigger",
+      "owner": "none",
+      "answers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "pass": true
+    },
+    {
+      "id": "n17",
+      "split": "train",
+      "expect": "no_trigger",
+      "owner": "none",
+      "answers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "pass": true
+    },
+    {
+      "id": "n18",
+      "split": "train",
+      "expect": "no_trigger",
+      "owner": "none",
+      "answers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "pass": true
+    },
+    {
+      "id": "n19",
+      "split": "validation",
+      "expect": "no_trigger",
+      "owner": "none",
+      "answers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "pass": true
+    },
+    {
+      "id": "n20",
+      "split": "validation",
+      "expect": "no_trigger",
+      "owner": "none",
+      "answers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "pass": true
+    }
+  ]
+}

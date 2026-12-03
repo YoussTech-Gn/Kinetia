@@ -6,13 +6,13 @@ Last updated: 2026-12-03 · Version in SKILL.md: 0.1.0 · Branch: `main`, remote
 
 ## Next step
 
-**Plan day 4: write `skills/kinetia/SKILL.md`** (PLAN.md section 3 "SKILL.md: 7 sections" and section 5 "final rules"), then tune the description.
+**Plan day 5: `references/sources.md`, `references/physics.md`, `references/spec-record.md`** (PLAN.md section 3 "reference files" and section 8 day 5).
 
-1. Replace the scaffold body of `skills/kinetia/SKILL.md` with the seven sections from PLAN.md section 3, inside the word budgets (total ≤ 1,200 words; `check_repo.mjs` enforces it). Section 5 of the skill = the 3 hard bans + 3 defaults from PLAN.md section 5, plus the rule "never hide an element with transform alone". Link only to files that exist or that you create the same day; `check_repo.mjs` fails on broken links. Disney principles and formulas stay out of SKILL.md.
-2. Decide D-12 (trigger harness) and write `evals/run_triggers.mjs`. Tune the `description` for up to 5 rounds on the `train` split only; pick the best round by `validation` score, not the last one.
-3. End-of-day check: body ≤ 1,200 words and ≥ 90 % on validation with zero activations on Provenia/Lumeni prompts. Record the score per round in `evals/results/README.md`.
-
-Before day 4, the maintainer should ideally answer D-01 (press 90 ms) and D-04 (create the GitHub repo); neither blocks day 4.
+1. `sources.md`: a table `| K01 | Title | URL | Checked YYYY-MM-DD |`. Re-open every source before listing it (the analysis's claims table in ANALYSIS.md lists the starting set) and record today's date. `check_repo.mjs` fails on an undefined, unused or undated ID.
+2. `physics.md`: pivot rule, ζ table (0.5 / 0.7 / 0.8 / 1.0 with overshoot), stagger formula, frame budgets 16.67 / 11.11 / 8.33 ms. Cite sources as `[K..]`.
+3. `spec-record.md`: the template from PLAN.md section 3 plus the complete save-button example (four states, double press, failed save).
+4. In `SKILL.md`, turn the backticked paths `references/physics.md` and `references/spec-record.md` into Markdown links once the files exist (days 6 and 7 do the same for `web.md`, `mobile.md`, `diagnose.md`). Keep the body ≤ 1,200 words.
+5. End-of-day check: `node tools/check_repo.mjs` prints `ok` (every K.. used and defined). Update this file, CHANGELOG, commit `Day 5: ...`, push.
 
 ## Days
 
@@ -21,8 +21,8 @@ Before day 4, the maintainer should ideally answer D-01 (press 90 ms) and D-04 (
 | 0 Contract | 1 | Repo skeleton, `docs/CONTRACT.md`, `motion-tokens.css/.ts`, Provenia PR | **DONE** (GitHub repo and Provenia PR left to the maintainer, D-04) | PASS: `node tools/check_contract.mjs --provenia <Provenia@ceeea2e>/skills/provenia/SKILL.md` → `ok: curves verbatim and durations inside Provenia C2 bands`. Negative test with press 70 ms fails as expected. Patch ready: `docs/upstream/provenia-c2-kinetia.patch`. |
 | 1 Evals first | 2 | `evals/triggers.json`, five tasks, baseline without the skill | **DONE** (Q1, Q2 scored later) | See [evals/tasks/baseline/README.md](../evals/tasks/baseline/README.md). Q1/Q2 are `PENDING_TOOL` until days 8 and 10 and must then be scored for the baseline too. |
 | 2 Structure | 3 | `check_repo.mjs`, `ci.yml`, README, AGENTS.md, CHANGELOG 0.1.0, LICENSE | **DONE** | PASS: `node tools/check_repo.mjs` → `ok`; GitHub Actions run 47195074430 on `main` green (2026-12-03). CI steps for days 8 to 10 are already in `ci.yml`, gated on their files. |
-| 2 Structure | 4 | SKILL.md seven sections + description tuning | NEXT | |
-| 3 References | 5 | `sources.md`, `physics.md`, `spec-record.md` | TODO | |
+| 2 Structure | 4 | SKILL.md seven sections + description tuning | **DONE** | PASS: SKILL.md body 831 words (≤ 1,200, `check_repo.mjs`); trigger round1 12/12 train, 8/8 validation, no Kinetia on Provenia/Lumeni prompts ([results](../evals/results/README.md)). |
+| 3 References | 5 | `sources.md`, `physics.md`, `spec-record.md` | NEXT | |
 | 3 References | 6 | `web.md` (test every CSS pattern in Chromium, Firefox, WebKit; Tailwind v4 syntax on a real project) | TODO | |
 | 3 References | 7 | `mobile.md`, `diagnose.md`, try `motion-tokens.ts` in a real Expo app | TODO | |
 | 4 Tools | 8 | Fixtures + `stylelint-kinetia.config.mjs` + `tools/run_fixture_checks.mjs` (D-07, D-09) | TODO | |
@@ -45,4 +45,5 @@ node tools/check_repo.mjs
 node tools/check_contract.mjs --provenia <path>/skills/provenia/SKILL.md
 node evals/run_tasks.mjs --mode baseline [--only 02-drawer] [--model sonnet]
 node evals/run_tasks.mjs --mode with-skill
+node evals/run_triggers.mjs --split all --runs 3 --label <round> [--description-file candidate.txt]
 ```

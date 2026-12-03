@@ -8,4 +8,91 @@ metadata:
 
 # Kinetia
 
-Status: scaffold. The seven sections (discover, decide, specify, implement, rules, prove) are written on plan day 4; see `docs/PLAN.md` section 3 in the repository. Until then, use [the token contract](references/tokens.md) only.
+Decide whether something should move, build that motion with the project's own tools, and prove it survives interruption, reduced motion and right-to-left layouts. "No motion" is a valid, often better, result.
+
+## 1. Discover
+
+Before writing any motion code, read the project:
+
+- `package.json` (web) or `app.json` / `app.config.*` (Expo). Web or React Native? Which versions?
+- Web: Tailwind (v3 or v4)? `motion` / `framer-motion`? `gsap`? Next.js? Plain CSS only?
+- Expo: SDK version, `react-native-reanimated` major, `react-native-gesture-handler`, `react-native-worklets`.
+- Existing motion tokens (`--motion-*`, Provenia tokens, a design system)? Reuse them.
+- Is the product shipped in an RTL language (`dir="rtl"`, `I18nManager`)?
+
+Then open only the references the task needs: [tokens.md](references/tokens.md) always; `references/web.md` for web, `references/mobile.md` for Expo / React Native; `references/physics.md` for springs, pivots and stagger; `references/diagnose.md` when motion already exists and feels wrong. Never add a new animation library without the user's permission; use what is installed.
+
+## 2. Decide
+
+Answer three questions for each candidate motion:
+
+1. **How often does it happen?** Typing, keyboard navigation and other constant actions get no motion or ≤ 150 ms.
+2. **What spatial relationship would be lost without motion?** Where it came from, where it went, what it belongs to. If nothing, do not animate.
+3. **Is an instant change clearer?** If yes, do not animate.
+
+If motion stays, it must honor four principles:
+
+- **Origin:** it grows from, or travels to, the element that caused it (a menu from its button edge, also when flipped).
+- **Continuity:** the element is the same object from start to end; no cross-fading two copies when one can move.
+- **Momentum:** gestures keep the finger's velocity on release.
+- **Interruptibility:** any motion can be reversed mid-way from its current position. Prefer transitions and springs over paired `@keyframes`.
+
+The decision is `animate`, `still` or `reduce`. Write it down.
+
+## 3. Specify
+
+Before code, fill one Motion Spec Record per motion (template and a full example: `references/spec-record.md`):
+
+```text
+Motion: <name>            Decision: animate | still | reduce
+Trigger: <action>  Frequency: <rare | often | constant>
+From → To: <first state> → <last state>   Pivot: <origin>
+Timing: <token> + <ease token | spring preset>
+Interrupt: <what happens if the user reverses mid-way>
+Reduced: <still alternative or crossfade>   Direction: <mirrors in RTL? yes/no + why>
+Verified: lint=<..> probe=<..> rtl=<..> reduced=<..>  (VERIFIED | PARTIAL | NOT_TESTED)
+```
+
+Show the records to the user with the code.
+
+## 4. Implement
+
+- Use the token names from [tokens.md](references/tokens.md); copy `assets/motion-tokens.css` or `assets/motion-tokens.ts` if the project has none. Do not invent new numbers.
+- Use the library already in the project. Pick the lightest tool that meets the need:
+
+| Need | Web | Expo / React Native |
+|---|---|---|
+| State change, hover, open/close | CSS `transition` (with `@starting-style` for entry) | Reanimated CSS transitions |
+| Enter/exit of mounted elements in React | Motion (`LazyMotion` + `m`) if installed, else CSS | Reanimated layout animations |
+| Imperative sequence, timeline | WAAPI, or GSAP if installed | `withSequence`, `withDelay` |
+| Scroll-linked | `animation-timeline` inside `@supports` | Reanimated `useScrollOffset` |
+| Gesture with release velocity | Motion drag, or Pointer Events + WAAPI | Gesture Handler + `withSpring` |
+
+- Reduced motion: remove travel, keep meaning. CSS: multiply distances by `--motion-travel`. Motion and Reanimated: `useReducedMotion()`. GSAP: `gsap.matchMedia()`.
+- Horizontal motion multiplies by `--motion-dir` (web) or `motionDir` (React Native).
+- Non-Baseline CSS goes inside `@supports` with a fallback that still opens and closes cleanly.
+
+## 5. Rules
+
+**Hard bans (no exceptions):**
+
+1. No `transition: all`, `transition-property: all`, or Tailwind `transition-all`.
+2. Nothing stays hidden or unreachable under reduced motion, and nothing closed becomes visible because of it. Never hide a closed element with a transform alone: also set `opacity` and `visibility`.
+3. No horizontal motion without an RTL mirror (`--motion-dir` or `I18nManager.isRTL`), except what Provenia exempts: logos, maps, media controls.
+
+**Defaults (allowed to break, with a reason written in the Spec Record):**
+
+1. Total stagger ≤ 500 ms: `gap ≤ (500 − item duration) ÷ (count − 1)`.
+2. Animate `transform` and `opacity`. For height, use `grid-template-rows: 0fr → 1fr`, or `interpolate-size` inside `@supports`.
+3. Repeated actions (typing, keyboard navigation) get ≤ 150 ms or no motion.
+
+## 6. Prove
+
+Run what the session allows, in this order, and report each result:
+
+1. **Lint:** `npx stylelint --config <kinetia>/assets/stylelint-kinetia.config.mjs "<changed css>"`.
+2. **Probe (web):** `node <kinetia>/scripts/interrupt_probe.mjs --url <page> --trigger <sel> --target <sel> [--close <sel>] --rtl`. It checks reduced motion, anti-teleport on reversal at 80 ms, and RTL direction. It needs Playwright; if missing, ask before installing.
+3. **Trace (optional):** `playwright-cli` or `chrome-devtools-mcp` for a performance trace when smoothness is in doubt.
+4. **Mobile:** walk the emulator checklist in `references/mobile.md` (fast tap, drag and release, interrupt, double tap, reduce motion, RTL, rotation, screen recording).
+
+Write each motion's status: `VERIFIED` (executed and rendered check passed), `PARTIAL` (at least one executed check), or `NOT_TESTED` (code read only). Name every check that did not run and why. Never claim a motion is verified without a real run.

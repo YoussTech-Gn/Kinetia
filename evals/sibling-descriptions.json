@@ -1,0 +1,5 @@
+{
+  "_source": "Copied 2026-12-03 from Provenia@ceeea2e skills/provenia/SKILL.md and Lumeni@f09cc8f SKILL.md. Refresh when they change.",
+  "provenia": "Study visual references, extract their design language, synthesize one original product identity, and build and inspect the result. Use for reference-led UI design, redesign, design systems, and front-end prototypes. Preserve product behavior, trace design choices, and report verification honestly. Do not use for backend or logic changes, copy-only edits, or bug fixes that involve no visual design decision.",
+  "lumeni": "Review the UX, UI and accessibility of an existing web or mobile product, screen or user journey. Use for a scoped critique, usability walkthrough, visual review or same-task benchmark based on supplied screens, recordings, code or a running product. Not for building or redesigning a UI, and not a legal or WCAG conformance certification."
+}

@@ -4,6 +4,9 @@ Versions follow [Semantic Versioning](https://semver.org/): a change to the skil
 
 ## [Unreleased]
 
+### Added
+- Day 4: `SKILL.md` body (discover, decide, specify, implement, rules, prove; 831 words) and the trigger runner `evals/run_triggers.mjs` with `evals/sibling-descriptions.json`. Round 1 of the plan's description: 12/12 train, 8/8 validation.
+
 ## 0.1.0
 
 Scaffold (plan phases 0 to 2, days 1 to 3). Not a usable skill yet.
