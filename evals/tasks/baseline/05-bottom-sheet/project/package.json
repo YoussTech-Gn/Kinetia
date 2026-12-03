@@ -1,0 +1,14 @@
+{
+  "name": "task-bottom-sheet",
+  "private": true,
+  "main": "expo/AppEntry.js",
+  "scripts": { "start": "expo start" },
+  "dependencies": {
+    "expo": "~58.1.1",
+    "react": "19.3.1",
+    "react-native": "0.88.1",
+    "react-native-gesture-handler": "~3.5.1",
+    "react-native-reanimated": "~4.8.0",
+    "react-native-worklets": "~0.14.1"
+  }
+}

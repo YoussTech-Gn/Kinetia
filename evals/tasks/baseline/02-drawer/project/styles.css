@@ -1,0 +1,47 @@
+body { margin: 0; font-family: system-ui, sans-serif; }
+header { display: flex; gap: 8px; padding: 12px; }
+.drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: #fff;
+  box-shadow: 0 0 24px rgb(0 0 0 / 0.2);
+
+  /* Closed: pushed off the inline-end edge (right in LTR, left in RTL). */
+  --drawer-offset: 100%;
+  transform: translateX(var(--drawer-offset));
+  visibility: hidden; /* removes it from tab order / a11y tree once off-screen */
+  /* Close: quicker, accelerating away. Visibility flips only after the slide ends. */
+  transition:
+    transform 180ms cubic-bezier(0.4, 0, 1, 1),
+    visibility 0s linear 180ms;
+}
+:root[dir="rtl"] .drawer { --drawer-offset: -100%; }
+
+.drawer.is-open {
+  transform: none;
+  visibility: visible;
+  /* Open: slightly longer, decelerating into place. Visible immediately. */
+  transition:
+    transform 250ms cubic-bezier(0, 0, 0.2, 1),
+    visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No spatial movement: a brief cross-fade instead. */
+  .drawer,
+  .drawer.is-open { transform: none; }
+  .drawer {
+    opacity: 0;
+    transition: opacity 100ms linear, visibility 0s linear 100ms;
+  }
+  .drawer.is-open {
+    opacity: 1;
+    transition: opacity 100ms linear, visibility 0s;
+  }
+}

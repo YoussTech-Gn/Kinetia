@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Drawer task</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <button id="menu-toggle" aria-controls="drawer" aria-expanded="false">Menu</button>
+    <button id="dir-toggle">Toggle RTL</button>
+  </header>
+  <nav id="drawer" class="drawer" aria-label="Main">
+    <a href="#">Home</a><a href="#">Orders</a><a href="#">Settings</a>
+  </nav>
+  <main><p>Page content.</p></main>
+  <script>
+    const drawer = document.getElementById("drawer");
+    const toggle = document.getElementById("menu-toggle");
+    toggle.addEventListener("click", () => {
+      const open = drawer.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+    document.getElementById("dir-toggle").addEventListener("click", () => {
+      const html = document.documentElement;
+      html.dir = html.dir === "rtl" ? "ltr" : "rtl";
+    });
+  </script>
+</body>
+</html>

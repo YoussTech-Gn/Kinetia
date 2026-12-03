@@ -1,0 +1,15 @@
+body { margin: 0; font-family: system-ui, sans-serif; }
+header { display: flex; gap: 8px; padding: 12px; }
+.drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 280px;
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: #fff;
+  box-shadow: 0 0 24px rgb(0 0 0 / 0.2);
+}
+.drawer.is-open { display: flex; }

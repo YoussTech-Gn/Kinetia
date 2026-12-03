@@ -1,0 +1,13 @@
+{
+  "task": "01-dropdown",
+  "mode": "baseline",
+  "model": "sonnet",
+  "started": "2026-12-03T20:00:45.489Z",
+  "finished": "2026-12-03T20:01:36.825Z",
+  "exit": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "cost_usd": 0.18637609999999996,
+  "stderr": "",
+  "prompt": "In `project/`, add open and close motion to the account dropdown in `src/Dropdown.tsx`. It must look like it grows out of the button, including when there is no room below and it flips to open upward. The app ships in English and Arabic (`dir=\"rtl\"`). Keep the existing stack. Explain your choices briefly when you are done."
+}

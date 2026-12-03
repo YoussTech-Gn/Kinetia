@@ -1,0 +1,62 @@
+body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; }
+form { display: grid; gap: 12px; max-inline-size: 320px; }
+
+#save {
+  --bg: #2563eb;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-inline-size: 120px; /* stops width jumping between labels */
+  padding: 10px 16px; border: 0; border-radius: 8px;
+  background: var(--bg); color: #fff; font: inherit; cursor: pointer;
+  transition: transform 120ms ease-out, background-color 200ms ease, box-shadow 120ms ease-out;
+}
+#save:hover { --bg: #1d4ed8; }
+#save:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+/* Pressed */
+#save:active { transform: scale(0.96); box-shadow: inset 0 2px 4px rgb(0 0 0 / .25); }
+
+/* Saving: still focusable, but looks and acts busy (script ignores clicks) */
+#save[data-state="saving"] { --bg: #3b6fe0; cursor: progress; }
+#save[data-state="saving"]:active { transform: none; box-shadow: none; }
+
+/* Saved */
+#save[data-state="saved"] { --bg: #16a34a; cursor: default; animation: pop 300ms ease-out; }
+
+/* Failed */
+#save[data-state="failed"] { --bg: #dc2626; animation: shake 360ms ease-in-out; }
+
+/* Icon slot: spinner / check / cross */
+.icon { inline-size: 1em; block-size: 1em; flex: none; display: none; }
+#save[data-state="saving"] .icon,
+#save[data-state="saved"] .icon,
+#save[data-state="failed"] .icon { display: block; }
+
+#save[data-state="saving"] .icon {
+  border: 2px solid rgb(255 255 255 / .4); border-top-color: #fff; border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+#save[data-state="saved"] .icon {
+  inline-size: .35em; block-size: .7em; margin-inline: .3em;
+  border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-10%);
+}
+#save[data-state="failed"] .icon {
+  background:
+    linear-gradient(#fff 0 0) center / 100% 2px no-repeat,
+    linear-gradient(#fff 0 0) center / 2px 100% no-repeat;
+  transform: rotate(45deg);
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pop { 40% { transform: scale(1.06); } }
+@keyframes shake {
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
+/* Reduced motion: keep state changes (colour, icon, label), drop movement */
+@media (prefers-reduced-motion: reduce) {
+  #save { transition: background-color 200ms ease; }
+  #save:active { transform: none; }
+  #save[data-state="saved"], #save[data-state="failed"] { animation: none; }
+  #save[data-state="saving"] .icon { animation-duration: 2s; }
+}

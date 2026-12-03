@@ -1,0 +1,47 @@
+body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+
+.toasts {
+  position: fixed; inset-block-end: 16px; inset-inline-end: 16px;
+  margin: 0; padding: 0; list-style: none;
+  display: flex; flex-direction: column;
+}
+
+/* The <li> is a height wrapper: it animates 0fr -> 1fr so siblings slide
+   into place instead of jumping when a toast arrives or leaves. */
+.toast-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 220ms cubic-bezier(.2, .8, .2, 1),
+    opacity 180ms ease-out;
+}
+.toast-wrap > .toast-clip { overflow: hidden; min-block-size: 0; padding-block-end: 8px; }
+
+.toast {
+  padding: 10px 14px; border-radius: 8px; background: #1f2937; color: #fff; min-inline-size: 220px;
+  transform: translateX(24px);
+  transition: transform 220ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.toast-wrap.is-in { grid-template-rows: 1fr; opacity: 1; }
+.toast-wrap.is-in .toast { transform: none; }
+
+/* Exit is shorter and uses ease-in: leaving should feel quicker than arriving. */
+.toast-wrap.is-out {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 180ms ease-in,
+    opacity 140ms ease-in;
+}
+.toast-wrap.is-out .toast {
+  transform: translateX(16px);
+  transition: transform 160ms ease-in;
+}
+
+/* Reduced motion: keep a plain fade, drop the sliding and the height collapse. */
+@media (prefers-reduced-motion: reduce) {
+  .toast-wrap, .toast-wrap.is-out { transition: opacity 120ms linear; grid-template-rows: 1fr; }
+  .toast, .toast-wrap.is-out .toast { transform: none; transition: none; }
+}

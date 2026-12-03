@@ -1,0 +1,13 @@
+{
+  "task": "04-save-button",
+  "mode": "baseline",
+  "model": "sonnet",
+  "started": "2026-12-03T20:02:31.441Z",
+  "finished": "2026-12-03T20:03:03.359Z",
+  "exit": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "cost_usd": 0.15694090000000002,
+  "stderr": "",
+  "prompt": "In `project/`, give the Save button feedback motion for pressed, saving, saved and failed. Users often double-click it, and the save fails about one time in three (see `save()`). Keep it plain HTML, CSS and JS. Explain your choices briefly when you are done."
+}
