@@ -1,0 +1,6 @@
+node_modules/
+*.log
+result.json
+evidence.json
+.promptfoo/
+evals/results/raw/

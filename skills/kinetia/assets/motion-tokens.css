@@ -1,0 +1,40 @@
+/*
+ * Kinetia motion tokens (web). Copy into the user's project; do not invent new numbers.
+ * Values follow Provenia SKILL.md section C2 (curves verbatim, durations inside its bands).
+ * Contract and sources: docs/CONTRACT.md in the Kinetia repository.
+ * Parity: every number here must equal assets/motion-tokens.ts (checked by tools/check_repo.mjs).
+ */
+:root {
+  --motion-duration-press: 90ms;   /* Provenia micro-feedback 80–150 */
+  --motion-duration-fast: 150ms;
+  --motion-duration-base: 240ms;   /* Provenia small transitions 180–260 */
+  --motion-duration-slow: 380ms;   /* Provenia sheets/screens 300–450 */
+  --motion-stagger-step: 30ms;     /* Provenia sibling offsets 30–60 */
+  --motion-stagger-cap: 500ms;     /* budget, not a ban */
+  --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --motion-travel: 1;              /* 0 under reduced motion: no travel, the fade stays */
+  --motion-dir: 1;
+}
+[dir="rtl"] { --motion-dir: -1; }
+[dir="ltr"] { --motion-dir: 1; }   /* fixes an ltr island inside an rtl page */
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-travel: 0; --motion-stagger-step: 0ms; }
+}
+
+/* Usage example: a drawer that enters from the inline-end edge. */
+.drawer {
+  transform: translateX(calc(100% * var(--motion-dir) * var(--motion-travel)));
+  opacity: 0;
+  visibility: hidden;   /* required: never hide a closed element with transform alone */
+  transition: transform var(--motion-duration-slow) var(--motion-ease-out),
+              opacity var(--motion-duration-fast) linear,
+              visibility 0s linear var(--motion-duration-slow);
+}
+.drawer.is-open {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
