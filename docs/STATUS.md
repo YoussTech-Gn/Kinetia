@@ -2,7 +2,7 @@
 
 Single place that says where the build is. Update it at the end of every plan day (see [AGENTS.md](../AGENTS.md)). Days and checks come from [PLAN.md](PLAN.md) section 8.
 
-Last updated: 2026-12-03 · Version in SKILL.md: 0.1.0 · Branch: `main`, remote `origin` = https://github.com/YoussTech-Gn/Kinetia (created 2026-12-03, not pushed yet)
+Last updated: 2026-12-03 · Version in SKILL.md: 0.1.0 · Branch: `main`, remote `origin` = https://github.com/YoussTech-Gn/Kinetia (pushed 2026-12-03)
 
 ## Next step
 
@@ -20,7 +20,7 @@ Before day 4, the maintainer should ideally answer D-01 (press 90 ms) and D-04 (
 |---|---|---|---|---|
 | 0 Contract | 1 | Repo skeleton, `docs/CONTRACT.md`, `motion-tokens.css/.ts`, Provenia PR | **DONE** (GitHub repo and Provenia PR left to the maintainer, D-04) | PASS: `node tools/check_contract.mjs --provenia <Provenia@ceeea2e>/skills/provenia/SKILL.md` → `ok: curves verbatim and durations inside Provenia C2 bands`. Negative test with press 70 ms fails as expected. Patch ready: `docs/upstream/provenia-c2-kinetia.patch`. |
 | 1 Evals first | 2 | `evals/triggers.json`, five tasks, baseline without the skill | **DONE** (Q1, Q2 scored later) | See [evals/tasks/baseline/README.md](../evals/tasks/baseline/README.md). Q1/Q2 are `PENDING_TOOL` until days 8 and 10 and must then be scored for the baseline too. |
-| 2 Structure | 3 | `check_repo.mjs`, `ci.yml`, README, AGENTS.md, CHANGELOG 0.1.0, LICENSE | **DONE locally**; "CI green on GitHub" waits for the repo (D-04) | PASS locally: `node tools/check_repo.mjs` → `ok`. CI steps for days 8 to 10 are already in `ci.yml`, gated on their files. |
+| 2 Structure | 3 | `check_repo.mjs`, `ci.yml`, README, AGENTS.md, CHANGELOG 0.1.0, LICENSE | **DONE** | PASS: `node tools/check_repo.mjs` → `ok`; GitHub Actions run 47195074430 on `main` green (2026-12-03). CI steps for days 8 to 10 are already in `ci.yml`, gated on their files. |
 | 2 Structure | 4 | SKILL.md seven sections + description tuning | NEXT | |
 | 3 References | 5 | `sources.md`, `physics.md`, `spec-record.md` | TODO | |
 | 3 References | 6 | `web.md` (test every CSS pattern in Chromium, Firefox, WebKit; Tailwind v4 syntax on a real project) | TODO | |
@@ -36,7 +36,6 @@ Before day 4, the maintainer should ideally answer D-01 (press 90 ms) and D-04 (
 | Item | Why | Decision |
 |---|---|---|
 | Confirm press 90 ms and Provenia's curves | Plan recommendation, not yet answered | [D-01](DECISIONS.md) |
-| Say "push" so `main` goes to the new public repo | Needed for "CI green on GitHub" (day 3); pushing to a public repo needs his explicit yes | [D-04](DECISIONS.md) |
 | Apply `docs/upstream/provenia-c2-kinetia.patch` and open the Provenia PR | Agents may not touch Provenia | [D-04](DECISIONS.md) |
 
 ## Commands that exist today

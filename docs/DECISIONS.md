@@ -21,9 +21,10 @@ From PLAN.md section 2: everything the agent needs is inside `skills/kinetia/`; 
 
 ## D-04 · Kinetia repo on GitHub; Provenia and Lumeni are read-only · ACCEPTED
 
-- The maintainer created `https://github.com/YoussTech-Gn/Kinetia` (public) on 2026-12-03; it is the `origin` remote of `D:\Agents_Docs\Kinetia`, branch `main`. Pushing to it needs the maintainer's explicit go-ahead in the session (the repo is public); tags and releases wait for day 12.
+- The maintainer created `https://github.com/YoussTech-Gn/Kinetia` (public) on 2026-12-03; it is the `origin` remote of `D:\Agents_Docs\Kinetia`, branch `main`. The maintainer approved pushing `main` on 2026-12-03 (first push, CI run 47195074430 green). Agents push finished day commits to `origin main`; tags and releases wait for day 12 and the maintainer's word.
+- Commits use the GitHub no-reply address `242962393+YoussTech-Gn@users.noreply.github.com` (repo-local `git config user.email`); GitHub rejects pushes that expose a private email.
 - Agents must never push to, open PRs on, or edit `YoussTech-Gn/Provenia` or `YoussTech-Gn/lumeni`. The planned PRs are prepared as patches in [docs/upstream/](upstream/README.md); the maintainer applies them.
-- Note: on this machine `gh` is logged in as `MYoussouf`, not `YoussTech-Gn`. Check which account owns the repo before creating it.
+- `gh` on this machine is logged in as `YoussTech-Gn` (checked 2026-12-03 with `gh api user`).
 - Reference copies for reading: `D:\Agents_Docs\Skills\provenia` and `D:\Agents_Docs\Skills\ux-audit` are **older** local clones (the latter is Lumeni under its old name). Read the current upstream with a fresh shallow clone into a temp folder instead (see `docs/STATUS.md`, "Commands").
 
 ## D-05 · Probe JSON keeps Lumeni's real top-level keys · ACCEPTED
