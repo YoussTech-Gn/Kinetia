@@ -1,0 +1,16 @@
+# Changelog
+
+Versions follow [Semantic Versioning](https://semver.org/): a change to the skill's rules, tokens or required outputs is a major or minor bump; wording and reference fixes are patches. The version lives in the `metadata.version` field of `skills/kinetia/SKILL.md` and here; `tools/check_repo.mjs` fails if they disagree. A change to a shared motion number lands in Provenia first (see `docs/CONTRACT.md`).
+
+## [Unreleased]
+
+## 0.1.0
+
+Scaffold (plan phases 0 to 2, days 1 to 3). Not a usable skill yet.
+
+### Added
+- Token contract with Provenia (`docs/CONTRACT.md`): curves `cubic-bezier(0.23, 1, 0.32, 1)` and `cubic-bezier(0.77, 0, 0.175, 1)` from Provenia C2; durations press 90 ms (pending maintainer confirmation), fast 150, base 240, slow 380, stagger step 30, stagger cap 500.
+- `skills/kinetia/assets/motion-tokens.css` (reduced motion via `--motion-travel`, both `[dir]` rules) and `motion-tokens.ts` (`cubicBezier()`, spring presets), plus `references/tokens.md`.
+- Draft Provenia change in `docs/upstream/provenia-c2-kinetia.patch` (not applied).
+- Evals: `evals/triggers.json` (20 prompts, 12 train / 8 validation), five tasks in `evals/tasks/`, the runner `evals/run_tasks.mjs`, and the baseline run without the skill.
+- `tools/check_repo.mjs`, `tools/check_contract.mjs`, GitHub Actions CI, `README.md`, `AGENTS.md`, `CLAUDE.md`, `docs/STATUS.md`, `docs/DECISIONS.md`, a copy of the build plan in `docs/PLAN.md`.

@@ -1,0 +1,62 @@
+# Decisions
+
+Every choice that is not written verbatim in [PLAN.md](PLAN.md) lives here, with its status. An agent must not re-open an `ACCEPTED` decision; it may act on a `PENDING` one only as described in its "If changed" line. Add new decisions at the end with the next number.
+
+Status words: **ACCEPTED** (decided, follow it), **PENDING CONFIRMATION** (we proceed with the recommendation; the maintainer may still change it), **OPEN** (not decided; the plan day that needs it says what to do).
+
+## D-01 · Follow Provenia's curves and use press = 90 ms · PENDING CONFIRMATION
+
+- **What:** Kinetia uses Provenia C2's curves `cubic-bezier(0.23, 1, 0.32, 1)` and `cubic-bezier(0.77, 0, 0.175, 1)` instead of the original spec's `cubic-bezier(0.22, 1, 0.36, 1)`, and `--motion-duration-press: 90ms` instead of the spec's 70 ms.
+- **Why:** 70 ms falls outside Provenia's micro-feedback band (80–150 ms), and two curves for one company means two products that move differently. Recommendation from PLAN.md section 4.
+- **Status:** the maintainer (Youssef) has not answered yet (2026-12-03). The repo is built on the recommendation.
+- **If changed:** change Provenia C2 first (the shared source), then in this order: `skills/kinetia/assets/motion-tokens.css`, `motion-tokens.ts`, `references/tokens.md`, `docs/CONTRACT.md` section 2, a `CHANGELOG.md` line. Then run `node tools/check_contract.mjs --provenia <Provenia SKILL.md>` and `node tools/check_repo.mjs`. Note: a value outside the Provenia band will make `check_contract.mjs` fail on purpose.
+
+## D-02 · The skill is named `kinetia` everywhere · ACCEPTED
+
+The placeholder `motion-craft` from the spec is not used anywhere. Folder `skills/kinetia/`, frontmatter `name: kinetia`, repo `YoussTech-Gn/kinetia`.
+
+## D-03 · Provenia-style layout (`skills/kinetia/`) · ACCEPTED
+
+From PLAN.md section 2: everything the agent needs is inside `skills/kinetia/`; evals, tools, docs and CI stay outside it.
+
+## D-04 · Local only; Provenia and Lumeni are read-only · ACCEPTED (maintainer action pending)
+
+- The repo lives at `D:\Agents_Docs\Kinetia` as a local git repository (branch `main`). The GitHub repo `YoussTech-Gn/kinetia` (plan day 1) is **not** created and nothing is pushed: that is outward-facing and waits for the maintainer.
+- Agents must never push to, open PRs on, or edit `YoussTech-Gn/Provenia` or `YoussTech-Gn/lumeni`. The planned PRs are prepared as patches in [docs/upstream/](upstream/README.md); the maintainer applies them.
+- Note: on this machine `gh` is logged in as `MYoussouf`, not `YoussTech-Gn`. Check which account owns the repo before creating it.
+- Reference copies for reading: `D:\Agents_Docs\Skills\provenia` and `D:\Agents_Docs\Skills\ux-audit` are **older** local clones (the latter is Lumeni under its old name). Read the current upstream with a fresh shallow clone into a temp folder instead (see `docs/STATUS.md`, "Commands").
+
+## D-05 · Probe JSON keeps Lumeni's real top-level keys · ACCEPTED
+
+PLAN.md section 3 says the output has "the same shape as Lumeni `dom_probe.mjs`" and lists `{ tool, version, url, checks, limits }`. Lumeni's actual output (commit `f09cc8f`) is `{ schema_version, tool, generatedAt, target, limits, evidence }`. Kinetia keeps Lumeni's real keys and adds `version` and `checks`: `{ schema_version, tool, version, generatedAt, target, limits, checks: [{ id, status, evidence }] }`. Documented in [CONTRACT.md](CONTRACT.md) section 4.
+
+## D-06 · SKILL.md version stays below 1.0.0 until release · ACCEPTED
+
+The plan's final frontmatter shows `version: "1.0.0"`. Until plan day 12 the version follows the CHANGELOG (`0.1.0` now) because `check_repo.mjs` requires a CHANGELOG entry for the SKILL.md version. Bump to `1.0.0` only on day 12 with the release.
+
+## D-07 · Stylelint major version for day 8 · OPEN
+
+PLAN.md says "drop any plugin that fails with Stylelint 16". On 2026-12-03 `npm view stylelint version` returns **18.2.0**. Day 8 recommendation: test each plugin against the current major (18), pin exact versions in `skills/kinetia/scripts/package.json`, and drop any plugin that fails (the probe remains the guard), exactly as the plan's fallback says. Record the versions actually used in CHANGELOG.
+
+## D-08 · `references/tokens.md` written on day 1 · ACCEPTED
+
+The plan lists `references/tokens.md` in the tree but no day writes it. It was written on day 1 together with the token files, since it is the agent-facing copy of the contract.
+
+## D-09 · Small helper files not named in the plan · ACCEPTED
+
+- `tools/check_contract.mjs`: runs the day 1 acceptance check (curves verbatim, durations inside Provenia bands) against any Provenia `SKILL.md`. Read-only.
+- `evals/run_tasks.mjs`: runs the five tasks in `baseline` or `with-skill` mode with a headless agent, outside the repo.
+- `check_repo.mjs` also checks the shape of `evals/triggers.json` (10/10, 12/8, 5 near-miss) and that every `sources.md` row has a date.
+- `tools/run_fixture_checks.mjs` (to write on day 8): the inverted fixture check CI calls (`--lint`, `--probe`); `ci.yml` already references it.
+
+## D-10 · Versions used in the task projects · ACCEPTED
+
+Checked with `npm view` on 2026-12-03: Expo SDK 58.1.1, React Native 0.88.1, Reanimated 4.8.0, Gesture Handler 3.5.1, Worklets 0.14.1, React 19.3.1, Tailwind 4.3.5, Vite 8.4.1, Motion 14.14.0, GSAP 3.15.1, Playwright 1.65.2. The task projects are not installed (`npm install` was not run); the baseline agent could only read and edit files.
+
+## D-11 · How the Layer 2 runs are executed · ACCEPTED
+
+`node evals/run_tasks.mjs --mode baseline|with-skill`: Claude Code headless (`claude -p`, model `sonnet`), tools limited to Read/Write/Edit/Glob/Grep (no shell, so no installs), project copied to `%TEMP%\kinetia-evals\<mode>\<task>` outside this repo. User-level skills of the machine were present in both modes; the only difference between modes is `.claude/skills/kinetia/` in the project. Day 11 must use the same model and flags as the baseline.
+
+## D-12 · How to measure trigger accuracy on day 4 · OPEN
+
+The plan requires ≥ 90 % on the validation split, 3 runs per prompt, but does not fix the harness. Recommendation: a small runner that shows a fresh headless agent the three descriptions (kinetia, Provenia, Lumeni, copied from their current frontmatter) plus one prompt and asks which skill to load (or none); 20 prompts × 3 runs; a prompt passes at 2 of 3. Tune on `train` only, report on `validation`. Write it as `evals/run_triggers.mjs` and record the model used.
