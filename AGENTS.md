@@ -22,7 +22,7 @@ This file is for **any coding agent** (Claude Code, Codex, Cursor, Gemini CLI, W
 ## Hard limits
 
 - **Never push to, open PRs on, or edit the Provenia or Lumeni repositories** (`YoussTech-Gn/Provenia`, `YoussTech-Gn/lumeni`, or their local clones). Read them only. Prepare their changes as patches in [docs/upstream/](docs/upstream/README.md).
-- Do not create the GitHub repository, push, tag, or publish a release unless the maintainer asks for it in this session. The repo is local (`D:\Agents_Docs\Kinetia`, branch `main`).
+- The repo is `D:\Agents_Docs\Kinetia`, remote `origin` = https://github.com/YoussTech-Gn/Kinetia (public), branch `main`. Push, tag or publish a release only when the maintainer says so in this session.
 - Do not change shared motion numbers here first. They change in Provenia first, then here (see [docs/CONTRACT.md](docs/CONTRACT.md) section 5 and DECISIONS D-01).
 - Do not install packages globally. Tooling dependencies go in `skills/kinetia/scripts/package.json` with exact pinned versions.
 - Do not invent results, metrics, GIFs, testimonials or compatibility claims. A check that did not run is `NOT_TESTED`.

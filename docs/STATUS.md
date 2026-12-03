@@ -2,7 +2,7 @@
 
 Single place that says where the build is. Update it at the end of every plan day (see [AGENTS.md](../AGENTS.md)). Days and checks come from [PLAN.md](PLAN.md) section 8.
 
-Last updated: 2026-12-03 · Version in SKILL.md: 0.1.0 · Branch: `main` (local only, no remote yet)
+Last updated: 2026-12-03 · Version in SKILL.md: 0.1.0 · Branch: `main`, remote `origin` = https://github.com/YoussTech-Gn/Kinetia (created 2026-12-03, not pushed yet)
 
 ## Next step
 
@@ -36,7 +36,7 @@ Before day 4, the maintainer should ideally answer D-01 (press 90 ms) and D-04 (
 | Item | Why | Decision |
 |---|---|---|
 | Confirm press 90 ms and Provenia's curves | Plan recommendation, not yet answered | [D-01](DECISIONS.md) |
-| Create `YoussTech-Gn/kinetia` on GitHub and push `main` | Outward-facing; needed for "CI green on GitHub" (day 3) | [D-04](DECISIONS.md) |
+| Say "push" so `main` goes to the new public repo | Needed for "CI green on GitHub" (day 3); pushing to a public repo needs his explicit yes | [D-04](DECISIONS.md) |
 | Apply `docs/upstream/provenia-c2-kinetia.patch` and open the Provenia PR | Agents may not touch Provenia | [D-04](DECISIONS.md) |
 
 ## Commands that exist today

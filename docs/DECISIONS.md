@@ -19,9 +19,9 @@ The placeholder `motion-craft` from the spec is not used anywhere. Folder `skill
 
 From PLAN.md section 2: everything the agent needs is inside `skills/kinetia/`; evals, tools, docs and CI stay outside it.
 
-## D-04 · Local only; Provenia and Lumeni are read-only · ACCEPTED (maintainer action pending)
+## D-04 · Kinetia repo on GitHub; Provenia and Lumeni are read-only · ACCEPTED
 
-- The repo lives at `D:\Agents_Docs\Kinetia` as a local git repository (branch `main`). The GitHub repo `YoussTech-Gn/kinetia` (plan day 1) is **not** created and nothing is pushed: that is outward-facing and waits for the maintainer.
+- The maintainer created `https://github.com/YoussTech-Gn/Kinetia` (public) on 2026-12-03; it is the `origin` remote of `D:\Agents_Docs\Kinetia`, branch `main`. Pushing to it needs the maintainer's explicit go-ahead in the session (the repo is public); tags and releases wait for day 12.
 - Agents must never push to, open PRs on, or edit `YoussTech-Gn/Provenia` or `YoussTech-Gn/lumeni`. The planned PRs are prepared as patches in [docs/upstream/](upstream/README.md); the maintainer applies them.
 - Note: on this machine `gh` is logged in as `MYoussouf`, not `YoussTech-Gn`. Check which account owns the repo before creating it.
 - Reference copies for reading: `D:\Agents_Docs\Skills\provenia` and `D:\Agents_Docs\Skills\ux-audit` are **older** local clones (the latter is Lumeni under its old name). Read the current upstream with a fresh shallow clone into a temp folder instead (see `docs/STATUS.md`, "Commands").
