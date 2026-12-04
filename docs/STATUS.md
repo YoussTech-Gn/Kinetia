@@ -2,7 +2,7 @@
 
 Single place that says where the build is. Update it at the end of every plan day (see [AGENTS.md](../AGENTS.md)). Days and checks come from [PLAN.md](PLAN.md) section 8.
 
-Last updated: 2026-12-04 (day 11) · Version in SKILL.md: 0.1.0 · Branch: `main` (days 1 to 10 pushed 2026-12-04, CI run 47368110548 green), remote `origin` = https://github.com/YoussTech-Gn/Kinetia
+Last updated: 2026-12-04 (day 12) · Version in SKILL.md: 1.0.0 · Branch: `main` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
 
 ## Day 5 review · 2026-12-04
 
@@ -16,7 +16,9 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 ## Next step
 
-**v1.0.0 released 2026-12-04** ([release](https://github.com/YoussTech-Gn/Kinetia/releases/tag/v1.0.0); CI green on `3e90cb2`; `gh skill install YoussTech-Gn/Kinetia kinetia --agent claude-code` checked from GitHub, resolves to the tag). Left for the maintainer: the repo settings listed in [SHARING.md](SHARING.md), and the two patches in [upstream/](upstream/README.md) for Provenia and Lumeni. After that: D-01 (press 90 ms) and the live-mode roadmap. Day 12 is done; see the [Day 12 section](#day-12-proof-and-release-prep-2026-12-04).
+[v1.0.0](https://github.com/YoussTech-Gn/Kinetia/releases/tag/v1.0.0) was released on 2026-12-04. CI passed on `3e90cb2` and the GitHub CLI install resolved to the release tag. The repository description and all nine topics match [SHARING.md](SHARING.md). The 1280 × 640 [social preview](media/social-preview.png) is ready to upload.
+
+[Upstream status](upstream/README.md) records the blocked Provenia push and the open Lumeni PR. See the [maintainer checklist](#waiting-on-the-maintainer-youssef) below. Live mode remains a follow-up after release.
 
 ## Day 12: proof and release prep (2026-12-04)
 
@@ -142,7 +144,9 @@ The accordion returned to zero height after reversal. Progress scale measured 0,
 | Item | Why | Decision |
 |---|---|---|
 | Confirm press 90 ms and Provenia's curves | Plan recommendation, not yet answered | [D-01](DECISIONS.md) |
-| Apply `docs/upstream/provenia-c2-kinetia.patch` and open the Provenia PR | Agents may not touch Provenia | [D-04](DECISIONS.md) |
+| Upload [social-preview.png](media/social-preview.png) in [Settings](https://github.com/YoussTech-Gn/Kinetia/settings) → General → Social preview | Manual upload required | [Sharing](SHARING.md) |
+| Use GitHub noreply attribution for the local Provenia commit, push `kinetia-pointer` and open a PR to `Master` | GitHub blocked the push with GH007 | [Patch](upstream/README.md) |
+| Review [Lumeni PR #1](https://github.com/YoussTech-Gn/lumeni/pull/1) | Open against `main` | [Patch](upstream/README.md) |
 
 ## Commands that exist today
 
