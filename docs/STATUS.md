@@ -18,7 +18,7 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 [v1.0.0](https://github.com/YoussTech-Gn/Kinetia/releases/tag/v1.0.0) was released on 2026-12-04. CI passed on `3e90cb2` and the GitHub CLI install resolved to the release tag. The repository description and all nine topics match [SHARING.md](SHARING.md). The 1280 × 640 [social preview](media/social-preview.png) is ready to upload.
 
-[Upstream status](upstream/README.md) records the blocked Provenia push and the open Lumeni PR. See the [maintainer checklist](#waiting-on-the-maintainer-youssef) below. Live mode remains a follow-up after release.
+[Upstream status](upstream/README.md) records both open pull requests. See the [maintainer checklist](#waiting-on-the-maintainer-youssef) below. Live mode remains a follow-up after release.
 
 ## Day 12: proof and release prep (2026-12-04)
 
@@ -145,8 +145,10 @@ The accordion returned to zero height after reversal. Progress scale measured 0,
 |---|---|---|
 | Confirm press 90 ms and Provenia's curves | Plan recommendation, not yet answered | [D-01](DECISIONS.md) |
 | Upload [social-preview.png](media/social-preview.png) in [Settings](https://github.com/YoussTech-Gn/Kinetia/settings) → General → Social preview | Manual upload required | [Sharing](SHARING.md) |
-| Use GitHub noreply attribution for the local Provenia commit, push `kinetia-pointer` and open a PR to `Master` | GitHub blocked the push with GH007 | [Patch](upstream/README.md) |
-| Review [Lumeni PR #1](https://github.com/YoussTech-Gn/lumeni/pull/1) | Open against `main` | [Patch](upstream/README.md) |
+| Review [Provenia PR #6](https://github.com/YoussTech-Gn/Provenia/pull/6) | Open against `Master` | [Patch](upstream/README.md) |
+| Clarify the output fields in [Lumeni PR #1](https://github.com/YoussTech-Gn/lumeni/pull/1) | Kinetia emits `checks[]` and Lumeni emits `evidence[]`. Both include `limits`. | [Patch](upstream/README.md) |
+
+Lumeni [CI passed](https://github.com/YoussTech-Gn/lumeni/actions/runs/47409523855). The [link check](https://github.com/YoussTech-Gn/lumeni/actions/runs/47409523976) reported a 404 for the existing FTC link in `references/sources.md` at line 125, outside the PR diff.
 
 ## Commands that exist today
 
