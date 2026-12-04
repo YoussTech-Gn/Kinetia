@@ -11,7 +11,20 @@
 
 Kinetia is an [Agent Skill](https://agentskills.io) for websites and web apps (CSS, Tailwind v4, React, Next.js, Motion, GSAP) and React Native / Expo apps (Reanimated 4, Gesture Handler). It also reviews how controls respond to the finger: press feedback, scroll versus swipe, long press, enter and exit of sheets and dialogs. A smooth animation on a row that steals the scroll is still a defect.
 
-[Install](#install) · [What it proves](#what-kinetia-proves) · [Results](#measured-results) · [Limits](#limits) · [Share it](#share-it)
+[Get started](#install) · [When to use Kinetia](#when-to-use-kinetia) · [Results](#measured-results) · [Contribute](CONTRIBUTING.md) · [Limits](#limits)
+
+## When to use Kinetia
+
+Use Kinetia when an interface interaction needs a motion decision, implementation, or verification. For example:
+
+- A drawer jumps when someone closes it before it finishes opening.
+- A bottom sheet should follow a drag and respond naturally when released.
+- A menu must remain usable with reduced motion and open in the right direction in an RTL interface.
+- You want to decide whether an animation helps at all.
+
+Install the skill, then describe the interaction and your stack to your agent. Kinetia checks the existing implementation, proposes or makes an appropriate change, and reports what it verified and what remains untested. Browser checks require the optional tooling described below. Mobile verification requires a device or emulator.
+
+For visual design across a product, see [Provenia](https://github.com/YoussTech-Gn/Provenia). For an evidence-based review of an existing interface, see [Lumeni](https://github.com/YoussTech-Gn/lumeni).
 
 ## What Kinetia proves
 
@@ -120,7 +133,7 @@ Each works alone. When more than one is installed, Kinetia hands design question
 
 ## For contributors and agents
 
-Start with [AGENTS.md](AGENTS.md). Status: [docs/STATUS.md](docs/STATUS.md). Decisions: [docs/DECISIONS.md](docs/DECISIONS.md). Run `node tools/check_repo.mjs` before and after a change; `node tools/run_fixture_checks.mjs --lint` and `--probe` check the tools against the fixtures.
+Read the [contribution guide](CONTRIBUTING.md) for setup, checks, and pull requests. Repository agents should also read [AGENTS.md](AGENTS.md). Status: [docs/STATUS.md](docs/STATUS.md). Decisions: [docs/DECISIONS.md](docs/DECISIONS.md). Run `node tools/check_repo.mjs` before and after a change; `node tools/run_fixture_checks.mjs --lint` and `--probe` check the tools against the fixtures.
 
 ## Share it
 

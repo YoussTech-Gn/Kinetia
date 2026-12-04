@@ -4,6 +4,10 @@
 
 Kinetia is a folder: SKILL.md, references loaded on demand, motion tokens and a lint config in assets, and an optional Chromium probe in scripts. Install the whole `skills/kinetia` folder, for example with `gh skill install YoussTech-Gn/Kinetia kinetia --agent <agent>`. Without a shell the agent can still decide and specify motion, and reports the checks it could not run as NOT_TESTED.
 
+## When to use
+
+Use Kinetia for UI animation and interaction issues such as interrupted drawer transitions, gesture-driven bottom sheets, reduced motion, and RTL motion. It can decide, implement, and verify motion within the capabilities available to the agent. Browser probe results apply to Chromium; mobile checks require a device or emulator. For whole-interface design use Provenia; for an evidence-based interface review use Lumeni.
+
 ## Start
 
 - [README](https://github.com/YoussTech-Gn/Kinetia/blob/main/README.md): install for each agent, what the skill proves, measured results and limits.
@@ -22,6 +26,7 @@ Kinetia is a folder: SKILL.md, references loaded on demand, motion tokens and a 
 ## Optional
 
 - [Eval results](https://github.com/YoussTech-Gn/Kinetia/blob/main/evals/results/README.md): trigger routing rounds and the five-task comparison with and without the skill.
+- [Contributing](https://github.com/YoussTech-Gn/Kinetia/blob/main/CONTRIBUTING.md): setup, checks and pull requests.
 - [AGENTS.md](https://github.com/YoussTech-Gn/Kinetia/blob/main/AGENTS.md): for an agent working on this repository itself.
 - [Changelog](https://github.com/YoussTech-Gn/Kinetia/blob/main/CHANGELOG.md)
 - [License](https://github.com/YoussTech-Gn/Kinetia/blob/main/LICENSE): MIT, copyright YoussTech.
