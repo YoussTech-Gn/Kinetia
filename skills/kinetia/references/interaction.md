@@ -21,10 +21,11 @@ List, per screen, every element that reacts to touch: buttons, rows, chips, tabs
 | Interaction | Must hold | Typical defect |
 |---|---|---|
 | Press | Feedback within about 100 ms; a press inside a scroll container waits a short delay (≈ 100 ms, `unstable_pressDelay` on a React Native Pressable [K44]) or cancels on movement, so scrolling never lights rows up. | Every row flashes "pressed" while the user scrolls. |
-| Scroll | Vertical scroll always wins over a horizontal row gesture that has not clearly started. A horizontal gesture needs a clear horizontal intent: a larger horizontal threshold and failure on vertical movement (`failOffsetY` on a pan) [K45]. | A slightly diagonal scroll opens a swipe or stops the list. |
-| Swipe | Destructive action on the trailing edge, one row open at a time, close on scroll, nothing visible behind a closed row, a visible alternative for the same action ([mobile.md](mobile.md#swipe-actions-on-list-rows)). | Two rows open; red shows when swiping the other way. |
+| Scroll | Vertical scroll always wins over a horizontal row gesture that has not clearly started. A horizontal gesture needs a clear horizontal intent: a larger horizontal threshold and failure on vertical movement (`failOffsetY` on a pan) [K45]. A direction with no action must not activate at all: an empty-side drag that moves nothing still holds the finger and stops the list. When the component does not expose the prop you need, find its equivalent (for `ReanimatedSwipeable`: `dragOffsetFromLeft` / `dragOffsetFromRight`, about 24 pt on the action side and out of reach on the other side while closed) [K43]; never skip the rule because the prop is missing. | A slightly diagonal scroll opens a swipe or stops the list. |
+| Swipe | Destructive action on the trailing edge, one row open at a time, close on scroll, nothing visible behind a closed row, a visible alternative for the same action ([mobile.md](mobile.md#swipe-actions-on-list-rows)). While a row is open, the next touch anywhere in the list only closes it. A sideways drag is never a tap. | Two rows open; red shows when swiping the other way; a drag on a closed row opens its page. |
 | Toggle and filter | The control says what is shown now, not the opposite action. Filters show how many items each choice holds. A rarely used group (cancelled, archived, completed) collapses at the end of the list with its count. | A button reads "Hide" while the items are hidden. |
 | Preview and long press | Long press shows what will happen before it happens, and releasing outside cancels it. | Long press acts immediately with no feedback. |
+| Confirm | Ask only when the action cannot be undone; an undoable action acts at once and offers Undo [K46]. Two gestures for the same action behave the same way. The way out never repeats the action's own verb: in French "Annuler" beside "Annuler l'opération" reads as one action, so rename the action, not the dismiss. | A confirm dialog in front of an action that already has Undo. |
 | Enter and exit | Everything that enters also leaves: sheets, dialogs, toasts and bars animate out, faster than they came in, and unmount only after the exit. Backdrops fade; they do not slide with the sheet. | A dialog vanishes in one frame; a dim layer slides up. |
 | Disabled | A control that cannot act looks unavailable at rest; check that no animated style overrides the disabled look. | Save looks active at 0. |
 | Reach and size | Touch targets at least 44–48 points; primary actions in the lower, thumb-side half. | A small icon in a top corner is the only way to an action. |
@@ -33,6 +34,8 @@ List, per screen, every element that reacts to touch: buttons, rows, chips, tabs
 ## 3. Test on a device, every gesture both ways
 
 For each item in the inventory: tap it, press and scroll away, scroll across it vertically with a slightly diagonal finger, swipe it both directions, long press it, and trigger its enter and exit. Repeat in the other text direction and with reduced motion. Record what happened, not what the code suggests. A finding that was only read in code is `NOT_TESTED`.
+
+After a change to a shared component, open every screen that uses it and look at it at rest before testing gestures: a styling change can break a layout that no type check sees. With NativeWind v4, a function `style` on `Pressable` can be dropped; keep layout in a static style and put the pressed look on a child [K47].
 
 ## 4. Report
 

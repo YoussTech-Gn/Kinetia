@@ -49,3 +49,5 @@ Sources opened 2026-12-04. Derived calculations and project defaults are identif
 | K43 | Gesture Handler: ReanimatedSwipeable | https://docs.swmansion.com/react-native-gesture-handler/docs/components/reanimated_swipeable/ | 2026-12-04 |
 | K44 | React Native Pressable (unstable_pressDelay) | https://reactnative.dev/docs/pressable | 2026-12-04 |
 | K45 | Gesture Handler: pan gesture (activeOffsetX, failOffsetY) | https://docs.swmansion.com/react-native-gesture-handler/docs/gestures/use-pan-gesture | 2026-12-04 |
+| K46 | Apple HIG: Alerts (undoable actions, Cancel, destructive buttons) | https://developer.apple.com/design/human-interface-guidelines/alerts | 2026-12-04 |
+| K47 | NativeWind: states (active: modifier on Pressable) | https://www.nativewind.dev/docs/core-concepts/states | 2026-12-04 |

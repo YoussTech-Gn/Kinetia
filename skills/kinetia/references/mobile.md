@@ -65,6 +65,8 @@ Read `I18nManager.isRTL` through `motionDir` [K36]. For a logical horizontal off
 6. Switch to RTL and restart. Check position, drag direction and release.
 7. Rotate during travel and check updated bounds.
 8. Record the screen and replay the same interaction before and after the fix.
-9. For list rows, open one row, then another: only one may stay open. Swipe the other way: nothing may appear.
+9. For list rows, open one row, then another: only one may stay open. Swipe the other way: nothing may appear, and the list must still scroll.
+10. Scroll the list starting on a row, straight and slightly diagonal, both ways: the list must move the full distance and no row may light up or open.
+11. With a row open, tap another row: it only closes the open row. Drag a closed row sideways and release: no page may open.
 
 Report device, runtime and observations per check. Expo Go results apply to that client. Test a release build separately for performance claims.
