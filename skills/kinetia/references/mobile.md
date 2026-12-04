@@ -54,7 +54,7 @@ A swipe action is motion plus a promise about where the action lives. Check thes
 
 Read `useReducedMotion()` at the component top level [K35]. For reduced motion, set the final state directly and keep the action and status accessible. Restart the app when testing changes to the launch-time preference. For live preference changes use the project's accessibility subscription.
 
-Read `I18nManager.isRTL` through `motionDir` [K36]. For a logical horizontal offset, convert physical drag and velocity into logical coordinates with the direction sign, then convert the logical position back for rendering. Avoid mirroring OS-managed layout twice. Leave vertical motion unchanged.
+Find out who mirrors the layout before reading a direction. If the app relies on the OS (`I18nManager.forceRTL`, `allowRTL`), use `motionDir` from `I18nManager.isRTL` [K36]. If the app switches language at runtime and mirrors its own layout (a flag such as `isRTL` in its language store, `flex-row-reverse` chosen in code), `I18nManager.isRTL` stays false in Arabic: use `motionDirFor(appIsRTL)` with the app's own flag. Search the code for `forceRTL` and for the app's direction flag; never assume. For a logical horizontal offset, convert physical drag and velocity into logical coordinates with the direction sign, then convert the logical position back for rendering. Avoid mirroring OS-managed layout twice. Leave vertical motion unchanged.
 
 ## Emulator checklist
 

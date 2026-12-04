@@ -80,7 +80,7 @@ Show the records to the user with the code.
 
 1. No `transition: all`, `transition-property: all`, or Tailwind `transition-all`.
 2. Nothing stays hidden or unreachable under reduced motion, and nothing closed becomes visible because of it. Never hide a closed element with a transform alone: also set `opacity` and `visibility`.
-3. No horizontal motion without an RTL mirror (`--motion-dir` or `I18nManager.isRTL`), except what Provenia exempts: logos, maps, media controls.
+3. No horizontal motion without an RTL mirror (`--motion-dir`, or `motionDir` / `motionDirFor(appIsRTL)` when the app mirrors itself), except what Provenia exempts: logos, maps, media controls.
 
 **Defaults (allowed to break, with a reason written in the Spec Record):**
 

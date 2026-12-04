@@ -5,7 +5,12 @@ import { I18nManager } from 'react-native';
 import { cubicBezier } from 'react-native-reanimated';
 
 // Read once at load: React Native requires an app restart when the layout direction changes.
+// Valid only when the app lets the OS mirror the layout (I18nManager.forceRTL / allowRTL).
 export const motionDir = I18nManager.isRTL ? -1 : 1;
+
+// Apps that switch language at runtime and mirror the layout themselves keep I18nManager.isRTL
+// false. Pass the app's own flag instead (for example from its language store): motionDirFor(isRTL).
+export const motionDirFor = (isRTL: boolean): 1 | -1 => (isRTL ? -1 : 1);
 
 export const motionDurations = {
   press: 90, fast: 150, base: 240, slow: 380,
