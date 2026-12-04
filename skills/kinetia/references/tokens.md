@@ -20,7 +20,7 @@ Templates: [motion-tokens.css](../assets/motion-tokens.css) and [motion-tokens.t
 ## Rules the templates encode
 
 - **Reduce travel.** Multiply distances by `--motion-travel`. Under reduced motion it becomes 0 and the fade can remain. Never depend on `transitionend` alone to finish a state change. Unchanged properties may have no transition, and canceled transitions emit no end event [K04]. For Motion and Reanimated use `useReducedMotion()`. For GSAP use `gsap.matchMedia()`.
-- **Hide closed things with more than a transform.** A closed drawer moved off-screen with `translateX(100%)` alone appears on top of the page when travel is 0. Also set `opacity: 0` and `visibility: hidden`, and delay the `visibility` change on close by the slow duration.
+- **Hide closed things with more than a transform.** A closed drawer moved off-screen with `translateX(100%)` alone appears on top of the page when travel is 0. Also set `opacity: 0` and `visibility: hidden`. On close, delay hiding until travel finishes or, with reduced motion, until the shorter fade finishes.
 - **Both direction rules.** Keep `[dir="rtl"] { --motion-dir: -1 }` and `[dir="ltr"] { --motion-dir: 1 }`, so an LTR island (a code editor) inside an RTL page does not inherit `-1`.
 - **Match the easing API.** Use `motionEase.out` from `cubicBezier(...)` for CSS transitions [K33]. For `withTiming`, use a callable easing such as `Easing.bezier(...)` [K39]. See [mobile.md](mobile.md).
 - **Springs: physical parameters only.** `{ damping, stiffness, mass }`. Do not add `duration` or `dampingRatio` to the same config; they switch the spring to another model. Damping ratio ζ = damping ÷ (2√(stiffness × mass)).

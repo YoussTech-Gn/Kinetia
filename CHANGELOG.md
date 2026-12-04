@@ -9,6 +9,7 @@ Versions follow [Semantic Versioning](https://semver.org/): a change to the skil
 - Validate source dates, version matching and contract inputs. Clarify pivot measurement, stagger edge cases and canceled transitions.
 
 ### Added
+- Day 8 added paired motion fixtures, the inverted lint check and a rule for animation timeline resets. Pinned Stylelint 18.2.0, stylelint-high-performance-animation 2.1.0, stylelint-plugin-logical-css 2.1.1, @double-great/stylelint-a11y 3.8.4 and Playwright 1.65.2. The reduced-motion drawer now hides as soon as its fade finishes.
 - Day 7 mobile setup and motion diagnosis references, Android emulator measurements for both CSS curves and three physical springs, and guidance on choosing a compatible easing API.
 - Day 6 web reference with dated compatibility sources, tested CSS and Tailwind examples, and explicit instant-close fallbacks for Firefox and WebKit.
 - Day 5: sourced physics and budgets, Motion Spec Record with an illustrative save-button example, and dated source index (D-13).

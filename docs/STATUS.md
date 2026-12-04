@@ -2,7 +2,7 @@
 
 Single place that says where the build is. Update it at the end of every plan day (see [AGENTS.md](../AGENTS.md)). Days and checks come from [PLAN.md](PLAN.md) section 8.
 
-Last updated: 2026-12-04 · Version in SKILL.md: 0.1.0 · Branch: `day-7/mobile-motion`, remote `origin` = https://github.com/YoussTech-Gn/Kinetia (pushed 2026-12-03)
+Last updated: 2026-12-04 · Version in SKILL.md: 0.1.0 · Branch: `day-8/motion-fixtures`, remote `origin` = https://github.com/YoussTech-Gn/Kinetia
 
 ## Day 5 review · 2026-12-04
 
@@ -16,7 +16,25 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 ## Next step
 
-**Plan day 8** — Build the good and bad motion fixtures, pin compatible Stylelint tooling and run the inverted checks for seeded defects 1 and 5. See D-07 and D-09.
+**Plan day 9** — Implement the reduced-motion and reversal checks in `interrupt_probe.mjs`, test the math and add the fixture runner's `--probe` mode. Require detection of defects 2, 3 and 7.
+
+## Day 8 fixture evidence
+
+On 2026-12-04 a clean `npm ci` and `node tools/run_fixture_checks.mjs --lint` passed locally. The good page, shared layout and token stylesheet had no diagnostics. The bad page produced two reports for defect 1 and one for defect 5. Removing either defect, introducing a violation on the good page or substituting a syntax error each failed the runner in isolated in-memory trials.
+
+The following browser observations come from a local Chromium 159.0.8154.6 smoke test across both pages, both directions and both motion preferences. Reversal was requested after 80 ms. The jump compares computed offsets immediately before and after reversing. The repeated frame-based probe and hosted CI are NOT_TESTED.
+
+| Defect | Target | Bad | Good |
+|---|---|---|---|
+| 1 | `#toggle` | Explicit all, flagged by two rules | Opacity only |
+| 2 | `#drawer` | Jump of 581 px LTR and 519 px RTL | 0 px in both |
+| 3 | `#reveal` | Open opacity 0 under reduced motion | 1 |
+| 4 | `#direction` | +48 px in both directions | +48 px LTR and −48 px RTL |
+| 5 | `#progress` | Computed timeline auto | scroll(root) |
+| 6 | `#island` | −48 px inside RTL | +48 px inside RTL |
+| 7 | `#closed` | Visible at rest with reduced motion | Hidden |
+
+Use `#toggle` to open and close the targets. Check defect 7 before opening. The shipped drawer token example also opened and closed in both motion modes.
 
 ## Day 7 Android evidence
 
@@ -67,8 +85,8 @@ The accordion returned to zero height after reversal. Progress scale measured 0,
 | 3 References | 5 | `sources.md`, `physics.md`, `spec-record.md` | **DONE** | PASS: `node tools/check_repo.mjs` → `ok: 22 markdown files`; source IDs used and defined. Original research example unavailable; labeled substitute documented in D-13. |
 | 3 References | 6 | `web.md` (test every CSS pattern in Chromium, Firefox, WebKit; Tailwind v4 syntax on a real project) | **DONE** | PASS with documented instant-close fallbacks. See [Day 6 web checks](#day-6-web-checks-2026-12-04). |
 | 3 References | 7 | `mobile.md`, `diagnose.md`, try `motion-tokens.ts` in a real Expo app | **DONE** | PASS on Android Expo Go. See [measurements](#day-7-android-evidence). |
-| 4 Tools | 8 | Fixtures + `stylelint-kinetia.config.mjs` + `tools/run_fixture_checks.mjs` (D-07, D-09) | NEXT | |
-| 4 Tools | 9 | `interrupt_probe.mjs` checks 1 and 2, math helpers, `tools/interrupt_probe.test.mjs` | TODO | |
+| 4 Tools | 8 | Fixtures + `stylelint-kinetia.config.mjs` + `tools/run_fixture_checks.mjs` (D-07, D-09) | **DONE** | [Day 8 fixture evidence](#day-8-fixture-evidence) |
+| 4 Tools | 9 | `interrupt_probe.mjs` checks 1 and 2, math helpers, `tools/interrupt_probe.test.mjs` | NEXT | |
 | 4 Tools | 10 | Probe check 3 (RTL), `--runs 3`, Lumeni-shaped JSON (D-05), probe in CI | TODO | |
 | 5 Proof | 11 | Five tasks with Kinetia vs baseline, before/after GIFs | TODO | |
 | 5 Proof | 12 | 5 new trigger prompts, final README, `llms.txt`, `SHARING.md`, Lumeni patch, v1.0.0 | TODO | |
@@ -85,6 +103,8 @@ The accordion returned to zero height after reversal. Progress scale measured 0,
 ```bash
 node tools/check_repo.mjs
 node --test tools/regression.test.mjs
+npm ci --prefix skills/kinetia/scripts
+node tools/run_fixture_checks.mjs --lint
 node tools/check_contract.mjs --provenia <path>/skills/provenia/SKILL.md
 node evals/run_tasks.mjs --mode baseline [--only 02-drawer] [--model sonnet]
 node evals/run_tasks.mjs --mode with-skill

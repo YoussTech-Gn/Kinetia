@@ -14,18 +14,20 @@ jobs:
       - name: Repo consistency (links, anchors, source IDs, version, token parity, eval shape)
         run: node tools/check_repo.mjs
 
-      # The steps below switch on automatically once their files exist (plan days 8 to 10).
-      # Day 8 must create tools/run_fixture_checks.mjs together with the Stylelint config (see docs/STATUS.md).
+      - name: Regression tests
+        run: node --test tools/regression.test.mjs
       - name: Probe unit tests (no browser needed)
         if: hashFiles('tools/interrupt_probe.test.mjs') != ''
         run: node --test tools/interrupt_probe.test.mjs
       - name: Install fixture tooling (Stylelint and plugins, Playwright)
-        if: hashFiles('skills/kinetia/scripts/package.json') != ''
         working-directory: skills/kinetia/scripts
-        run: npm ci && npx playwright install --with-deps chromium
+        run: npm ci
       - name: Stylelint passes good-motion and FAILS bad-motion (inverted check)
-        if: hashFiles('skills/kinetia/assets/stylelint-kinetia.config.mjs') != ''
         run: node tools/run_fixture_checks.mjs --lint
+      - name: Install Chromium for the browser probe
+        if: hashFiles('skills/kinetia/scripts/interrupt_probe.mjs') != ''
+        working-directory: skills/kinetia/scripts
+        run: npx playwright install --with-deps chromium
       - name: Interrupt probe passes good-motion and FAILS bad-motion 7/7 (inverted check)
         if: hashFiles('skills/kinetia/scripts/interrupt_probe.mjs') != ''
         run: node tools/run_fixture_checks.mjs --probe

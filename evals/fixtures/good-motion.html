@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good motion | Kinetia</title>
+<link rel="stylesheet" href="layout.css">
+<style>
+  /* 1. Explicit transition properties */
+  @media (prefers-reduced-motion: no-preference) {
+    #toggle { transition: opacity var(--motion-duration-fast); }
+    #toggle:active { opacity: .75; }
+  }
+
+  /* 2. Reverse the drawer while it is moving. */
+  #drawer {
+    transform: translateX(calc(100% * var(--motion-dir) * var(--motion-travel)));
+    visibility: hidden;
+    opacity: 0;
+  }
+  #drawer.open { transform: none; visibility: visible; opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    #drawer {
+      transition: transform var(--motion-duration-slow) var(--motion-ease-out),
+        opacity var(--motion-duration-fast), visibility 0s var(--motion-duration-slow);
+    }
+    #drawer.open { transition-delay: 0s; }
+  }
+
+  /* 3. The requested content must appear even without animation. */
+  #reveal { opacity: 0; visibility: hidden; }
+  #reveal.open { visibility: visible; opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    #reveal { transition: opacity var(--motion-duration-fast); }
+  }
+
+  /* 4. Compare the horizontal offset in each direction. */
+  #direction { transform: translateX(calc(48px * var(--motion-travel) * var(--motion-dir))); }
+  #direction.open { transform: none; }
+
+  /* 5. The shorthand resets a preceding timeline. */
+  @keyframes read { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  #progress { display: none; transform-origin: 0% 50%; }
+  #progress:dir(rtl) { transform-origin: 100% 50%; }
+  @supports (animation-timeline: scroll(root block)) {
+    @media (prefers-reduced-motion: no-preference) {
+      #progress {
+        display: block;
+        animation: read auto linear both;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
+
+  /* 6. Preserve the local direction inside an RTL root. */
+  [dir="rtl"] { --motion-dir: -1; }
+  [dir="ltr"] { --motion-dir: 1; }
+  #island { transform: translateX(calc(48px * var(--motion-dir) * var(--motion-travel))); }
+  #island.open { transform: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    #direction, #island { transition: transform var(--motion-duration-slow); }
+  }
+
+  /* 7. A closed panel must remain hidden when travel becomes zero. */
+  #closed {
+    transform: translateX(calc(100% * var(--motion-dir) * var(--motion-travel)));
+    visibility: hidden;
+    opacity: 0;
+  }
+  #closed.open { transform: none; visibility: visible; opacity: 1; }
+</style>
+<body>
+  <div id="progress" aria-hidden="true"></div>
+  <h1>Good motion</h1>
+  <button id="toggle" aria-controls="drawer reveal direction island closed" aria-expanded="false">Toggle examples</button>
+  <section class="track"><div class="panel" id="drawer">Reversible drawer</div></section>
+  <section id="reveal">Revealed content</section>
+  <section><span id="direction">Page direction</span></section>
+  <section dir="ltr"><span id="island">Local LTR direction</span></section>
+  <section class="track"><div class="panel" id="closed">Secondary drawer</div></section>
+  <script>
+    const toggle = document.querySelector("#toggle");
+    const targets = toggle.getAttribute("aria-controls").split(" ").map(id => document.getElementById(id));
+    toggle.onclick = () => {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(open));
+      for (const target of targets) {
+        target.classList.toggle("open", open);
+        target.classList.toggle("closed", !open);
+      }
+    };
+  </script>
+</body>
+</html>

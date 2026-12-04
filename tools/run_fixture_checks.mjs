@@ -1,0 +1,71 @@
+#!/usr/bin/env node
+// Install with npm ci in skills/kinetia/scripts. Run from any working directory.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+if (process.argv.length !== 3 || process.argv[2] !== "--lint") {
+  console.error("Usage: node tools/run_fixture_checks.mjs --lint");
+  process.exit(2);
+}
+
+const root = new URL("../", import.meta.url);
+const require = createRequire(new URL("skills/kinetia/scripts/package.json", root));
+const { default: stylelint } = await import(pathToFileURL(require.resolve("stylelint")));
+const configFile = fileURLToPath(new URL("skills/kinetia/assets/stylelint-kinetia.config.mjs", root));
+const read = path => readFileSync(new URL(path, root), "utf8");
+const all = "declaration-property-value-disallowed-list";
+const timeline = "kinetia/no-timeline-reset";
+const performance = "plugin/no-low-performance-animation-properties";
+
+async function lint(code, name) {
+  const { results: [result] } = await stylelint.lint({ code, configFile });
+  assert.deepEqual(result.invalidOptionWarnings, [], name + ": invalid Stylelint options");
+  assert.deepEqual(result.parseErrors, [], name + ": CSS parse error");
+  return result.warnings;
+}
+
+// The controlled HTML fixtures have exactly one inline stylesheet. Keep HTML line numbers.
+function stylesheet(name) {
+  const html = read("evals/fixtures/" + name);
+  const blocks = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)];
+  assert.equal(blocks.length, 1, name + ": expected one inline stylesheet");
+  assert.ok(blocks[0][1].trim(), name + ": empty stylesheet");
+  const lines = html.slice(0, blocks[0].index).split("\n").length - 1;
+  return "\n".repeat(lines) + blocks[0][1];
+}
+
+for (const file of ["evals/fixtures/layout.css", "skills/kinetia/assets/motion-tokens.css"]) {
+  assert.deepEqual(await lint(read(file), file), [], file + ": unexpected diagnostics");
+}
+const good = stylesheet("good-motion.html");
+assert.deepEqual(await lint(good, "good"), [], "good-motion.html must be clean");
+console.log("PASS good-motion.html, layout and motion tokens");
+
+const bad = stylesheet("bad-motion.html");
+const warnings = await lint(bad, "bad");
+for (const warning of warnings) console.log("bad-motion.html:" + warning.line + " " + warning.text);
+// A parser failure, unrelated warning, or just one surviving defect must never count as success.
+const lines = bad.split("\n");
+const expected = [[all, /transition:\s*all\b/], [performance, /transition:\s*all\b/], [timeline, /animation:\s*read\b/]];
+for (const [rule, pattern] of expected) {
+  assert.ok(warnings.some(w => w.rule === rule && w.severity === "error" && pattern.test(lines[w.line - 1])),
+    "Missing error on seeded declaration: " + rule);
+}
+assert.equal(warnings.length, expected.length, "Unexpected extra fixture diagnostics");
+console.log("PASS bad-motion.html rejected for defects 1 and 5");
+
+// Test dependencies independently so overlapping reports cannot mask a disabled plugin.
+for (const [css, rule] of [
+  ["transition-property: opacity, ALL", all],
+  ["transition: opacity 1s, 2s all", all],
+  ["transition: width 1s", performance],
+  ["left: 0", "logical-css/require-logical-properties"],
+  ["animation: fade 1s", "a11y/media-prefers-reduced-motion"],
+  ["animation-timeline: scroll(); animation: fade 1s", timeline],
+]) {
+  const diagnostics = await lint(".sample { " + css + " }", rule);
+  assert.ok(diagnostics.some(w => w.rule === rule && w.severity === "error"), "No detection for " + css);
+}
+console.log("PASS rule controls for shorthand, longhand, layout, direction, reduced motion and timeline order");

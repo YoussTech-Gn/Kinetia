@@ -28,9 +28,19 @@
   transform: translateX(calc(100% * var(--motion-dir) * var(--motion-travel)));
   opacity: 0;
   visibility: hidden;   /* required: never hide a closed element with transform alone */
-  transition: transform var(--motion-duration-slow) var(--motion-ease-out),
-              opacity var(--motion-duration-fast) linear,
-              visibility 0s linear var(--motion-duration-slow);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .drawer {
+    transition: transform var(--motion-duration-slow) var(--motion-ease-out),
+                opacity var(--motion-duration-fast) linear,
+                visibility 0s linear var(--motion-duration-slow);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawer {
+    transition: opacity var(--motion-duration-fast) linear,
+                visibility 0s linear var(--motion-duration-fast);
+  }
 }
 .drawer.is-open {
   transform: none;

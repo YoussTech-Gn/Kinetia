@@ -90,7 +90,7 @@ Show the records to the user with the code.
 
 Run what the session allows, in this order, and report each result:
 
-1. **Lint:** `npx stylelint --config <kinetia>/assets/stylelint-kinetia.config.mjs "<changed css>"`.
+1. **Lint:** from `<kinetia>/scripts`, run `npx --no-install stylelint --config ../assets/stylelint-kinetia.config.mjs "<absolute CSS path>"`. If dependencies are missing, ask before running `npm ci` there.
 2. **Probe (web):** `node <kinetia>/scripts/interrupt_probe.mjs --url <page> --trigger <sel> --target <sel> [--close <sel>] --rtl`. It checks reduced motion, anti-teleport on reversal at 80 ms, and RTL direction. It needs Playwright; if missing, ask before installing.
 3. **Trace (optional):** `playwright-cli` or `chrome-devtools-mcp` for a performance trace when smoothness is in doubt.
 4. **Mobile:** walk the emulator checklist in [mobile.md](references/mobile.md) (fast tap, drag and release, interrupt, double tap, reduce motion, RTL, rotation, screen recording).

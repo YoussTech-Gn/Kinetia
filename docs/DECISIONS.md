@@ -35,9 +35,9 @@ PLAN.md section 3 says the output has "the same shape as Lumeni `dom_probe.mjs`"
 
 The plan's final frontmatter shows `version: "1.0.0"`. Until plan day 12 the version follows the CHANGELOG (`0.1.0` now) because `check_repo.mjs` requires a CHANGELOG entry for the SKILL.md version. Bump to `1.0.0` only on day 12 with the release.
 
-## D-07 · Stylelint major version for day 8 · OPEN
+## D-07 · Stylelint major version for day 8 · ACCEPTED
 
-PLAN.md says "drop any plugin that fails with Stylelint 16". On 2026-12-03 `npm view stylelint version` returns **18.2.0**. Day 8 recommendation: test each plugin against the current major (18), pin exact versions in `skills/kinetia/scripts/package.json`, and drop any plugin that fails (the probe remains the guard), exactly as the plan's fallback says. Record the versions actually used in CHANGELOG.
+On 2026-12-04, npm reported Stylelint 18.2.0. All three proposed plugins declared compatible peer ranges and detected their individual controls on this major. The exact versions and lockfile live in `skills/kinetia/scripts/`. The [changelog](../CHANGELOG.md) lists them. The [accessibility rule](https://github.com/double-great/stylelint-a11y/blob/main/src/rules/media-prefers-reduced-motion/README.md) cannot infer a travel multiplier from a distant variable. The token example now explicitly separates normal travel and reduced opacity feedback.
 
 ## D-08 · `references/tokens.md` written on day 1 · ACCEPTED
 
@@ -69,3 +69,7 @@ The first research report referenced by PLAN.md sections 3 and 8 is not present 
 ## D-14 · Distinguish discrete transition support from animated exits · ACCEPTED
 
 On 2026-12-04, Web Features retained Baseline 2024 under review for transition behavior while MDN marked the longhand limited. See K07 and K25 in the [source index](../skills/kinetia/references/sources.md). The [web reference](../skills/kinetia/references/web.md) records both and guards discrete top-layer exits separately. Firefox and WebKit closed immediately in the tested builds. Next.js guidance also scopes the experimental flag to the release that introduced it, since React stability alone does not establish router behavior.
+
+## D-15 · Detect timeline resets inside the Stylelint config · ACCEPTED
+
+On 2026-12-04 the core [shorthand rule](https://stylelint.io/user-guide/rules/declaration-block-no-shorthand-property-overrides/) in Stylelint 18.2.0 reported no warnings for an animation shorthand following an animation timeline. Chromium computed `auto` for that ordering. Keep the core rule and ship a small [local plugin](https://stylelint.io/developer-guide/plugins/) in the config for this reset. It checks declarations within one block and respects an important timeline preceding a normal shorthand. Cross-selector cascade analysis remains outside its scope.

@@ -1,0 +1,21 @@
+/* Presentation only. Each HTML file owns the motion being checked. */
+:root {
+  color-scheme: light dark;
+  font: 100%/1.5 system-ui, sans-serif;
+  --motion-duration-fast: 150ms;
+  --motion-duration-slow: 380ms;
+  --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-dir: 1;
+  --motion-travel: 1;
+}
+body { margin: auto; max-inline-size: 44rem; padding: 1rem; min-block-size: 150vh; }
+h1 { font-size: 1.25rem; }
+button { padding: .5rem 1rem; font: inherit; cursor: pointer; }
+section { margin-block: 1rem; }
+.track { overflow: hidden; background: #8799b522; border-radius: .5rem; }
+.panel { padding: .6rem; background: #174668; color: white; }
+#progress { position: fixed; inset: 0 0 auto; block-size: .25rem; background: #15a886; }
+#direction, #island { display: inline-block; padding: .5rem; }
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-travel: 0; }
+}
