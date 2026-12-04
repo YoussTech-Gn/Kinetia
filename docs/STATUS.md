@@ -2,7 +2,7 @@
 
 Single place that says where the build is. Update it at the end of every plan day (see [AGENTS.md](../AGENTS.md)). Days and checks come from [PLAN.md](PLAN.md) section 8.
 
-Last updated: 2026-12-04 · Version in SKILL.md: 0.1.0 · Branch: `day-8/motion-fixtures`, remote `origin` = https://github.com/YoussTech-Gn/Kinetia
+Last updated: 2026-12-04 · Version in SKILL.md: 0.1.0 · Branch: `day-9/interrupt-probe`, remote `origin` = https://github.com/YoussTech-Gn/Kinetia
 
 ## Day 5 review · 2026-12-04
 
@@ -16,7 +16,11 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 ## Next step
 
-**Plan day 9** — Implement the reduced-motion and reversal checks in `interrupt_probe.mjs`, test the math and add the fixture runner's `--probe` mode. Require detection of defects 2, 3 and 7.
+**Plan day 10** — Check mirrored travel and LTR islands, repeat measurements and emit the shared JSON contract. Verify ten CI trials.
+
+## Day 9 probe evidence
+
+Playwright Chromium detected the seeded reversal jump, missing reveal and initially visible closed panel (2, 3, 7). All corresponding good controls passed. Six unit tests cover frame timing, motion thresholds, missing samples, endpoint jumps and reduced visibility. The browser tests reuse a Chromium process with isolated pages and sample all targets in the same animation frames. Browser API and timing references checked 2026-12-04 [Playwright](https://playwright.dev/docs/api/class-browser) and [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame).
 
 ## Day 8 fixture evidence
 
@@ -86,8 +90,8 @@ The accordion returned to zero height after reversal. Progress scale measured 0,
 | 3 References | 6 | `web.md` (test every CSS pattern in Chromium, Firefox, WebKit; Tailwind v4 syntax on a real project) | **DONE** | PASS with documented instant-close fallbacks. See [Day 6 web checks](#day-6-web-checks-2026-12-04). |
 | 3 References | 7 | `mobile.md`, `diagnose.md`, try `motion-tokens.ts` in a real Expo app | **DONE** | PASS on Android Expo Go. See [measurements](#day-7-android-evidence). |
 | 4 Tools | 8 | Fixtures + `stylelint-kinetia.config.mjs` + `tools/run_fixture_checks.mjs` (D-07, D-09) | **DONE** | [Day 8 fixture evidence](#day-8-fixture-evidence) |
-| 4 Tools | 9 | `interrupt_probe.mjs` checks 1 and 2, math helpers, `tools/interrupt_probe.test.mjs` | NEXT | |
-| 4 Tools | 10 | Probe check 3 (RTL), `--runs 3`, Lumeni-shaped JSON (D-05), probe in CI | TODO | |
+| 4 Tools | 9 | `interrupt_probe.mjs` checks 1 and 2, math helpers, `tools/interrupt_probe.test.mjs` | **DONE** | [Probe evidence](#day-9-probe-evidence) |
+| 4 Tools | 10 | Probe check 3 (RTL), `--runs 3`, Lumeni-shaped JSON (D-05), probe in CI | NEXT | |
 | 5 Proof | 11 | Five tasks with Kinetia vs baseline, before/after GIFs | TODO | |
 | 5 Proof | 12 | 5 new trigger prompts, final README, `llms.txt`, `SHARING.md`, Lumeni patch, v1.0.0 | TODO | |
 
@@ -105,6 +109,8 @@ node tools/check_repo.mjs
 node --test tools/regression.test.mjs
 npm ci --prefix skills/kinetia/scripts
 node tools/run_fixture_checks.mjs --lint
+node --test tools/interrupt_probe.test.mjs
+node tools/run_fixture_checks.mjs --probe
 node tools/check_contract.mjs --provenia <path>/skills/provenia/SKILL.md
 node evals/run_tasks.mjs --mode baseline [--only 02-drawer] [--model sonnet]
 node evals/run_tasks.mjs --mode with-skill

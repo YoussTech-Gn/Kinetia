@@ -5,12 +5,35 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-if (process.argv.length !== 3 || process.argv[2] !== "--lint") {
-  console.error("Usage: node tools/run_fixture_checks.mjs --lint");
+if (process.argv.length !== 3 || !["--lint", "--probe"].includes(process.argv[2])) {
+  console.error("Usage: node tools/run_fixture_checks.mjs --lint|--probe");
   process.exit(2);
 }
 
 const root = new URL("../", import.meta.url);
+if (process.argv[2] === "--probe") {
+  const { launch, probe } = await import("../skills/kinetia/scripts/interrupt_probe.mjs");
+  const browser = await launch();
+  try {
+    for (const kind of ["good", "bad"]) {
+      const url = new URL("evals/fixtures/" + kind + "-motion.html", root).href;
+      const [drawer, reveal, closed] = await probe(browser, {
+        url, trigger: "#toggle", targets: ["#drawer", "#reveal", "#closed"], interrupt: 80,
+      });
+      const expected = kind === "good" ? "PASS" : "FAIL";
+      assert.equal(drawer.reduced.status, "PASS");
+      assert.equal(drawer.reversal.status, expected, JSON.stringify(drawer.reversal));
+      assert.equal(reveal.reduced.status, expected);
+      assert.equal(closed.reduced.status, expected);
+      if (kind === "bad") {
+        assert.ok(reveal.reduced.issues.includes("not visible when opened"));
+        assert.ok(closed.reduced.issues.includes("visible before opening"));
+      }
+      console.log(kind, "2 reversal, 3 reveal, 7 closed:", expected);
+    }
+  } finally { await browser.close(); }
+  process.exit(0);
+}
 const require = createRequire(new URL("skills/kinetia/scripts/package.json", root));
 const { default: stylelint } = await import(pathToFileURL(require.resolve("stylelint")));
 const configFile = fileURLToPath(new URL("skills/kinetia/assets/stylelint-kinetia.config.mjs", root));

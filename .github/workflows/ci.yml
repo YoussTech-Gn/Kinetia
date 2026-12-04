@@ -1,7 +1,7 @@
 name: ci
 on:
   push:
-    branches: [main]
+    branches: [main, 'day-*/**']
   pull_request:
 jobs:
   checks:
@@ -28,6 +28,6 @@ jobs:
         if: hashFiles('skills/kinetia/scripts/interrupt_probe.mjs') != ''
         working-directory: skills/kinetia/scripts
         run: npx playwright install --with-deps chromium
-      - name: Interrupt probe passes good-motion and FAILS bad-motion 7/7 (inverted check)
+      - name: Check reduced motion and interruption on both fixtures
         if: hashFiles('skills/kinetia/scripts/interrupt_probe.mjs') != ''
         run: node tools/run_fixture_checks.mjs --probe
