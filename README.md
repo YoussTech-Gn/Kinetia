@@ -5,9 +5,9 @@
 
 > Kinetia decides whether something should move, builds the motion, and proves it does not break when interrupted, with reduced motion on, or in right-to-left layouts.
 
-![The same drawer, reversed 80 ms after opening, slowed 8 times. Top: two @keyframes, the drawer jumps to fully open before closing and the probe reports FAIL. Bottom: one transition, it turns back from where it is and the probe reports PASS.](docs/media/drawer-interrupt.gif)
+![Two illustrated travel menus close 80 ms after opening. The left drawer jumps fully open before closing. The right drawer reverses smoothly. The position graphs show the jump and the continuous turn.](docs/media/drawer-interrupt.gif)
 
-*The same drawer, closed 80 ms after it started opening, slowed 8×. Top: two `@keyframes` jump 580 px and Kinetia's probe reports FAIL. Bottom: one transition turns back from where it is, PASS. Both pages are in [evals/fixtures/](evals/fixtures/); the recording script is [tools/record_drawer_gif.mjs](tools/record_drawer_gif.mjs).*
+*Both drawers get the same close command at 80 ms. Two keyframe animations restart from fully open. One CSS transition reverses from its current position. The [renderer](tools/record_drawer_gif.mjs) replays positions from the [test fixtures](evals/fixtures/) at 8× slow motion.*
 
 Kinetia is an [Agent Skill](https://agentskills.io) for websites and web apps (CSS, Tailwind v4, React, Next.js, Motion, GSAP) and React Native / Expo apps (Reanimated 4, Gesture Handler). It also reviews how controls respond to the finger: press feedback, scroll versus swipe, long press, enter and exit of sheets and dialogs. A smooth animation on a row that steals the scroll is still a defect.
 
