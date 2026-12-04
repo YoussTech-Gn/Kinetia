@@ -79,14 +79,17 @@ Use `<div class="reading" aria-hidden="true"></div>` on a vertically scrolling d
       inset: 0 0 auto;
       height: 0.2rem;
       background: currentColor;
-      transform-origin: left;
+      transform-origin: calc(50% - 50% * var(--motion-dir)) 50%; /* start edge, from motion-tokens.css */
       animation: read auto linear both;
       animation-timeline: scroll(root block);
     }
-    .reading:dir(rtl) { transform-origin: right; }
   }
 }
 ```
+
+### Pivots and direction: prefer the token to `:dir()`
+
+Mirror a pivot or a travel with `--motion-dir` from `motion-tokens.css` (set by `[dir]` attributes), for example `transform-origin: calc(50% - 50% * var(--motion-dir)) 0` for the inline-start corner. Do not rely on `:dir(rtl)` in a bundled build: Lightning CSS, which Vite and Tailwind v4 use to minify, rewrites `:dir()` to a list of `:lang()` selectors when the build targets include browsers without `:dir()` [K55]. The rule then follows the page's `lang`, not its `dir`: a page with `dir="rtl"` and no Arabic `lang` keeps the LTR pivot, and an LTR island inside an Arabic page gets the RTL one. Check the built CSS, not the source, and let the probe's direction check confirm it.
 
 ## Tailwind v4
 

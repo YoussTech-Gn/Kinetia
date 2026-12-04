@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@import "./motion-tokens.css";
+
+/*
+ * Account dropdown: grows out of the button edge it is attached to.
+ * The menu stays mounted so a close mid-open reverses from where it is (transitions, not @keyframes).
+ * Pivot: inline-start corner touching the button. Bottom placement → top edge, flipped → bottom edge.
+ * Inline-start is left in LTR and right in RTL: calc(50% - 50% * --motion-dir) gives 0% or 100%.
+ */
+.dropdown-menu {
+  transform-origin: calc(50% - 50% * var(--motion-dir)) top;
+  transform: scale(calc(1 - 0.05 * var(--motion-travel)));
+  opacity: 0;
+  visibility: hidden; /* never hide a closed menu with a transform alone */
+  transition:
+    transform var(--motion-duration-fast) var(--motion-ease-out),
+    opacity var(--motion-duration-fast) linear,
+    visibility 0s linear var(--motion-duration-fast);
+}
+
+.dropdown-menu[data-placement="top"] {
+  transform-origin: calc(50% - 50% * var(--motion-dir)) bottom;
+}
+
+.dropdown-menu[data-open] {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  transition-duration: var(--motion-duration-base), var(--motion-duration-fast), 0s;
+  transition-delay: 0s;
+}

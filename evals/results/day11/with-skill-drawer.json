@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "tool": "kinetia interrupt_probe",
-  "version": "0.1.0",
-  "generatedAt": "2026-12-04T18:24:47.489Z",
+  "version": "1.0.0",
+  "generatedAt": "2026-12-04T19:06:23.650Z",
   "target": "file:index.html",
   "limits": [
     "Chromium only; Firefox and WebKit were not probed.",
@@ -122,17 +122,17 @@
         "runs": [
           {
             "status": "PASS",
-            "peak": 59.5421142578125,
+            "peak": 59.5406494140625,
+            "frames": 11
+          },
+          {
+            "status": "PASS",
+            "peak": 59.8773193359375,
             "frames": 12
           },
           {
             "status": "PASS",
-            "peak": 59.8516845703125,
-            "frames": 12
-          },
-          {
-            "status": "PASS",
-            "peak": 59.8763427734375,
+            "peak": 59.8758544921875,
             "frames": 11
           }
         ]

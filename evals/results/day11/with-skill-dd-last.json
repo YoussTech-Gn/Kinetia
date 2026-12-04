@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "tool": "kinetia interrupt_probe",
-  "version": "0.1.0",
-  "generatedAt": "2026-12-04T18:28:15.216Z",
+  "version": "1.0.0",
+  "generatedAt": "2026-12-04T19:04:13.840Z",
   "target": "http://localhost:4602/",
   "limits": [
     "Chromium only; Firefox and WebKit were not probed.",
@@ -116,7 +116,7 @@
     },
     {
       "id": "interruption",
-      "status": "FAIL",
+      "status": "PASS",
       "evidence": {
         "selector": "main > div:last-child [role=menu]",
         "runs": [
@@ -125,59 +125,57 @@
             "reason": "already open at interruption"
           },
           {
-            "status": "FAIL",
-            "peak": 6.6745414367338585,
-            "frames": 11,
-            "reason": "incorrect settled position or missing open state"
+            "status": "PASS",
+            "peak": 6.6745642908279,
+            "frames": 12
           },
           {
-            "status": "FAIL",
-            "peak": 6.6745414367338585,
-            "frames": 12,
-            "reason": "incorrect settled position or missing open state"
+            "status": "PASS",
+            "peak": 6.608017608813576,
+            "frames": 12
           }
         ]
       }
     },
     {
       "id": "direction",
-      "status": "NOT_APPLICABLE",
+      "status": "FAIL",
       "evidence": {
         "selector": "main > div:last-child [role=menu]",
         "runs": [
           {
-            "status": "NOT_APPLICABLE",
-            "reason": "no horizontal travel",
+            "status": "FAIL",
+            "reason": "travel lost in one direction",
             "ltr": {
               "dx": 0,
               "dir": "ltr"
             },
             "rtl": {
-              "dx": 0,
+              "dx": 9.5999755859375,
               "dir": "rtl"
             }
           },
           {
-            "status": "NOT_APPLICABLE",
-            "reason": "no horizontal travel",
+            "status": "FAIL",
+            "reason": "travel lost in one direction",
             "ltr": {
               "dx": 0,
               "dir": "ltr"
             },
             "rtl": {
-              "dx": 0,
+              "dx": 9.5999755859375,
               "dir": "rtl"
             }
           },
           {
-            "status": "NOT_APPLICABLE",
-            "reason": "no horizontal travel",
+            "status": "FAIL",
+            "reason": "travel lost in one direction",
             "ltr": {
               "dx": 0,
               "dir": "ltr"
             },
             "rtl": {
-              "dx": 0,
+              "dx": 9.5999755859375,
               "dir": "rtl"
             }
           }

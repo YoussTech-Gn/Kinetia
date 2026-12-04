@@ -16,11 +16,19 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 ## Next step
 
-**Plan day 12**, plus the day 11 findings: ~~lint vs `--motion-travel`~~ (D-20), ~~flipped placement~~ and ~~Spec Record~~ (done), ~~rerun the trigger evals~~ (round2: 12/12 train, 13/13 validation, no sibling leaks), then the day 12 items.
+**Release v1.0.0** once the maintainer says so: push `main` and tag `v1.0.0`, create the GitHub release from the CHANGELOG section, set the repo settings listed in [SHARING.md](SHARING.md), and apply the two patches in [upstream/](upstream/README.md) in Provenia and Lumeni (maintainer only). Day 12 is done; see the [Day 12 section](#day-12-proof-and-release-prep-2026-12-04).
+
+## Day 12: proof and release prep (2026-12-04)
+
+- **Triggers, round2:** five never-used prompts (three interaction bugs with no animation word, two near misses for Lumeni and Provenia). 25/25 prompts, 75/75 runs correct, no tuning needed ([results](../evals/results/README.md)).
+- **README, `llms.txt`, `SHARING.md`, `CITATION.cff`, version 1.0.0.** Install is `gh skill install YoussTech-Gn/Kinetia kinetia --agent <agent>` (GitHub CLI, tested with 2.96 from a local clone), with per-agent folder paths as the fallback. The README GIF is the drawer fixture reversed at 80 ms, recorded by `tools/record_drawer_gif.mjs`.
+- **Lumeni patch** `docs/upstream/lumeni-tooling-kinetia.patch`: one Tier 2 row in `references/tooling.md`, made against `f09cc8f`, `git apply --check` passes. The Lumeni repository was only read.
+- **Acceptance (plan check):** a fresh headless agent (sonnet, shell allowed) got only the README and a local clone, installed Kinetia with `gh skill install --from-local`, and did the dropdown task in 29 turns (0.48 USD). It did not run the checks itself (it asked before `npm ci`, as the skill says). Checked afterwards: lint PASS; probe on both menus: reduced motion PASS, interruption PASS, direction NOT_APPLICABLE (pivot on the start corner in both directions). Evidence: `evals/results/day12/`.
+- **The acceptance run found two false alarms in the probe and one real bug in day 11** (D-21): see the decision. Day 11 rescored to 11 / 20 vs 15 / 21.
 
 ## Day 11 with Kinetia vs baseline (2026-12-04)
 
-Five tasks, same model and flags (D-11). **Baseline 11 / 20, with Kinetia 16 / 21** after the lint fix (D-20; first count 9 / 20 and 15 / 21): higher on all five tasks. Details, notes and GIFs: [evals/tasks/with-skill/README.md](../evals/tasks/with-skill/README.md). Probe reports: `evals/results/day11/`.
+Five tasks, same model and flags (D-11). **Baseline 11 / 20, with Kinetia 15 / 21** after the lint fix (D-20) and the probe fix (D-21); first count 9 / 20 and 15 / 21, then 11 / 20 and 16 / 21. Higher on four tasks, tied on the dropdown. Details, notes and GIFs: [evals/tasks/with-skill/README.md](../evals/tasks/with-skill/README.md). Probe reports: `evals/results/day11/`.
 
 Also on day 11: RTL from the app's own flag (`motionDirFor`, commit `849f175`), reuse before building (D-19), the maintainer's interaction brief (D-18), and the Daftar device findings (D-17).
 
@@ -126,8 +134,8 @@ The accordion returned to zero height after reversal. Progress scale measured 0,
 | 4 Tools | 8 | Fixtures + `stylelint-kinetia.config.mjs` + `tools/run_fixture_checks.mjs` (D-07, D-09) | **DONE** | [Day 8 fixture evidence](#day-8-fixture-evidence) |
 | 4 Tools | 9 | `interrupt_probe.mjs` checks 1 and 2, math helpers, `tools/interrupt_probe.test.mjs` | **DONE** | [Probe evidence](#day-9-probe-evidence) |
 | 4 Tools | 10 | Probe check 3 (RTL), `--runs 3`, Lumeni-shaped JSON (D-05), probe in CI | **DONE** | PASS: 7/7 caught, good passes, same result in 10 CI runs. [Evidence](#day-10-probe-evidence) |
-| 5 Proof | 11 | Five tasks with Kinetia vs baseline, before/after GIFs | **DONE** | Baseline 11/20, with Kinetia 16/21 (D-20 lint). [Day 11](#day-11-with-kinetia-vs-baseline-2026-12-04) |
-| 5 Proof | 12 | 5 new trigger prompts, final README, `llms.txt`, `SHARING.md`, Lumeni patch, v1.0.0, plus day 11 findings | NEXT | Trigger round2 PASS: 5 new prompts, 25/25 unanimous ([results](../evals/results/README.md)). |
+| 5 Proof | 11 | Five tasks with Kinetia vs baseline, before/after GIFs | **DONE** | Baseline 11/20, with Kinetia 15/21 (D-20 lint, D-21 probe). [Day 11](#day-11-with-kinetia-vs-baseline-2026-12-04) |
+| 5 Proof | 12 | 5 new trigger prompts, final README, `llms.txt`, `SHARING.md`, Lumeni patch, v1.0.0, plus day 11 findings | **DONE** (tag pending the maintainer) | Trigger round2 PASS: 5 new prompts, 25/25 unanimous ([results](../evals/results/README.md)). Acceptance PASS: a fresh agent installed from the README alone and its dropdown passed lint and probe ([Day 12](#day-12-proof-and-release-prep-2026-12-04)). |
 
 ## Waiting on the maintainer (Youssef)
 

@@ -10,10 +10,14 @@ First release, 2026-12-04. Includes the work of plan days 4 to 12.
 
 ### Added
 - Day 12: five never-used trigger prompts (round2: 12/12 train, 13/13 validation, no activation on Provenia or Lumeni prompts). Final README with a before/after drawer GIF recorded from the fixtures, install through `gh skill install` and per-agent paths, `llms.txt`, `docs/SHARING.md`, and a Lumeni patch in `docs/upstream/` (not applied).
-- Day 11: the five tasks run with the skill. With the fixed lint, 11/20 without Kinetia and 16/21 with it, higher on every task. Probe reports and dropdown GIFs in `evals/results/day11/`.
+- Day 11: the five tasks run with the skill. With the fixed lint and probe, 11/20 without Kinetia and 15/21 with it (higher on four tasks, tied on the dropdown). Probe reports and dropdown GIFs in `evals/results/day11/`.
 - Interaction audit reference (`references/interaction.md`): press, direction lock, scroll versus swipe, long press, release, enter and exit, confirm, lag, loading, and eight questions before a screen is done (D-17, D-18).
 - `motionDirFor(isRTL)` in `motion-tokens.ts` for apps whose RTL flag differs from the native layout direction.
 - "Reuse before building": the skill points to proven libraries and skills (Expo UI bottom sheet, gorhom bottom sheet, `ReanimatedSwipeable`, the Expo animation skill) before custom code (D-19).
+
+### Fixed
+- Probe: a hidden closed element only has to be hidden again after a reversal, wherever it sits (a flipped menu no longer fails), and the direction check measures the inline-start edge, so a start-corner scale is not counted as travel (D-21).
+- `web.md`: mirror pivots with `--motion-dir`, not `:dir(rtl)`, which Lightning CSS (Vite, Tailwind v4) can rewrite to `:lang()` in the build (K55).
 
 ### Changed
 - The description now covers touch response and interaction review, not only animation (D-16).

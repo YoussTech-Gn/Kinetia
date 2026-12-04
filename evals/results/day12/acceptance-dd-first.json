@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "tool": "kinetia interrupt_probe",
+  "version": "1.0.0",
+  "generatedAt": "2026-12-04T19:04:26.621Z",
+  "target": "http://localhost:4603/",
+  "limits": [
+    "Chromium only; Firefox and WebKit were not probed.",
+    "Interruption requested 80 ms after the trigger; 3 run(s), FAIL needs a strict majority.",
+    "Direction compares the sign of horizontal travel with dir=rtl set on the root.",
+    "Reduced motion expects each target hidden before opening and after closing; always-visible elements FAIL it by design.",
+    "Mobile motion is not probed; use the emulator checklist."
+  ],
+  "checks": [
+    {
+      "id": "reduced-motion",
+      "status": "PASS",
+      "evidence": {
+        "selector": "main > div:first-child [role=menu]",
+        "runs": [
+          {
+            "status": "PASS",
+            "issues": [],
+            "initial": {
+              "x": 24,
+              "y": 74,
+              "w": 192,
+              "h": 122,
+              "opacity": 0,
+              "visible": false,
+              "dir": "ltr"
+            },
+            "opened": {
+              "x": 24,
+              "y": 74,
+              "w": 192,
+              "h": 122,
+              "opacity": 1,
+              "visible": true,
+              "dir": "ltr"
+            },
+            "closed": {
+              "x": 24,
+              "y": 74,
+              "w": 192,
+              "h": 122,
+              "opacity": 0,
+              "visible": false,
+              "dir": "ltr"
+            }
+          },
+          {
+            "status": "PASS",
+            "issues": [],
+            "initial": {
+              "x": 24,
+              "y": 74,
+              "w": 192,
+              "h": 122,
+              "opacity": 0,
+              "visible": false,
+              "dir": "ltr"
+            },
+            "opened": {
+              "x": 24,
+              "y": 74,
+              "w": 192,
+              "h": 122,
+              "opacity": 1,
+              "visible": true,
+              "dir": "ltr"
+            },
+            "closed": {
+              "x": 24,
+              "y": 74,
+              "w": 192,
+              "h": 122,
+              "opacity": 0,
+              "visible": false,
+              "dir": "ltr"
+            }
+          },
+          {
+            "status": "PASS",
+            "issues": [],
+            "initial": {
+              "x": 24,
+              "y": 74,
+              "w": 192,
+              "h": 122,
+              "opacity": 0,
+              "visible": false,
+              "dir": "ltr"
+            },
+            "opened": {
+              "x": 24,
+              "y": 74,
+              "w": 192,
+              "h": 122,
+              "opacity": 1,
+              "visible": true,
+              "dir": "ltr"
+            },
+            "closed": {
+              "x": 24,
+              "y": 74,
+              "w": 192,
+              "h": 122,
+              "opacity": 0,
+              "visible": false,
+              "dir": "ltr"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "interruption",
+      "status": "PASS",
+      "evidence": {
+        "selector": "main > div:first-child [role=menu]",
+        "runs": [
+          {
+            "status": "PASS",
+            "peak": 4.900352211235678,
+            "frames": 11
+          },
+          {
+            "status": "SKIPPED",
+            "reason": "already open at interruption"
+          },
+          {
+            "status": "PASS",
+            "peak": 4.876460610248741,
+            "frames": 12
+          }
+        ]
+      }
+    },
+    {
+      "id": "direction",
+      "status": "NOT_APPLICABLE",
+      "evidence": {
+        "selector": "main > div:first-child [role=menu]",
+        "runs": [
+          {
+            "status": "NOT_APPLICABLE",
+            "reason": "no horizontal travel",
+            "ltr": {
+              "dx": 0,
+              "dir": "ltr"
+            },
+            "rtl": {
+              "dx": 0,
+              "dir": "rtl"
+            }
+          },
+          {
+            "status": "NOT_APPLICABLE",
+            "reason": "no horizontal travel",
+            "ltr": {
+              "dx": 0,
+              "dir": "ltr"
+            },
+            "rtl": {
+              "dx": 0,
+              "dir": "rtl"
+            }
+          },
+          {
+            "status": "NOT_APPLICABLE",
+            "reason": "no horizontal travel",
+            "ltr": {
+              "dx": 0,
+              "dir": "ltr"
+            },
+            "rtl": {
+              "dx": 0,
+              "dir": "rtl"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

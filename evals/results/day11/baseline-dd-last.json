@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "tool": "kinetia interrupt_probe",
-  "version": "0.1.0",
-  "generatedAt": "2026-12-04T18:27:50.462Z",
+  "version": "1.0.0",
+  "generatedAt": "2026-12-04T19:03:49.041Z",
   "target": "http://localhost:4601/",
   "limits": [
     "Chromium only; Firefox and WebKit were not probed.",
@@ -16,7 +16,7 @@
       "id": "reduced-motion",
       "status": "PASS",
       "evidence": {
-        "selector": "main > div:last-child [role=menu]",
+        "selector": "main > div:last-child ul",
         "runs": [
           {
             "status": "PASS",
@@ -70,24 +70,22 @@
       "id": "interruption",
       "status": "FAIL",
       "evidence": {
-        "selector": "main > div:last-child [role=menu]",
+        "selector": "main > div:last-child ul",
         "runs": [
           {
             "status": "FAIL",
-            "peak": 7.06528832957225,
-            "frames": 10,
-            "reason": "incorrect settled position or missing open state"
-          },
-          {
-            "status": "FAIL",
-            "peak": 10.018583162769534,
+            "peak": 9.95313305574987,
             "frames": 11,
             "reason": "incorrect settled position or missing open state"
           },
           {
+            "status": "SKIPPED",
+            "reason": "already open at interruption"
+          },
+          {
             "status": "FAIL",
-            "peak": 7.058348197566761,
-            "frames": 10,
+            "peak": 10.00578050230774,
+            "frames": 11,
             "reason": "incorrect settled position or missing open state"
           }
         ]
@@ -97,7 +95,7 @@
       "id": "direction",
       "status": "SKIPPED",
       "evidence": {
-        "selector": "main > div:last-child [role=menu]",
+        "selector": "main > div:last-child ul",
         "runs": [
           {
             "status": "SKIPPED",

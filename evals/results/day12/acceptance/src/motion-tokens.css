@@ -1,0 +1,22 @@
+/*
+ * Kinetia motion tokens (web), copied from the kinetia skill's assets/motion-tokens.css.
+ * Do not invent new numbers; add new needs to this file.
+ */
+:root {
+  --motion-duration-press: 90ms;
+  --motion-duration-fast: 150ms;
+  --motion-duration-base: 240ms;
+  --motion-duration-slow: 380ms;
+  --motion-stagger-step: 30ms;
+  --motion-stagger-cap: 500ms;
+  --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --motion-travel: 1;              /* 0 under reduced motion: no travel, the fade stays */
+  --motion-dir: 1;
+}
+[dir="rtl"] { --motion-dir: -1; }
+[dir="ltr"] { --motion-dir: 1; }   /* fixes an ltr island inside an rtl page */
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-travel: 0; --motion-stagger-step: 0ms; }
+}

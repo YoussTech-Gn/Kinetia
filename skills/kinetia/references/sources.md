@@ -58,3 +58,4 @@ Sources opened 2026-12-04. Derived calculations and project defaults are identif
 | K52 | Expo skill `expo-animation` (SKILL.md, RECIPES.md; MIT) | https://github.com/expo/skills/tree/main/plugins/expo/skills/expo-animation | 2026-12-04 |
 | K53 | Expo UI BottomSheet (drop-in for @gorhom/bottom-sheet) | https://docs.expo.dev/versions/latest/sdk/ui/drop-in-replacements/bottomsheet/ | 2026-12-04 |
 | K54 | @gorhom/bottom-sheet (v5, package.json peers) | https://github.com/gorhom/react-native-bottom-sheet | 2026-12-04 |
+| K55 | Parcel CSS (now Lightning CSS) v1.8.0 release notes: `:dir()` downlevelled to `:lang()`; reproduced in a Vite 8 + Tailwind 4 build | https://github.com/parcel-bundler/parcel-css/releases/tag/v1.8.0 | 2026-12-04 |

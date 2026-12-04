@@ -88,14 +88,16 @@ Five tasks (dropdown, drawer, toasts, save button, bottom sheet), each run by th
 
 | Task | Without Kinetia | With Kinetia |
 |---|---|---|
-| Dropdown | 2 / 5 | 3 / 5 |
+| Dropdown | 2 / 5 | 2 / 5 |
 | Drawer | 4 / 5 | 5 / 5 |
 | Toasts | 2 / 4 | 3 / 4 |
 | Save button | 1 / 3 | 2 / 4 |
 | Bottom sheet | 2 / 3 | 3 / 3 |
-| **Total** | **11 / 20** | **16 / 21** |
+| **Total** | **11 / 20** | **15 / 21** |
 
-Kinetia scored higher on every task, but it did not make every task pass: the dropdown with Kinetia still failed the probe when the menu flipped upward, and two answers still failed the lint. Those findings became rules in the skill ([docs/DECISIONS.md](docs/DECISIONS.md), D-20).
+Kinetia scored higher on four tasks and tied on the dropdown. It did not make every task pass: the dropdown with Kinetia grew from the wrong corner in RTL once built (the build rewrote `:dir(rtl)` to `:lang()`), and two answers still failed the lint. Those findings became rules in the skill ([docs/DECISIONS.md](docs/DECISIONS.md), D-20 and D-21).
+
+Install check: a fresh agent given only this README installed Kinetia with `gh skill install` and did the dropdown task; its result passed the lint and every probe check on both menus ([evidence](evals/results/day12/)). One run, one model.
 
 Routing: on 25 prompts (13 should load Kinetia, 12 should not, 7 of them close calls meant for Provenia or Lumeni), the description chose correctly in 75 of 75 runs ([results](evals/results/README.md)).
 

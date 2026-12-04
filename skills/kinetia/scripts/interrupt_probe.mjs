@@ -35,6 +35,15 @@ export function reversal(before, after, open) {
   return { status: "PASS", peak, frames: before.length + after.length };
 }
 
+// After the reversal the element must be back in its closed state. A closed element that was hidden only has
+// to be hidden again: where an invisible element sits does not matter (a flipped menu may stay flipped while closed).
+export function settledBack(settled, initial) {
+  if (!settled || !initial) return false;
+  const hidden = s => !s.visible || s.opacity === 0;
+  if (hidden(initial)) return hidden(settled);
+  return distance(settled, initial) <= 1;
+}
+
 export function visibility({ initial, opened, closed }) {
   const hidden = s => !s || !s.visible || s.opacity === 0;
   const issues = [];
@@ -45,8 +54,11 @@ export function visibility({ initial, opened, closed }) {
 }
 
 // Check 3: horizontal travel must mirror when the element's own direction flips, and must not when it stays.
+// Travel is measured on the element's inline-start edge (left in LTR, right in RTL), so a scale pivoted on
+// the start corner counts as no travel in both directions, and a pivot that fails to mirror shows up as travel lost.
+const startEdge = (s, dir) => (dir === "rtl" && Number.isFinite(s?.w) ? s.x + s.w : s?.x);
 export function direction(ltr, rtl) {
-  const dx = s => (s.open?.x ?? NaN) - (s.initial?.x ?? NaN);
+  const dx = s => (startEdge(s.open, s.open?.dir) ?? NaN) - (startEdge(s.initial, s.open?.dir) ?? NaN);
   const [l, r] = [dx(ltr), dx(rtl)];
   const evidence = { ltr: { dx: l, dir: ltr.open?.dir }, rtl: { dx: r, dir: rtl.open?.dir } };
   if (!Number.isFinite(l) || !Number.isFinite(r)) return { status: "SKIPPED", reason: "missing samples", ...evidence };
@@ -139,8 +151,7 @@ export async function probe(browser, options) {
   return options.targets.map((target, i) => {
     const { before, after, open, settled } = normal[i];
     const motion = reversal(before, after, open);
-    if (motion.status === "PASS" && (!open?.visible || open.opacity < 0.99 || !settled ||
-        distance(settled, before[0]) > 1)) {
+    if (motion.status === "PASS" && (!open?.visible || open.opacity < 0.99 || !settledBack(settled, before[0]))) {
       motion.status = "FAIL";
       motion.reason = "incorrect settled position or missing open state";
     }

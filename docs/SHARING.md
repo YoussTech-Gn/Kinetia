@@ -24,7 +24,7 @@ Kinetia handles motion and touch response. Before it animates anything, it asks 
 
 On the web a bundled Chromium probe runs those checks and fails loudly. On React Native the agent follows a device checklist, and anything it could not test is labelled NOT_TESTED.
 
-I measured it on five tasks with the same model and tools, with and without the skill: 11/20 without, 16/21 with. Better on every task, not perfect on all of them, and the README says where it still failed.
+I measured it on five tasks with the same model and tools, with and without the skill: 11/20 without, 15/21 with. Better on four tasks, tied on one, and the README says where it still failed.
 
 MIT. Install with one command: gh skill install YoussTech-Gn/Kinetia kinetia
 https://github.com/YoussTech-Gn/Kinetia
@@ -53,7 +53,7 @@ Kinetia is a skill folder for Claude Code (also Cursor, Codex, Windsurf, Gemini 
 
 It makes the agent decide whether something should move at all, build it with the project's own stack, and then check it. On the web there is a Playwright probe that reverses every animation 80 ms in and fails on a jump, checks reduced motion, and checks RTL. On React Native it is a written device checklist.
 
-Measured on five tasks, same model and tools: 11/20 without the skill, 16/21 with it. The README lists what still failed.
+Measured on five tasks, same model and tools: 11/20 without the skill, 15/21 with it. The README lists what still failed.
 
 https://github.com/YoussTech-Gn/Kinetia (MIT)
 ```
