@@ -18,6 +18,12 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 **Plan day 11** — Run the five tasks with Kinetia (`node evals/run_tasks.mjs --mode with-skill`, same model and flags as the baseline, D-11), score Q1 and Q2 for both modes with the lint and probe, and record before/after GIFs.
 
+## Field trial on Daftar (2026-12-04, before day 11)
+
+Kinetia's workflow was applied by hand to the maintainer's Expo app on a separate branch (`kinetia/motion-pass` in a worktree; the main checkout was not touched). Daftar already has its own motion tokens, reduced-motion handling on every animated component, and a stagger inside 500 ms, so the skill kept its tokens (rule: reuse existing tokens). Three defects were found and fixed: the row swipe never mirrors in Arabic, a bottom sheet grabbed mid-flight jumps to the finger's zero, and a released sheet loses the finger's speed. TypeScript, ESLint and 67 Jest tests passed; the app bundled and rendered in Expo Go on the emulator. Swipe and sheet behaviour on the device were NOT_TESTED because Expo Go stopped rendering after a relaunch.
+
+**Gap in the skill to fix on day 11 or 12:** `motion-tokens.ts` and `references/mobile.md` derive `motionDir` from `I18nManager.isRTL`. Apps that switch language at runtime without `forceRTL` (Daftar, decision 0005) keep the native direction LTR, so `motionDir` stays 1 in Arabic. The skill must tell the agent to read the app's own RTL flag when it exists.
+
 ## Day 10 probe evidence
 
 On 2026-12-04 the probe gained check 3: with `--rtl` it sets `dir="rtl"` on the root, waits for running animations to settle, and compares the sign of each target's horizontal travel with its LTR run. Travel must mirror when the target's computed direction changes and must not when it stays (an LTR island). Each check runs `--runs` times (default 3) on sequential pages and FAILs on a strict majority. The report keeps Lumeni's keys plus `version` and `checks` (D-05).
