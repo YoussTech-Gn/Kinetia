@@ -47,6 +47,7 @@ A swipe action is motion plus a promise about where the action lives. Check thes
 - Allow one open row at a time. When a row starts to open, close the previously open one, and close it on scroll [K43]. Two open rows read as two pending deletions.
 - Nothing behind a closed row may show. On translucent surfaces put an opaque backing (with the row's corner radius) between the row and its actions, and keep the action transparent and untouchable until the row moves.
 - Swipe is hidden: keep the same action reachable by a visible control (tap, menu or detail screen) [K42].
+- To stop a press after a swipe, record the touch with plain listeners (`onTouchStart`, `onTouchMove`) and gate the press handler. Do not take the JS responder over a row: on Android it can block the native swipe pan.
 - When the app mirrors layout itself instead of the OS, `I18nManager.isRTL` stays false. Take the direction from the app's language and pass it to `motionDir` and to the swipe side.
 
 ## Motion preference and direction
@@ -68,5 +69,6 @@ Read `I18nManager.isRTL` through `motionDir` [K36]. For a logical horizontal off
 9. For list rows, open one row, then another: only one may stay open. Swipe the other way: nothing may appear, and the list must still scroll.
 10. Scroll the list starting on a row, straight and slightly diagonal, both ways: the list must move the full distance and no row may light up or open.
 11. With a row open, tap another row: it only closes the open row. Drag a closed row sideways and release: no page may open.
+12. Convert distances before judging a threshold: `adb shell input` uses pixels, React Native thresholds use density-independent points (pixels ÷ density). A 120 px drag on a 2.8x phone is only 43 pt.
 
 Report device, runtime and observations per check. Expo Go results apply to that client. Test a release build separately for performance claims.
