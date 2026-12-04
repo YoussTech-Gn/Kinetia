@@ -2,7 +2,7 @@
 
 Single place that says where the build is. Update it at the end of every plan day (see [AGENTS.md](../AGENTS.md)). Days and checks come from [PLAN.md](PLAN.md) section 8.
 
-Last updated: 2026-12-04 · Version in SKILL.md: 0.1.0 · Branch: `day-9/interrupt-probe`, remote `origin` = https://github.com/YoussTech-Gn/Kinetia
+Last updated: 2026-12-04 · Version in SKILL.md: 0.1.0 · Branch: `day-10/probe-rtl-runs` (local `main` holds days 5 to 9, not yet pushed), remote `origin` = https://github.com/YoussTech-Gn/Kinetia
 
 ## Day 5 review · 2026-12-04
 
@@ -16,7 +16,19 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 ## Next step
 
-**Plan day 10** — Check mirrored travel and LTR islands, repeat measurements and emit the shared JSON contract. Verify ten CI trials.
+**Plan day 11** — Run the five tasks with Kinetia (`node evals/run_tasks.mjs --mode with-skill`, same model and flags as the baseline, D-11), score Q1 and Q2 for both modes with the lint and probe, and record before/after GIFs.
+
+## Day 10 probe evidence
+
+On 2026-12-04 the probe gained check 3: with `--rtl` it sets `dir="rtl"` on the root, waits for running animations to settle, and compares the sign of each target's horizontal travel with its LTR run. Travel must mirror when the target's computed direction changes and must not when it stays (an LTR island). Each check runs `--runs` times (default 3) on sequential pages and FAILs on a strict majority. The report keeps Lumeni's keys plus `version` and `checks` (D-05).
+
+Local Chromium, three runs each, identical every run: good passed defects 2, 3, 4, 6 and 7; bad failed all five (drawer jump, reveal hidden, travel −48 px in both directions, island mirrored to +48 px, closed panel visible). Lint still rejects defects 1 and 5, so 7/7 are caught. Twelve unit tests pass. GitHub Actions ran the full workflow ten times on `day-10/probe-rtl-runs` (one push, nine dispatches, runs 47366777928 to 47366969380): all ten succeeded and printed the same fixture results.
+
+The reduced-motion check assumes a disclosure hidden when closed; always-visible targets FAIL it by design, and the report says so in `limits`.
+
+## Daftar re-test (2026-12-04, stopped)
+
+A second Expo Go run on an isolated Daftar copy produced three results. The CSS `out` transition and the `ui` spring reversed without a jump in all three (largest step 5.7 to 15 points against limits of 48 to 62). The screen's negative control did not fail as it should: samples reach JS late, so the teleport landed after the sample the check compared. The fix (largest step over all samples after reversal) was written but not run, because the maintainer asked to stop the Expo test. Day 7's Android evidence stands; this re-test adds no claim.
 
 ## Day 9 probe evidence
 
@@ -91,8 +103,8 @@ The accordion returned to zero height after reversal. Progress scale measured 0,
 | 3 References | 7 | `mobile.md`, `diagnose.md`, try `motion-tokens.ts` in a real Expo app | **DONE** | PASS on Android Expo Go. See [measurements](#day-7-android-evidence). |
 | 4 Tools | 8 | Fixtures + `stylelint-kinetia.config.mjs` + `tools/run_fixture_checks.mjs` (D-07, D-09) | **DONE** | [Day 8 fixture evidence](#day-8-fixture-evidence) |
 | 4 Tools | 9 | `interrupt_probe.mjs` checks 1 and 2, math helpers, `tools/interrupt_probe.test.mjs` | **DONE** | [Probe evidence](#day-9-probe-evidence) |
-| 4 Tools | 10 | Probe check 3 (RTL), `--runs 3`, Lumeni-shaped JSON (D-05), probe in CI | NEXT | |
-| 5 Proof | 11 | Five tasks with Kinetia vs baseline, before/after GIFs | TODO | |
+| 4 Tools | 10 | Probe check 3 (RTL), `--runs 3`, Lumeni-shaped JSON (D-05), probe in CI | **DONE** | PASS: 7/7 caught, good passes, same result in 10 CI runs. [Evidence](#day-10-probe-evidence) |
+| 5 Proof | 11 | Five tasks with Kinetia vs baseline, before/after GIFs | NEXT | |
 | 5 Proof | 12 | 5 new trigger prompts, final README, `llms.txt`, `SHARING.md`, Lumeni patch, v1.0.0 | TODO | |
 
 ## Waiting on the maintainer (Youssef)
@@ -111,6 +123,8 @@ npm ci --prefix skills/kinetia/scripts
 node tools/run_fixture_checks.mjs --lint
 node --test tools/interrupt_probe.test.mjs
 node tools/run_fixture_checks.mjs --probe
+node skills/kinetia/scripts/interrupt_probe.mjs --url <page> --trigger <sel> --target <sel> [--target <sel>] --rtl [--runs 3] [--out probe.json]
+gh workflow run ci.yml --ref <branch>   # repeated CI trials
 node tools/check_contract.mjs --provenia <path>/skills/provenia/SKILL.md
 node evals/run_tasks.mjs --mode baseline [--only 02-drawer] [--model sonnet]
 node evals/run_tasks.mjs --mode with-skill
