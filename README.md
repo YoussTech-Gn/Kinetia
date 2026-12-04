@@ -1,4 +1,4 @@
-# Kinetia
+# Kinetia — open-source AI agent skill for UI animation
 
 [![MIT license](https://img.shields.io/github/license/YoussTech-Gn/Kinetia)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/YoussTech-Gn/Kinetia)](https://github.com/YoussTech-Gn/Kinetia/commits/main)
@@ -12,6 +12,10 @@
 Kinetia is an [Agent Skill](https://agentskills.io) for websites and web apps (CSS, Tailwind v4, React, Next.js, Motion, GSAP) and React Native / Expo apps (Reanimated 4, Gesture Handler). It also reviews how controls respond to the finger: press feedback, scroll versus swipe, long press, enter and exit of sheets and dialogs. A smooth animation on a row that steals the scroll is still a defect.
 
 [Get started](#install) · [When to use Kinetia](#when-to-use-kinetia) · [Results](#measured-results) · [Contribute](CONTRIBUTING.md) · [Limits](#limits)
+
+## What is Kinetia?
+
+Kinetia is an open-source AI agent skill for building and checking UI animation and interaction motion. It helps coding agents work with CSS transitions, React and Next.js interfaces, and React Native or Expo gestures. It covers interrupted animations, reduced motion accessibility, and right-to-left (RTL) direction.
 
 ## When to use Kinetia
 

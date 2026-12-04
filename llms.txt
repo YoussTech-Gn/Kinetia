@@ -8,6 +8,14 @@ Kinetia is a folder: SKILL.md, references loaded on demand, motion tokens and a 
 
 Use Kinetia for UI animation and interaction issues such as interrupted drawer transitions, gesture-driven bottom sheets, reduced motion, and RTL motion. It can decide, implement, and verify motion within the capabilities available to the agent. Browser probe results apply to Chromium; mobile checks require a device or emulator. For whole-interface design use Provenia; for an evidence-based interface review use Lumeni.
 
+## Questions and answers
+
+- **What is Kinetia?** An open-source agent skill for UI animation and interaction motion on the web and in React Native.
+- **Can it fix an animation that jumps when interrupted?** It guides the agent to inspect and implement motion and includes an optional Chromium interruption probe.
+- **Does it check reduced motion and RTL?** The optional web probe checks both within its documented limits. Mobile checks use a device or emulator checklist.
+- **Where are the instructions?** Read the complete [SKILL.md](https://raw.githubusercontent.com/YoussTech-Gn/Kinetia/main/skills/kinetia/SKILL.md), then load its linked references as needed. Install the entire skill folder for normal use.
+- **Which agents can use it?** Agents that can read the skill's Markdown and accompanying files. The README lists installation paths for Claude Code, Codex, Cursor, Gemini CLI and Windsurf.
+
 ## Start
 
 - [README](https://github.com/YoussTech-Gn/Kinetia/blob/main/README.md): install for each agent, what the skill proves, measured results and limits.
