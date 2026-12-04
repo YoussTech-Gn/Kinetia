@@ -4,6 +4,10 @@ Versions follow [Semantic Versioning](https://semver.org/): a change to the skil
 
 ## [Unreleased]
 
+### Fixed
+- Reject invalid evaluation selections and failed agent responses before saving results. Handle repository paths containing spaces.
+- Validate source dates, version matching and contract inputs. Clarify pivot measurement, stagger edge cases and canceled transitions.
+
 ### Added
 - Day 5: sourced physics and budgets, Motion Spec Record with an illustrative save-button example, and dated source index (D-13).
 - Day 4: `SKILL.md` body (discover, decide, specify, implement, rules, prove; 831 words) and the trigger runner `evals/run_triggers.mjs` with `evals/sibling-descriptions.json`. Round 1 of the plan's description: 12/12 train, 8/8 validation.

@@ -1,0 +1,92 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { spawnSync } from "node:child_process";
+
+function fixture(t) {
+  const cwd = mkdtempSync(join(tmpdir(), "kinetia review "));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  for (const path of ["skills/kinetia", "tools", "CHANGELOG.md",
+    "evals/run_tasks.mjs", "evals/run_triggers.mjs", "evals/sibling-descriptions.json", "evals/triggers.json"]) {
+    cpSync(new URL("../" + path, import.meta.url), join(cwd, path), {
+      recursive: true, filter: p => !p.endsWith("node_modules"),
+    });
+  }
+  const write = (path, text) => writeFileSync(join(cwd, path), text);
+  const read = path => readFileSync(join(cwd, path), "utf8");
+  const run = (args, status, pattern) => {
+    const r = spawnSync(process.execPath, args, { cwd, encoding: "utf8",
+      env: { ...process.env, TEMP: cwd, TMP: cwd, TMPDIR: cwd } });
+    assert.equal(r.status, status, r.stderr);
+    assert.match(r.stderr + r.stdout, pattern);
+  };
+  return { cwd, write, read, run };
+}
+
+test("failed task runs preserve previous answers and reject unknown selections", t => {
+  const { cwd, write, read, run } = fixture(t);
+  const task = "evals/tasks/01-test";
+  const output = "evals/tasks/baseline/01-test";
+  mkdirSync(join(cwd, task, "project"), { recursive: true });
+  mkdirSync(join(cwd, output), { recursive: true });
+  write(task + "/TASK.md", "> Test prompt");
+  write(output + "/answer.md", "previous");
+  write("task-stub.mjs", `
+    import child from "node:child_process";
+    import { syncBuiltinESMExports } from "node:module";
+    child.spawnSync = () => ({ status: 0, stdout: process.argv.at(-1) });
+    syncBuiltinESMExports();
+  `);
+  const args = ["--import", "./task-stub.mjs", "evals/run_tasks.mjs", "--mode", "baseline"];
+  run([...args, "--only", "01-test,unknown"], 2, /existing tasks/);
+  run([...args, "invalid JSON"], 1, /Agent failed/);
+  run([...args, JSON.stringify({ is_error: true, result: "failed" })], 1, /Agent failed/);
+  assert.equal(read(output + "/answer.md"), "previous");
+  run([...args, JSON.stringify({ is_error: false, result: "new answer" })], 0, /saved/);
+  assert.match(read(output + "/answer.md"), /new answer/);
+});
+
+test("trigger runner rejects invalid options, malformed answers and failed processes", t => {
+  const { write, run, read } = fixture(t);
+  // Substitute a local process for Claude. No model calls or credentials required.
+  write("stub.mjs", `
+    import child from "node:child_process";
+    import { syncBuiltinESMExports } from "node:module";
+    const spawn = child.spawn;
+    child.spawn = () => spawn(process.execPath, ["-e",
+      "process.stdin.resume(); console.log(process.argv[1]); process.exitCode = +process.argv[2]",
+      process.argv.at(-2), process.argv.at(-1)]);
+    syncBuiltinESMExports();
+  `);
+  const args = ["--import", "./stub.mjs", "evals/run_triggers.mjs", "--label", "test", "--runs", "1", "--concurrency", "1"];
+  const prompts = JSON.parse(read("evals/triggers.json")).prompts.filter(p => p.expect === "no_trigger");
+  write("evals/triggers.json", JSON.stringify({ prompts: prompts.slice(0, 1) }));
+  run([...args, "--split", "typo"], 2, /Expected --split/);
+  run([...args, "not none", "0"], 1, /exactly one/);
+  run([...args, "none", "1"], 1, /exited with code/);
+  run([...args, "none", "0"], 0, /PASS/);
+});
+
+test("contract requires both curves even when durations match", t => {
+  const { cwd, write, run } = fixture(t);
+  cpSync(new URL("../docs/CONTRACT.md", import.meta.url), join(cwd, "docs/CONTRACT.md"));
+  const args = ["tools/check_contract.mjs", "--provenia", "sample.md"];
+  const bands = "## C2. Motion\nmicro-feedback 80–150 ms, small transitions 180–260 ms, sheets/screens 300–450 ms, sibling offsets around 30–60 ms\n";
+  write("sample.md", bands);
+  run(args, 1, /both Provenia C2 curves/);
+  write("sample.md", bands + "cubic-bezier(0.23, 1, 0.32, 1) and cubic-bezier(0.77, 0, 0.175, 1)\n## C3. Other");
+  run(args, 0, /ok:/);
+});
+
+test("repository check rejects invalid dates and partial version matches", t => {
+  const { read, write, run } = fixture(t);
+  const args = ["tools/check_repo.mjs"];
+  run(args, 0, /ok:/);
+  const path = "skills/kinetia/references/sources.md";
+  write(path, read(path).replace(/\d{4}-\d{2}-\d{2} \|/, "2026-02-31 |"));
+  const version = read("skills/kinetia/SKILL.md").match(/version: "([^"]+)"/)[1];
+  write("CHANGELOG.md", "## " + version + "1\n");
+  run(args, 1, /valid check date[\s\S]*no entry/);
+});

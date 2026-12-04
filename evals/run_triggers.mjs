@@ -21,6 +21,12 @@ const runs = Number(arg("--runs", 3));
 const conc = Number(arg("--concurrency", 6));
 const label = arg("--label", new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-"));
 const descFile = arg("--description-file");
+if (!["all", "train", "validation"].includes(split) ||
+    ![runs, conc].every(n => Number.isSafeInteger(n) && n > 0) ||
+    !label || !/^[\w.-]+$/.test(label)) {
+  console.error("Expected --split all|train|validation, positive integer runs and concurrency, and a filename-safe label.");
+  process.exit(2);
+}
 
 const skill = readFileSync(join(root, "skills/kinetia/SKILL.md"), "utf8");
 const kinetiaDesc = descFile ? readFileSync(descFile, "utf8").trim() : skill.match(/^description:\s*(.+)$/m)[1].trim();
@@ -43,11 +49,20 @@ const work = join(tmpdir(), "kinetia-triggers");
 mkdirSync(work, { recursive: true });
 
 function ask(text) {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const p = spawn("claude", ["-p", "--model", model, "--output-format", "text", "--tools", "", "--disable-slash-commands", "--no-session-persistence"], { cwd: work });
     let out = "";
     p.stdout.on("data", (d) => (out += d));
-    p.on("close", () => resolve((out.trim().toLowerCase().match(/\b(provenia|lumeni|kinetia|none)\b/) || ["?"])[0]));
+    p.stderr.resume();
+    p.on("error", reject);
+    p.stdin.on("error", reject);
+    p.on("close", (code) => {
+      const answer = out.trim().toLowerCase();
+      if (code !== 0) return reject(new Error("Agent exited with code " + code));
+      if (!["provenia", "lumeni", "kinetia", "none"].includes(answer))
+        return reject(new Error("Expected exactly one routing answer"));
+      resolve(answer);
+    });
     p.stdin.end(text);
   });
 }
@@ -55,14 +70,23 @@ function ask(text) {
 const jobs = prompts.flatMap((p) => Array.from({ length: runs }, (_, r) => ({ p, r })));
 const answers = new Map();
 let next = 0;
+let failure;
 await Promise.all(Array.from({ length: conc }, async () => {
-  while (next < jobs.length) {
+  while (!failure && next < jobs.length) {
     const { p, r } = jobs[next++];
-    const a = await ask(question(p.prompt));
-    if (!answers.has(p.id)) answers.set(p.id, []);
-    answers.get(p.id)[r] = a;
+    try {
+      const a = await ask(question(p.prompt));
+      if (!answers.has(p.id)) answers.set(p.id, []);
+      answers.get(p.id)[r] = a;
+    } catch (error) {
+      failure ??= p.id + " run " + (r + 1) + ": " + error.message;
+    }
   }
 }));
+if (failure || !prompts.length) {
+  console.error(failure || "No prompts selected");
+  process.exit(1);
+}
 
 const rows = prompts.map((p) => {
   const a = answers.get(p.id);

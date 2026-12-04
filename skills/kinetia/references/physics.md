@@ -2,6 +2,8 @@
 
 ## Pivot
 
+Measure the surface at its final layout size before applying the entrance transform. Use viewport coordinates for both the trigger and surface [K05]. The formula below assumes an axis-aligned, unscaled reference box. A collapsed or already transformed measurement can give the wrong pivot.
+
 Place the transform origin at the point where the triggering control meets the moving surface. If that point in viewport coordinates is `(x, y)` and the surface bounds start at `(left, top)` with dimensions `(width, height)`, use `((x - left) / width * 100%, (y - top) / height * 100%)`. Measure the actual attachment point after placement and flipping; mirror it when the placement mirrors. CSS transform origin percentages refer to the element's bounding box [K01]. Avoid dividing by zero for an unmeasurable surface.
 
 ## Springs

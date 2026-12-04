@@ -19,7 +19,7 @@ Templates: [motion-tokens.css](../assets/motion-tokens.css) and [motion-tokens.t
 
 ## Rules the templates encode
 
-- **Reduce means less travel, not zero time.** Multiply distances by `--motion-travel`. Under reduced motion it becomes 0: nothing moves across the screen, the fade stays, and `transitionend` still fires. CSS variables do not reach Motion, GSAP or Reanimated: use `useReducedMotion()` (Motion, Reanimated) or `gsap.matchMedia()` there.
+- **Reduce travel.** Multiply distances by `--motion-travel`. Under reduced motion it becomes 0 and the fade can remain. Never depend on `transitionend` alone to finish a state change. Unchanged properties may have no transition, and canceled transitions emit no end event [K04]. For Motion and Reanimated use `useReducedMotion()`. For GSAP use `gsap.matchMedia()`.
 - **Hide closed things with more than a transform.** A closed drawer moved off-screen with `translateX(100%)` alone appears on top of the page when travel is 0. Also set `opacity: 0` and `visibility: hidden`, and delay the `visibility` change on close by the slow duration.
 - **Both direction rules.** Keep `[dir="rtl"] { --motion-dir: -1 }` and `[dir="ltr"] { --motion-dir: 1 }`, so an LTR island (a code editor) inside an RTL page does not inherit `-1`.
 - **Reanimated curves are functions.** Use `cubicBezier(0.23, 1, 0.32, 1)`, never the string `'cubic-bezier(...)'`.

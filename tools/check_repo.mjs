@@ -45,7 +45,15 @@ if (existsSync(sourcesPath)) {
   const defined = new Set([...read(sourcesPath).matchAll(/^\| (K\d{2}) \|/gm)].map((m) => m[1]));
   for (const id of used) if (!defined.has(id)) errors.push(`source ID ${id} used but not defined in references/sources.md`);
   for (const id of defined) if (!used.has(id)) errors.push(`source ID ${id} defined but never cited`);
-  for (const m of read(sourcesPath).matchAll(/^\| (K\d{2}) \|.*$/gm)) if (!/\d{4}-\d{2}-\d{2}/.test(m[0])) errors.push(`sources.md: ${m[1]} has no check date (YYYY-MM-DD)`);
+  const seen = new Set();
+  for (const [row, id] of read(sourcesPath).matchAll(/^\| (K\d{2}) \|.*$/gm)) {
+    if (seen.has(id)) errors.push(`sources.md: duplicate source ID ${id}`);
+    seen.add(id);
+    const date = row.split("|")[4]?.trim() ?? "";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) ||
+        new Date(date).toISOString().slice(0, 10) !== date)
+      errors.push(`sources.md: ${id} needs a valid check date (YYYY-MM-DD)`);
+  }
 } else if (used.size) errors.push(`source IDs cited (${[...used].join(", ")}) but references/sources.md does not exist`);
 else notes.push("references/sources.md not written yet (plan day 5)");
 
@@ -61,10 +69,12 @@ else {
     for (const k of ["name:", "description:", "license:", "version:"]) if (!fm[1].includes(k)) errors.push(`SKILL.md frontmatter missing ${k}`);
     const name = fm[1].match(/^name:\s*(.+)$/m)?.[1].trim();
     if (name !== "kinetia") errors.push(`SKILL.md name must be "kinetia" (matches its folder), got "${name}"`);
-    const desc = fm[1].match(/^description:\s*(.+)$/m)?.[1].trim() ?? "";
+    const desc = fm[1].match(/^description:[ \t]*(.*)$/m)?.[1].trim() ?? "";
+    if (!desc) errors.push("SKILL.md description is empty");
     if (desc.length > 1024) errors.push(`SKILL.md description is ${desc.length} chars (max 1,024)`);
     if (/<|>/.test(desc)) errors.push("SKILL.md description must not contain XML tags");
-    ver = fm[1].match(/version:\s*"([^"]+)"/)?.[1];
+    ver = fm[1].match(/^metadata:[ \t]*\r?\n(?:[ \t]+.*\r?\n)*?[ \t]+version:[ \t]*"([^"\r\n]+)"[ \t]*$/m)?.[1];
+    if (!ver) errors.push("SKILL.md needs a quoted metadata.version");
     const words = skill.slice(fm[0].length).split(/\s+/).filter(Boolean).length;
     if (words > 1200) errors.push(`SKILL.md body is ${words} words (max 1,200)`);
     notes.push(`SKILL.md body ${words} words, description ${desc.length} chars`);
@@ -72,7 +82,7 @@ else {
 }
 const log = existsSync(join(root, "CHANGELOG.md")) ? read(join(root, "CHANGELOG.md")) : "";
 if (!log) errors.push("CHANGELOG.md is missing");
-else if (ver && !log.includes(`## ${ver}`)) errors.push(`CHANGELOG.md has no entry for ${ver}`);
+else if (ver && !log.split(/\r?\n/).some(line => line.trim() === `## ${ver}`)) errors.push(`CHANGELOG.md has no entry for ${ver}`);
 
 // 4. Token parity between motion-tokens.css and motion-tokens.ts.
 const cssPath = join(skillDir, "assets", "motion-tokens.css");

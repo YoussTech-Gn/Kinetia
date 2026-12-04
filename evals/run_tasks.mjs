@@ -11,8 +11,9 @@ import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync, ex
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
-const root = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+const root = fileURLToPath(new URL("..", import.meta.url));
 const arg = (name, def) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : def; };
 const mode = arg("--mode");
 if (!["baseline", "with-skill"].includes(mode)) { console.error("usage: --mode baseline|with-skill"); process.exit(2); }
@@ -21,6 +22,10 @@ const agent = arg("--agent-cmd", "claude");
 const only = arg("--only", "")?.split(",").filter(Boolean);
 const tasksDir = join(root, "evals/tasks");
 const tasks = readdirSync(tasksDir).filter((d) => /^\d\d-/.test(d) && (!only?.length || only.includes(d)));
+if (!tasks.length || (process.argv.includes("--only") && (!only?.length || only.some(t => !tasks.includes(t))))) {
+  console.error("Expected --only to name existing tasks");
+  process.exit(2);
+}
 
 const promptOf = (task) => {
   const md = readFileSync(join(tasksDir, task, "TASK.md"), "utf8");
@@ -38,7 +43,11 @@ for (const task of tasks) {
   const r = spawnSync(agent, ["-p", prompt, "--model", model, "--output-format", "json", "--permission-mode", "acceptEdits",
     "--allowedTools", "Read,Write,Edit,Glob,Grep", "--no-session-persistence"], { cwd: work, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, timeout: 30 * 60 * 1000 });
   let result = {};
-  try { result = JSON.parse(r.stdout); } catch { result = { result: r.stdout, parse_error: true }; }
+  try { result = JSON.parse(r.stdout); } catch { result = null; }
+  if (r.error || r.status !== 0 || result?.is_error || typeof result?.result !== "string" || !result.result.trim()) {
+    console.error(task + ": " + (r.error?.message || r.stderr?.trim() || "Agent failed or returned no valid answer"));
+    process.exit(1);
+  }
   const out = join(tasksDir, mode, task);
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
