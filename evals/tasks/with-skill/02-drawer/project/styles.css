@@ -1,0 +1,60 @@
+/* Motion tokens (Kinetia). Reuse these names; do not invent new numbers. */
+:root {
+  --motion-duration-fast: 150ms;
+  --motion-duration-slow: 380ms;   /* sheets, drawers */
+  --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-travel: 1;              /* 0 under reduced motion: no travel, the fade stays */
+  --motion-dir: 1;
+}
+[dir="rtl"] { --motion-dir: -1; }
+[dir="ltr"] { --motion-dir: 1; }   /* keeps an ltr island inside an rtl page correct */
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-travel: 0; }
+}
+
+body { margin: 0; font-family: system-ui, sans-serif; }
+header { display: flex; gap: 8px; padding: 12px; }
+
+.drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: #fff;
+  box-shadow: 0 0 24px rgb(0 0 0 / 0.2);
+
+  /* Closed: pushed past the inline-end edge (right in LTR, left in RTL),
+     and also faded + hidden so it never shows when travel is 0. */
+  transform: translateX(calc(100% * var(--motion-dir) * var(--motion-travel)));
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drawer {
+    transition:
+      transform var(--motion-duration-slow) var(--motion-ease-out),
+      opacity var(--motion-duration-fast) linear,
+      visibility 0s linear var(--motion-duration-slow);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer {
+    transition:
+      opacity var(--motion-duration-fast) linear,
+      visibility 0s linear var(--motion-duration-fast);
+  }
+}
+
+.drawer.is-open {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s; /* become visible immediately on open */
+}

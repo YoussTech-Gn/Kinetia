@@ -1,0 +1,64 @@
+/* Motion tokens (Kinetia). Reuse these names; do not add new timing numbers. */
+:root {
+  --motion-duration-press: 90ms;
+  --motion-duration-fast: 150ms;
+  --motion-duration-base: 240ms;
+  --motion-duration-slow: 380ms;
+  --motion-stagger-step: 30ms;
+  --motion-stagger-cap: 500ms;
+  --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --motion-travel: 1;
+  --motion-dir: 1;
+}
+[dir="rtl"] { --motion-dir: -1; }
+[dir="ltr"] { --motion-dir: 1; }
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-travel: 0; --motion-stagger-step: 0ms; }
+}
+
+body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+
+/* Spacing lives inside each toast (not `gap`) so a leaving toast collapses its own space. */
+.toasts { position: fixed; inset-block-end: 16px; inset-inline-end: 16px; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+
+.toast {
+  /* Short nudge from the inline-end edge the stack is pinned to. Mirrors in RTL, 0 under reduced motion. */
+  --toast-offset: calc(24px * var(--motion-dir) * var(--motion-travel));
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: none;
+  transition:
+    transform var(--motion-duration-base) var(--motion-ease-out),
+    opacity var(--motion-duration-fast) linear;
+  transition-delay: var(--enter-delay, 0ms);
+}
+@starting-style {
+  .toast { opacity: 0; transform: translateX(var(--toast-offset)); }
+}
+
+.toast-clip { min-height: 0; overflow: hidden; }
+.toast-body { margin-block-start: 8px; padding: 10px 14px; border-radius: 8px; background: #1f2937; color: #fff; min-inline-size: 220px; }
+
+/* Exit: fade and nudge back out, then the row collapses so the stack closes up without a jump. */
+.toast.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(var(--toast-offset));
+  grid-template-rows: 0fr;
+  transition:
+    transform var(--motion-duration-fast) var(--motion-ease-out),
+    opacity var(--motion-duration-fast) linear,
+    grid-template-rows var(--motion-duration-base) var(--motion-ease-in-out),
+    visibility 0s linear var(--motion-duration-fast);
+}
+@media (prefers-reduced-motion: reduce) {
+  /* No sliding stack: fade out, then the row closes in one step. */
+  .toast.is-leaving {
+    transition:
+      opacity var(--motion-duration-fast) linear,
+      grid-template-rows 0s linear var(--motion-duration-fast),
+      visibility 0s linear var(--motion-duration-fast);
+  }
+}

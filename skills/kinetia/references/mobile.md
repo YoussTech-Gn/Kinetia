@@ -39,6 +39,18 @@ For direct manipulation use Gesture Handler and a shared value. Follow the insta
 - On release, select the destination from the current position and velocity. For an offset measured in points, use `offset.value = withSpring(target, { ...motionSprings.ui, velocity })` [K34]. Convert velocity to the same units and sign as the offset. Use damping, stiffness and mass together. Omit duration and dampingRatio from that preset.
 - On cancellation, settle to a valid state. Ignore stale completion callbacks after reversal. A second press must not duplicate a pending action.
 
+## Reuse before building
+
+Check these before writing a sheet, swipe row or drag by hand. Verify each one against the project's versions; the facts below were checked on 2026-12-04.
+
+| Need | First choice | Notes |
+|---|---|---|
+| A sheet that is its own screen | Expo Router `presentation: 'formSheet'` [K52] | The platform's real sheet: drag, detents and backdrop for free. |
+| A sheet inside a screen | `BottomSheet` from `@expo/ui/community/bottom-sheet` (Expo SDK 58, runs in Expo Go) [K53] | Native sheet (SwiftUI on iOS, Compose on Android), API close to `@gorhom/bottom-sheet`. No custom backdrop or handle; keyboard props are ignored. Check its stability in the SDK changelog. |
+| A sheet with a custom look, inline peek or keyboard handling | `@gorhom/bottom-sheet` v5 [K54] | Built and tested on Reanimated 3 and Gesture Handler 2; its peer range accepts Gesture Handler 3, which is untested. Try it on a device before adopting it. |
+| Swipe actions on a row | `ReanimatedSwipeable` from Gesture Handler [K43] | Already in most Expo apps. It does not close other rows, offer `failOffsetY`, or stop the row's press after a drag: add those yourself (next section). |
+| Press feedback, drag and fling recipes | The `expo-animation` skill (Expo with Emil Kowalski) [K52] | When it is installed, use its recipes for construction and Kinetia for the interaction audit, RTL, reduced motion and proof. When the two disagree, check the sources and say which you followed. |
+
 ## Swipe actions on list rows
 
 A swipe action is motion plus a promise about where the action lives. Check these before tuning timing:

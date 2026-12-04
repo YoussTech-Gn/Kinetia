@@ -22,6 +22,8 @@ Before writing any motion code, read the project:
 
 Then open only the references the task needs: [tokens.md](references/tokens.md) always; [interaction.md](references/interaction.md) whenever you review an existing app or screen, or before calling a mobile task done; [web.md](references/web.md) for web, [mobile.md](references/mobile.md) for Expo / React Native; [physics.md](references/physics.md) for springs, pivots and stagger; [diagnose.md](references/diagnose.md) when motion already exists and feels wrong. Never add a new animation library without the user's permission; use what is installed.
 
+**Reuse before building.** Before writing a gesture, sheet, swipe row or scroll effect by hand, look for, in this order: a platform component (a native sheet, menu or swipe action), a proven library the project already has or could add, and an installed skill that covers it (for Expo, the official `expo-animation` skill [K52]). Name what you found and why you used it or not. Hand-written code is the last option, and it still has to pass every check here. [mobile.md](references/mobile.md#reuse-before-building) lists the known options.
+
 When you review an existing app, first do the **fit** step and the **inventory** of [interaction.md](references/interaction.md): what the product is for, whether its layout lets the interactions work, and every element that reacts to touch on each screen. Design problems go to Provenia and usability problems to Lumeni when they are installed (they are the same family); otherwise report them with a proposed fix. Do not restyle the app on your own.
 
 ## 2. Decide

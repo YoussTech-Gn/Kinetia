@@ -92,3 +92,8 @@ On 2026-12-04 the core [shorthand rule](https://stylelint.io/user-guide/rules/de
 - **Checked against sources:** slop 8 dp and long press 400 ms (Android, K48; the brief said about 500 ms, React Native's default is 500 ms, so the rule says 400–500 ms); swipe threshold half the travel plus a fling velocity (K49); ease-out in and ease-in out (K50); progress after about 300 ms (NN/g limits, K51).
 - **Kept from Kinetia over the brief:** "never ship the default boring version" became "polish is precise response and clear state, not more animation", because `still` remains a valid decision in SKILL.md step 2. Empty, error and overflow states are handed to Lumeni.
 - **Applied to Daftar:** swipe rows moved at half the finger's speed (`friction 2`); now 1:1. Chip long press 350 ms became 400 ms.
+
+## D-19 · Reuse before building · ACCEPTED
+
+- **What:** Kinetia tells the agent to look for a platform component, a proven library or an installed skill before writing a gesture, sheet, swipe row or scroll effect by hand, and to say what it found. `mobile.md` gains a "Reuse before building" table (Expo Router `formSheet`, `@expo/ui` BottomSheet, `@gorhom/bottom-sheet` v5, `ReanimatedSwipeable`, the official `expo-animation` skill). Libraries are recommended, never bundled into Kinetia.
+- **Why:** the maintainer's rule on 2026-12-04: "don't reinvent the wheel". The Daftar work used `ReanimatedSwipeable` but a hand-built sheet. The official Expo skill (`expo-animation`, with Emil Kowalski) overlaps Kinetia's construction advice; Kinetia keeps what it adds (interaction audit, RTL, proof, the Provenia and Lumeni family) and defers to it for recipes when it is installed.

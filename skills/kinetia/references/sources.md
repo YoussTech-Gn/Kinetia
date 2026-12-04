@@ -55,3 +55,6 @@ Sources opened 2026-12-04. Derived calculations and project defaults are identif
 | K49 | AndroidX ItemTouchHelper.Callback (swipe threshold 0.5, escape velocity) | https://developer.android.com/reference/androidx/recyclerview/widget/ItemTouchHelper.Callback | 2026-12-04 |
 | K50 | Material Design: easing (decelerate in, accelerate out) | https://m2.material.io/design/motion/speed.html | 2026-12-04 |
 | K51 | NN/g: response time limits | https://www.nngroup.com/articles/response-times-3-important-limits/ | 2026-12-04 |
+| K52 | Expo skill `expo-animation` (SKILL.md, RECIPES.md; MIT) | https://github.com/expo/skills/tree/main/plugins/expo/skills/expo-animation | 2026-12-04 |
+| K53 | Expo UI BottomSheet (drop-in for @gorhom/bottom-sheet) | https://docs.expo.dev/versions/latest/sdk/ui/drop-in-replacements/bottomsheet/ | 2026-12-04 |
+| K54 | @gorhom/bottom-sheet (v5, package.json peers) | https://github.com/gorhom/react-native-bottom-sheet | 2026-12-04 |

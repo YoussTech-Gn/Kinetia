@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* Kinetia motion tokens (values from the shared token set; do not invent new numbers). */
+:root {
+  --motion-duration-press: 90ms;
+  --motion-duration-fast: 150ms;
+  --motion-duration-base: 240ms;
+  --motion-duration-slow: 380ms;
+  --motion-stagger-step: 30ms;
+  --motion-stagger-cap: 500ms;
+  --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --motion-travel: 1; /* 0 under reduced motion: no scale/travel, the fade stays */
+  --motion-dir: 1;
+}
+[dir="rtl"] { --motion-dir: -1; }
+[dir="ltr"] { --motion-dir: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-travel: 0; --motion-stagger-step: 0ms; }
+}
+
+/*
+ * Account dropdown: grows out of the button's inline-start corner.
+ * Opens below  -> pivot is the menu's top edge    (the edge touching the button).
+ * Flips above  -> pivot is the menu's bottom edge (the edge touching the button).
+ * The menu is anchored with `start-0`, so in RTL its pivot moves to the right corner.
+ */
+.dropdown-menu {
+  --dropdown-nudge: -4px; /* opens below: starts slightly up, toward the button */
+  transform-origin: top left;
+  opacity: 0;
+  visibility: hidden; /* never hidden by transform alone */
+  pointer-events: none;
+  scale: calc(1 - 0.05 * var(--motion-travel));
+  translate: 0 calc(var(--dropdown-nudge) * var(--motion-travel));
+  /* Closing: faster, and stay visible until the fade/scale has finished. */
+  transition:
+    opacity var(--motion-duration-fast) var(--motion-ease-out),
+    scale var(--motion-duration-fast) var(--motion-ease-out),
+    translate var(--motion-duration-fast) var(--motion-ease-out),
+    visibility 0s linear var(--motion-duration-fast);
+}
+.dropdown-menu[data-placement="top"] {
+  --dropdown-nudge: 4px; /* opens above: starts slightly down, toward the button */
+  transform-origin: bottom left;
+}
+/* :dir() follows the nearest dir, so an RTL island in an LTR page (or the reverse) is right. */
+.dropdown-menu:dir(rtl) { transform-origin: top right; }
+.dropdown-menu[data-placement="top"]:dir(rtl) { transform-origin: bottom right; }
+
+.dropdown-menu[data-state="open"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  scale: 1;
+  translate: 0 0;
+  transition:
+    opacity var(--motion-duration-fast) var(--motion-ease-out),
+    scale var(--motion-duration-base) var(--motion-ease-out),
+    translate var(--motion-duration-base) var(--motion-ease-out),
+    visibility 0s linear 0s;
+}
