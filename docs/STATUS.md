@@ -2,7 +2,7 @@
 
 Single place that says where the build is. Update it at the end of every plan day (see [AGENTS.md](../AGENTS.md)). Days and checks come from [PLAN.md](PLAN.md) section 8.
 
-Last updated: 2026-12-04 · Version in SKILL.md: 0.1.0 · Branch: `day-10/probe-rtl-runs` (local `main` holds days 5 to 9, not yet pushed), remote `origin` = https://github.com/YoussTech-Gn/Kinetia
+Last updated: 2026-12-04 · Version in SKILL.md: 0.1.0 · Branch: `main` (days 1 to 10 pushed 2026-12-04, CI run 47368110548 green), remote `origin` = https://github.com/YoussTech-Gn/Kinetia
 
 ## Day 5 review · 2026-12-04
 
