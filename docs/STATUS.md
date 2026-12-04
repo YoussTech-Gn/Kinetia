@@ -16,7 +16,7 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 ## Next step
 
-**Release v1.0.0** once the maintainer says so: push `main` and tag `v1.0.0`, create the GitHub release from the CHANGELOG section, set the repo settings listed in [SHARING.md](SHARING.md), and apply the two patches in [upstream/](upstream/README.md) in Provenia and Lumeni (maintainer only). Day 12 is done; see the [Day 12 section](#day-12-proof-and-release-prep-2026-12-04).
+**v1.0.0 released 2026-12-04** ([release](https://github.com/YoussTech-Gn/Kinetia/releases/tag/v1.0.0); CI green on `3e90cb2`; `gh skill install YoussTech-Gn/Kinetia kinetia --agent claude-code` checked from GitHub, resolves to the tag). Left for the maintainer: the repo settings listed in [SHARING.md](SHARING.md), and the two patches in [upstream/](upstream/README.md) for Provenia and Lumeni. After that: D-01 (press 90 ms) and the live-mode roadmap. Day 12 is done; see the [Day 12 section](#day-12-proof-and-release-prep-2026-12-04).
 
 ## Day 12: proof and release prep (2026-12-04)
 
@@ -135,7 +135,7 @@ The accordion returned to zero height after reversal. Progress scale measured 0,
 | 4 Tools | 9 | `interrupt_probe.mjs` checks 1 and 2, math helpers, `tools/interrupt_probe.test.mjs` | **DONE** | [Probe evidence](#day-9-probe-evidence) |
 | 4 Tools | 10 | Probe check 3 (RTL), `--runs 3`, Lumeni-shaped JSON (D-05), probe in CI | **DONE** | PASS: 7/7 caught, good passes, same result in 10 CI runs. [Evidence](#day-10-probe-evidence) |
 | 5 Proof | 11 | Five tasks with Kinetia vs baseline, before/after GIFs | **DONE** | Baseline 11/20, with Kinetia 15/21 (D-20 lint, D-21 probe). [Day 11](#day-11-with-kinetia-vs-baseline-2026-12-04) |
-| 5 Proof | 12 | 5 new trigger prompts, final README, `llms.txt`, `SHARING.md`, Lumeni patch, v1.0.0, plus day 11 findings | **DONE** (tag pending the maintainer) | Trigger round2 PASS: 5 new prompts, 25/25 unanimous ([results](../evals/results/README.md)). Acceptance PASS: a fresh agent installed from the README alone and its dropdown passed lint and probe ([Day 12](#day-12-proof-and-release-prep-2026-12-04)). |
+| 5 Proof | 12 | 5 new trigger prompts, final README, `llms.txt`, `SHARING.md`, Lumeni patch, v1.0.0, plus day 11 findings | **DONE** (v1.0.0 released) | Trigger round2 PASS: 5 new prompts, 25/25 unanimous ([results](../evals/results/README.md)). Acceptance PASS: a fresh agent installed from the README alone and its dropdown passed lint and probe ([Day 12](#day-12-proof-and-release-prep-2026-12-04)). |
 
 ## Waiting on the maintainer (Youssef)
 
