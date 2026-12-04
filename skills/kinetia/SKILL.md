@@ -20,7 +20,7 @@ Before writing any motion code, read the project:
 - Existing motion tokens (`--motion-*`, Provenia tokens, a design system)? Reuse them.
 - Is the product shipped in an RTL language (`dir="rtl"`, `I18nManager`)?
 
-Then open only the references the task needs: [tokens.md](references/tokens.md) always; `references/web.md` for web, `references/mobile.md` for Expo / React Native; [physics.md](references/physics.md) for springs, pivots and stagger; `references/diagnose.md` when motion already exists and feels wrong. Never add a new animation library without the user's permission; use what is installed.
+Then open only the references the task needs: [tokens.md](references/tokens.md) always; [web.md](references/web.md) for web, `references/mobile.md` for Expo / React Native; [physics.md](references/physics.md) for springs, pivots and stagger; `references/diagnose.md` when motion already exists and feels wrong. Never add a new animation library without the user's permission; use what is installed.
 
 ## 2. Decide
 

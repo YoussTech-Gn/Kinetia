@@ -65,3 +65,7 @@ Checked with `npm view` on 2026-12-03: Expo SDK 58.1.1, React Native 0.88.1, Rea
 ## D-13 · Substitute a labeled save-button example · ACCEPTED
 
 The first research report referenced by PLAN.md sections 3 and 8 is not present in this repository, and its original chapter 9 example could not be recovered from the available project material. Day 5 uses a newly constructed, explicitly labeled example covering the stated four states, double press and failure instead of attributing invented details to that report. The physics guidance is derived from opened sources and the plan's stated requirements. Replace or reconcile the example if the original report becomes available.
+
+## D-14 · Distinguish discrete transition support from animated exits · ACCEPTED
+
+On 2026-12-04, Web Features retained Baseline 2024 under review for transition behavior while MDN marked the longhand limited. See K07 and K25 in the [source index](../skills/kinetia/references/sources.md). The [web reference](../skills/kinetia/references/web.md) records both and guards discrete top-layer exits separately. Firefox and WebKit closed immediately in the tested builds. Next.js guidance also scopes the experimental flag to the release that introduced it, since React stability alone does not establish router behavior.

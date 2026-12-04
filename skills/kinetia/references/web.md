@@ -1,0 +1,119 @@
+# Web motion
+
+Load the project's [motion tokens](tokens.md) first. Keep the final UI usable when an animation rule is ignored. Use the [source index](sources.md) for the compatibility evidence.
+
+## Baseline and fallbacks
+
+| Feature | Status | Source | Checked | Fallback |
+|---|---|---|---|---|
+| `@starting-style` | Baseline 2024 | [K06] | 2026-12-04 | Open immediately in the final style. |
+| `transition-behavior` | Web Features lists Baseline 2024 under review. MDN marks the longhand limited. | [K25] [K07] | 2026-12-04 | Keep the opacity transition separate and allow instant close. |
+| `overlay` | Limited | [K08] | 2026-12-04 | Let the browser remove the top layer immediately. |
+| `animation-timeline` | Baseline 2026 | [K09] | 2026-12-04 | Hide decorative progress. Keep meaningful progress in text. |
+| `interpolate-size` | Limited | [K10] | 2026-12-04 | Use the grid pattern below. |
+| `grid-template-rows` | Widely available | [K11] | 2026-12-04 | Allow instant expansion if track interpolation is missing. |
+
+## Dialog and popover
+
+Use native open and close methods. Give the dialog an accessible name and a close control. Check native popover support before enhancing an inline disclosure. Apply the popover class only where the native API exists. The opacity fade has no spatial travel and can remain under reduced motion. Do not delay focus restoration or wait for an exit event [K04].
+
+```html
+<dialog class="panel" aria-label="Details"><form method="dialog"><button>Close</button></form></dialog>
+<button popovertarget="info">Info</button>
+<div id="info" class="panel" popover>More information</div>
+```
+
+```css
+dialog.panel, [popover].panel {
+  opacity: 0;
+  transition: opacity var(--motion-duration-fast) var(--motion-ease-out);
+}
+dialog.panel[open], .panel:is(:popover-open) { opacity: 1; }
+@starting-style {
+  dialog.panel[open], .panel:is(:popover-open) { opacity: 0; }
+}
+@supports (transition-behavior: allow-discrete) and (overlay: auto) {
+  dialog.panel, [popover].panel {
+    transition-property: opacity, display, overlay;
+    transition-behavior: allow-discrete;
+  }
+}
+```
+
+Place the starting rule after the open styles. The discrete exit needs both display and top-layer retention. Parsing a property alone does not prove the exit renders [K06] [K07] [K08].
+
+## Accordion
+
+```html
+<button id="toggle" aria-controls="details" aria-expanded="false">Details</button>
+<div class="fold" id="details" inert><div>Accordion content</div></div>
+```
+
+On each activation, invert the panel's `inert` state and set the button's `aria-expanded` to its inverse. Move focus to the button before collapsing a panel that contains focus. Keep padding inside the clipped child on a nested wrapper. Where inert is unavailable, toggle `hidden` and use an instant disclosure.
+
+```css
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--motion-duration-base) var(--motion-ease-out);
+}
+.fold > div { min-height: 0; overflow: hidden; }
+.fold:not([inert]) { grid-template-rows: 1fr; }
+@media (prefers-reduced-motion: reduce) {
+  .fold { transition: none; }
+}
+```
+
+## Decorative reading progress
+
+Use `<div class="reading" aria-hidden="true"></div>` on a vertically scrolling document. Set the timeline after the animation shorthand [K09]. The logical start edge follows the nearest direction. Hide this decoration for reduced motion.
+
+```css
+.reading { display: none; }
+@keyframes read { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@supports (animation-timeline: scroll(root block)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reading {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      height: 0.2rem;
+      background: currentColor;
+      transform-origin: left;
+      animation: read auto linear both;
+      animation-timeline: scroll(root block);
+    }
+    .reading:dir(rtl) { transform-origin: right; }
+  }
+}
+```
+
+## Tailwind v4
+
+The isolated build below scans one file. In an existing application keep its normal source discovery. Include the optional animation import only if installed. Use inline theme resolution for locally scoped easing variables [K12] and pass duration variables directly [K22].
+
+```css
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@source "./index.html";
+@theme inline {
+  --ease-kinetia: var(--motion-ease-out);
+}
+```
+
+```html
+<div class="transition-opacity duration-(--motion-duration-fast) ease-kinetia starting:opacity-0">Ready</div>
+<div class="motion-safe:animate-in motion-safe:fade-in">Saved</div>
+```
+
+The first example fades on insertion [K13]. The second uses the optional plugin for one-way feedback [K14]. Prefer reversible transitions for toggles. Keep the underlying label visible when motion is disabled.
+
+## React and animation libraries
+
+- **Motion.** Import `LazyMotion` from `motion/react` and `* as m` from `motion/react-m`. Render `m.div` inside the provider. Use `domAnimation` for simple effects and load features asynchronously when deferral matters. Motion estimates about 43 kB for the full component and just over 5 kB initially for the minimal path [K15]. Measure the production build separately. Use `useReducedMotion()` to remove travel [K23].
+- **GSAP.** Scope `useGSAP` from `@gsap/react` to the component root [K16]. Add travel only inside a `gsap.matchMedia()` no-preference callback. Revert the media context on cleanup and keep the resting state visible [K17]. Review Webflow's GSAP Standard License, especially before embedding a visual animation builder [K18].
+- **React.** React 19.3 stabilized `<ViewTransition>` [K24]. Wrap the changing child and schedule nonurgent updates with `startTransition` [K19]. Keep urgent feedback immediate and bypass optional transitions for reduced motion. Next.js 15.2 introduced an experimental flag [K20]. Later App Router releases discuss View Transitions separately [K26]. Check the installed router version before copying a flag or promising route animation.
+
+## Browser verification
+
+Use Playwright engines [K21] to check the open, closed and rapidly reopened states. Reverse the accordion mid-transition. Compare scroll progress at the start, midpoint and end in both directions. Repeat with reduced motion and with enhancement rules disabled. Record instant closure separately from animated exit.

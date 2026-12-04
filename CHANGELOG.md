@@ -9,6 +9,7 @@ Versions follow [Semantic Versioning](https://semver.org/): a change to the skil
 - Validate source dates, version matching and contract inputs. Clarify pivot measurement, stagger edge cases and canceled transitions.
 
 ### Added
+- Day 6 web reference with dated compatibility sources, tested CSS and Tailwind examples, and explicit instant-close fallbacks for Firefox and WebKit.
 - Day 5: sourced physics and budgets, Motion Spec Record with an illustrative save-button example, and dated source index (D-13).
 - Day 4: `SKILL.md` body (discover, decide, specify, implement, rules, prove; 831 words) and the trigger runner `evals/run_triggers.mjs` with `evals/sibling-descriptions.json`. Round 1 of the plan's description: 12/12 train, 8/8 validation.
 
