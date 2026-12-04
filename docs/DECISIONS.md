@@ -61,3 +61,7 @@ Checked with `npm view` on 2026-12-03: Expo SDK 58.1.1, React Native 0.88.1, Rea
 ## D-12 · How trigger accuracy is measured · ACCEPTED
 
 `node evals/run_triggers.mjs --split all --runs 3 --label <round>`: a fresh headless agent (`claude -p`, model `sonnet`, no tools, skills and slash commands disabled, temp working folder) sees the three descriptions (kinetia from `SKILL.md`, Provenia and Lumeni from `evals/sibling-descriptions.json`, copied 2026-12-03) plus one prompt, and answers `provenia`, `lumeni`, `kinetia` or `none`. A prompt passes at 2 of 3 correct runs. Tune the description on `train` only (`--description-file` to try a candidate); choose the round by `validation`. Results: `evals/results/triggers-<round>.json` and the table in `evals/results/README.md`. Limit: this measures description routing among the three family skills, not activation inside every host with every other installed skill.
+
+## D-13 · Substitute a labeled save-button example · ACCEPTED
+
+The first research report referenced by PLAN.md sections 3 and 8 is not present in this repository, and its original chapter 9 example could not be recovered from the available project material. Day 5 uses a newly constructed, explicitly labeled example covering the stated four states, double press and failure instead of attributing invented details to that report. The physics guidance is derived from opened sources and the plan's stated requirements. Replace or reconcile the example if the original report becomes available.
