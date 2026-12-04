@@ -120,15 +120,20 @@ if (existsSync(webPath)) {
   for (const r of rows) if (!/\d{4}-\d{2}-\d{2}/.test(r)) errors.push(`references/web.md Baseline row without a check date: ${r.slice(0, 60)}`);
 } else notes.push("references/web.md not written yet (plan day 6)");
 
-// 6. Trigger eval keeps its planned shape (10/10, 12/8, 5 near-miss).
+// 6. Trigger eval keeps its planned shape (10/10, 12/8, 5 near-miss) for the original 20 prompts.
+// Prompts added later (field "added", plan day 12) are held out: validation only, never train.
 const trigPath = join(root, "evals", "triggers.json");
 if (existsSync(trigPath)) {
-  const t = JSON.parse(read(trigPath)).prompts;
+  const all = JSON.parse(read(trigPath)).prompts;
+  const t = all.filter((p) => !p.added);
   const count = (fn) => t.filter(fn).length;
   const expect = [["trigger", count((p) => p.expect === "trigger"), 10], ["no_trigger", count((p) => p.expect === "no_trigger"), 10],
     ["train", count((p) => p.split === "train"), 12], ["validation", count((p) => p.split === "validation"), 8],
     ["near_miss", count((p) => p.near_miss), 5]];
-  for (const [k, got, want] of expect) if (got !== want) errors.push(`evals/triggers.json: ${k} = ${got}, plan says ${want}`);
+  for (const [k, got, want] of expect) if (got !== want) errors.push(`evals/triggers.json: original ${k} = ${got}, plan says ${want}`);
+  for (const p of all.filter((x) => x.added && x.split !== "validation")) errors.push(`evals/triggers.json: added prompt ${p.id} must be validation, not ${p.split}`);
+  const ids = all.map((p) => p.id);
+  if (new Set(ids).size !== ids.length) errors.push("evals/triggers.json: duplicate prompt ids");
   if (new Set(t.map((p) => p.id)).size !== t.length) errors.push("evals/triggers.json: duplicate ids");
 } else errors.push("evals/triggers.json is missing");
 
