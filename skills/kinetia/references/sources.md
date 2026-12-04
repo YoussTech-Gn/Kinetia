@@ -51,3 +51,7 @@ Sources opened 2026-12-04. Derived calculations and project defaults are identif
 | K45 | Gesture Handler: pan gesture (activeOffsetX, failOffsetY) | https://docs.swmansion.com/react-native-gesture-handler/docs/gestures/use-pan-gesture | 2026-12-04 |
 | K46 | Apple HIG: Alerts (undoable actions, Cancel, destructive buttons) | https://developer.apple.com/design/human-interface-guidelines/alerts | 2026-12-04 |
 | K47 | NativeWind: states (active: modifier on Pressable) | https://www.nativewind.dev/docs/core-concepts/states | 2026-12-04 |
+| K48 | Android ViewConfiguration (touch slop, long-press timeout) | https://developer.android.com/reference/android/view/ViewConfiguration | 2026-12-04 |
+| K49 | AndroidX ItemTouchHelper.Callback (swipe threshold 0.5, escape velocity) | https://developer.android.com/reference/androidx/recyclerview/widget/ItemTouchHelper.Callback | 2026-12-04 |
+| K50 | Material Design: easing (decelerate in, accelerate out) | https://m2.material.io/design/motion/speed.html | 2026-12-04 |
+| K51 | NN/g: response time limits | https://www.nngroup.com/articles/response-times-3-important-limits/ | 2026-12-04 |
