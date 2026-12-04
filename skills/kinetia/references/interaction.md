@@ -1,0 +1,39 @@
+# Interaction audit
+
+Motion is only one part of how a screen responds to a finger. Before tuning a curve, walk every interactive element on every screen in scope and check how it responds. A smooth animation on a control that steals the scroll, hides its own state or sits out of reach is still a defect. Use this reference for any review of an existing app and before declaring a mobile task done.
+
+## 0. Fit first
+
+Read the product goal (README, store text, the screen titles) and who uses it (one hand? in a shop? slow phone?). Then ask of each screen:
+
+- Can a first-time user tell what every control does and what state it is in, without trying it?
+- Is the primary action the easiest thing to reach with one thumb?
+- Is there room to breathe, or are items packed edge to edge?
+
+If the answer is no because of the layout or visual design itself, say so before touching motion. Hand the design question to Provenia and the usability question to Lumeni when they are installed; when they are not, write the finding with a proposed fix and do not silently restyle the app. A redesign changes the product: propose it, do not impose it.
+
+## 1. Inventory
+
+List, per screen, every element that reacts to touch: buttons, rows, chips, tabs, toggles, sheets, dialogs, swipeable rows, drag handles, scroll containers, text fields. Most defects sit where two of them overlap (a row inside a scroll view, a swipe inside a pager).
+
+## 2. Check each interaction
+
+| Interaction | Must hold | Typical defect |
+|---|---|---|
+| Press | Feedback within about 100 ms; a press inside a scroll container waits a short delay (≈ 100 ms, `unstable_pressDelay` on a React Native Pressable [K44]) or cancels on movement, so scrolling never lights rows up. | Every row flashes "pressed" while the user scrolls. |
+| Scroll | Vertical scroll always wins over a horizontal row gesture that has not clearly started. A horizontal gesture needs a clear horizontal intent: a larger horizontal threshold and failure on vertical movement (`failOffsetY` on a pan) [K45]. | A slightly diagonal scroll opens a swipe or stops the list. |
+| Swipe | Destructive action on the trailing edge, one row open at a time, close on scroll, nothing visible behind a closed row, a visible alternative for the same action ([mobile.md](mobile.md#swipe-actions-on-list-rows)). | Two rows open; red shows when swiping the other way. |
+| Toggle and filter | The control says what is shown now, not the opposite action. Filters show how many items each choice holds. A rarely used group (cancelled, archived, completed) collapses at the end of the list with its count. | A button reads "Hide" while the items are hidden. |
+| Preview and long press | Long press shows what will happen before it happens, and releasing outside cancels it. | Long press acts immediately with no feedback. |
+| Enter and exit | Everything that enters also leaves: sheets, dialogs, toasts and bars animate out, faster than they came in, and unmount only after the exit. Backdrops fade; they do not slide with the sheet. | A dialog vanishes in one frame; a dim layer slides up. |
+| Disabled | A control that cannot act looks unavailable at rest; check that no animated style overrides the disabled look. | Save looks active at 0. |
+| Reach and size | Touch targets at least 44–48 points; primary actions in the lower, thumb-side half. | A small icon in a top corner is the only way to an action. |
+| Lag | Gestures and their animations run on the UI thread; nothing waits for JavaScript during a drag. Watch the performance monitor while scrolling a long list and while opening a sheet. | The sheet stutters while the list rerenders. |
+
+## 3. Test on a device, every gesture both ways
+
+For each item in the inventory: tap it, press and scroll away, scroll across it vertically with a slightly diagonal finger, swipe it both directions, long press it, and trigger its enter and exit. Repeat in the other text direction and with reduced motion. Record what happened, not what the code suggests. A finding that was only read in code is `NOT_TESTED`.
+
+## 4. Report
+
+For each finding: screen, element, what the user does, what happens, what should happen, the rule above it breaks, and the fix. Fix the cause in the shared component when one exists, so every screen gets it.

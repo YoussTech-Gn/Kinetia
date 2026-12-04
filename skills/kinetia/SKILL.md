@@ -1,6 +1,6 @@
 ---
 name: kinetia
-description: Designs, implements, and verifies interface motion for websites and web apps (CSS, Tailwind v4, React, Next.js, Motion, GSAP) and React Native or Expo apps (Reanimated 4, Gesture Handler). Use when adding, tuning, debugging, or reviewing animations, transitions, springs, gestures, scroll effects, or reduced-motion and RTL motion behavior, including deciding that no animation is better. Not for visual redesigns, design systems, or layouts with no motion question (use Provenia), and not for full UX or accessibility audits (use Lumeni).
+description: Designs, implements, and verifies how interfaces move and respond to touch for websites and web apps (CSS, Tailwind v4, React, Next.js, Motion, GSAP) and React Native or Expo apps (Reanimated 4, Gesture Handler). Use when adding, tuning, debugging, or reviewing animations, transitions, springs, gestures, swipe and scroll behavior, press feedback, enter and exit of sheets and dialogs, or reduced-motion and RTL behavior, including deciding that no animation is better. Not for visual redesigns, design systems, or layouts with no interaction question (use Provenia), and not for full UX or accessibility audits (use Lumeni).
 license: MIT
 metadata:
   version: "0.1.0"
@@ -8,7 +8,7 @@ metadata:
 
 # Kinetia
 
-Decide whether something should move, build that motion with the project's own tools, and prove it survives interruption, reduced motion and right-to-left layouts. "No motion" is a valid, often better, result.
+Decide whether something should move, build that motion with the project's own tools, and prove it survives interruption, reduced motion and right-to-left layouts. "No motion" is a valid, often better, result. Motion is judged together with how each control responds to the finger: a smooth animation on a control that steals the scroll or hides its state is still a defect.
 
 ## 1. Discover
 
@@ -20,7 +20,9 @@ Before writing any motion code, read the project:
 - Existing motion tokens (`--motion-*`, Provenia tokens, a design system)? Reuse them.
 - Is the product shipped in an RTL language (`dir="rtl"`, `I18nManager`)?
 
-Then open only the references the task needs: [tokens.md](references/tokens.md) always; [web.md](references/web.md) for web, [mobile.md](references/mobile.md) for Expo / React Native; [physics.md](references/physics.md) for springs, pivots and stagger; [diagnose.md](references/diagnose.md) when motion already exists and feels wrong. Never add a new animation library without the user's permission; use what is installed.
+Then open only the references the task needs: [tokens.md](references/tokens.md) always; [interaction.md](references/interaction.md) whenever you review an existing app or screen, or before calling a mobile task done; [web.md](references/web.md) for web, [mobile.md](references/mobile.md) for Expo / React Native; [physics.md](references/physics.md) for springs, pivots and stagger; [diagnose.md](references/diagnose.md) when motion already exists and feels wrong. Never add a new animation library without the user's permission; use what is installed.
+
+When you review an existing app, first do the **fit** step and the **inventory** of [interaction.md](references/interaction.md): what the product is for, whether its layout lets the interactions work, and every element that reacts to touch on each screen. Design problems go to Provenia and usability problems to Lumeni when they are installed (they are the same family); otherwise report them with a proposed fix. Do not restyle the app on your own.
 
 ## 2. Decide
 
@@ -93,6 +95,6 @@ Run what the session allows, in this order, and report each result:
 1. **Lint:** from `<kinetia>/scripts`, run `npx --no-install stylelint --config ../assets/stylelint-kinetia.config.mjs "<absolute CSS path>"`. If dependencies are missing, ask before running `npm ci` there.
 2. **Probe (web):** `node <kinetia>/scripts/interrupt_probe.mjs --url <page> --trigger <sel> --target <sel> [--target <sel>] [--close <sel>] --rtl [--runs 3] [--out probe.json]`. It checks reduced motion (targets hidden when closed), anti-teleport on reversal at 80 ms, and that horizontal travel mirrors with each target's own direction. Each check runs three times and FAILs on two of three. It writes JSON with `checks: [{ id, status, evidence }]` and exits 1 on any FAIL. It needs Playwright; if missing, ask before installing.
 3. **Trace (optional):** `playwright-cli` or `chrome-devtools-mcp` for a performance trace when smoothness is in doubt.
-4. **Mobile:** walk the emulator checklist in [mobile.md](references/mobile.md) (fast tap, drag and release, interrupt, double tap, reduce motion, RTL, rotation, screen recording).
+4. **Mobile:** walk the emulator checklist in [mobile.md](references/mobile.md) (fast tap, drag and release, interrupt, double tap, reduce motion, RTL, rotation, screen recording), then section 3 of [interaction.md](references/interaction.md) on a device: every element, every gesture, both directions, scrolling across rows.
 
 Write each motion's status: `VERIFIED` (executed and rendered check passed), `PARTIAL` (at least one executed check), or `NOT_TESTED` (code read only). Name every check that did not run and why. Never claim a motion is verified without a real run.

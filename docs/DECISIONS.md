@@ -73,3 +73,9 @@ On 2026-12-04, Web Features retained Baseline 2024 under review for transition b
 ## D-15 · Detect timeline resets inside the Stylelint config · ACCEPTED
 
 On 2026-12-04 the core [shorthand rule](https://stylelint.io/user-guide/rules/declaration-block-no-shorthand-property-overrides/) in Stylelint 18.2.0 reported no warnings for an animation shorthand following an animation timeline. Chromium computed `auto` for that ordering. Keep the core rule and ship a small [local plugin](https://stylelint.io/developer-guide/plugins/) in the config for this reset. It checks declarations within one block and respects an important timeline preceding a normal shorthand. Cross-selector cascade analysis remains outside its scope.
+
+## D-16 · Kinetia judges interaction, not only animation · ACCEPTED
+
+- **What:** Kinetia reviews how every control responds to touch (press, scroll, swipe, toggle, preview, enter and exit, disabled state, reach, lag) and starts a review with a design-fit step. New reference `references/interaction.md`; SKILL.md description and steps 1 and 6 updated.
+- **Why:** the maintainer tested the Daftar field trial on his phone on 2026-12-04 and found defects the motion-only pass missed (rows that steal the scroll, two open swipe rows, a toggle that names the opposite state, a report ring with no context). His instruction: a skill that cannot catch these is not worth building; Kinetia must use Provenia and Lumeni as its family for design and usability questions.
+- **Effect on evals:** the description changed after the D-12 trigger rounds. Re-run `evals/run_triggers.mjs` before release (day 12) to confirm routing still holds.
