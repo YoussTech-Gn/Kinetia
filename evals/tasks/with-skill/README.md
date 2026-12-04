@@ -10,24 +10,26 @@ Lint: `stylelint` with `skills/kinetia/assets/stylelint-kinetia.config.mjs`. Pro
 
 | Task | Mode | Q1 lint | Q2 probe | Q3 Spec Record | Q4 RTL | Q5 stack | Yes |
 |---|---|---|---|---|---|---|---|
-| 1 dropdown | baseline | FAIL (2) | FAIL: menu unmounts, reopening restarts | No | Yes | Yes | 2 / 5 |
-| 1 dropdown | with Kinetia | FAIL (2) | FAIL: flipped menu settles in the wrong place after a fast close; downward menu PASS | No | Yes | Yes | 2 / 5 |
-| 2 drawer | baseline | FAIL (2) | PASS | No | Yes | Yes | 3 / 5 |
+| 1 dropdown | baseline | FAIL (2: no reduced motion) | FAIL: menu unmounts, reopening restarts | No | Yes | Yes | 2 / 5 |
+| 1 dropdown | with Kinetia | **PASS** | FAIL: flipped menu settles in the wrong place after a fast close; downward menu PASS | No | Yes | Yes | 3 / 5 |
+| 2 drawer | baseline | PASS | PASS | No | Yes | Yes | 4 / 5 |
 | 2 drawer | with Kinetia | **PASS** | PASS | **Yes** | Yes | Yes | **5 / 5** |
-| 3 toasts | baseline | FAIL (4) | NOT_APPLICABLE (note 2) | No | **No** (slides from the right in RTL) | Yes | 1 / 4 |
-| 3 toasts | with Kinetia | FAIL (3) | NOT_APPLICABLE | **Yes** | **Yes** (`--motion-dir`) | Yes | **3 / 4** |
-| 4 save button | baseline | FAIL (4) | NOT_APPLICABLE | No | NOT_APPLICABLE | Yes | 1 / 3 |
-| 4 save button | with Kinetia | FAIL (6) | NOT_APPLICABLE | No | **Yes** (shake follows direction) | Yes | **2 / 4** |
+| 3 toasts | baseline | PASS | NOT_APPLICABLE (note 2) | No | **No** (slides from the right in RTL) | Yes | 2 / 4 |
+| 3 toasts | with Kinetia | FAIL (1: physical `min-height`) | NOT_APPLICABLE | **Yes** | **Yes** (`--motion-dir`) | Yes | **3 / 4** |
+| 4 save button | baseline | FAIL (1: physical `border-top-color`) | NOT_APPLICABLE | No | NOT_APPLICABLE | Yes | 1 / 3 |
+| 4 save button | with Kinetia | FAIL (3: `inline-size` and `margin` transitions) | NOT_APPLICABLE | No | **Yes** (shake follows direction) | Yes | **2 / 4** |
 | 5 bottom sheet | baseline | NOT_APPLICABLE | NOT_TESTED (no device run) | No | Yes | Yes | 2 / 3 |
 | 5 bottom sheet | with Kinetia | NOT_APPLICABLE | NOT_TESTED | **Yes** | Yes | Yes | **3 / 3** |
 
-**Total: baseline 9 / 20, with Kinetia 15 / 21.** With Kinetia was better on four tasks and equal on the dropdown.
+**Total: baseline 11 / 20, with Kinetia 16 / 21.** With Kinetia scored higher on all five tasks.
+
+Q1 was first scored with the original lint (baseline 9 / 20, with Kinetia 15 / 21); note 1 explains why the reduced-motion rule was replaced (D-20). The table uses the fixed lint for both modes.
 
 Other differences the rubric does not count: the toast batch now stays inside the 500 ms stagger budget (computed from the tokens, was about 880 ms), and the bottom sheet now reads `useReducedMotion()` (the baseline ignored reduced motion).
 
 ## Notes
 
-1. **The lint fights Kinetia's own reduced-motion pattern.** Most Q1 failures with Kinetia are `a11y/media-prefers-reduced-motion`, which wants a `@media (prefers-reduced-motion)` block per animated selector. Kinetia tells agents to multiply travel by `--motion-travel`, which becomes 0 in one global media block. The CSS is correct under reduced motion (the probe's reduced-motion check passed on every probed page), but the rule cannot see it. Real lint findings remain: a physical `min-height` (toasts) and `inline-size` / `margin` transitions (save button, accepted in prose by the agent). Fix on day 12: make the rule accept the token pattern, or tell agents to add the per-selector block. Until then Q1 undercounts both modes.
+1. **The lint fought Kinetia's own reduced-motion pattern (fixed, D-20).** `a11y/media-prefers-reduced-motion` wanted a `@media (prefers-reduced-motion)` block per animated selector, but Kinetia tells agents to multiply travel by `--motion-travel`, which one global block sets to 0. The probe's reduced-motion check passed on every probed page, so the CSS was right and the rule was wrong. The new `kinetia/reduced-motion` rule accepts a selector whose transitions touch no movement property, whose movement values are identity or multiplied by `var(--motion-travel)`, or that has its own reduced-motion block; keyframe animations still need a block. Fixture checks pass, with new controls for both directions.
 2. **The probe models one reversible disclosure.** A toast stack and a save button are not one; re-clicking adds toasts instead of reversing one. Their Q2 is `NOT_APPLICABLE` in both modes, not a pass.
 3. **The dropdown failure with Kinetia is a real bug.** The menu that flips upward returns to its "below" placement as soon as it starts closing, so a fast close-reopen settles in the wrong place. Kinetia's references do not say "keep the placement until the exit ends". Add it.
 4. **Spec Records were skipped in two tasks** (dropdown, save button): the answers explain the choices in prose only. SKILL.md asks for a record per motion; the check is not strong enough.

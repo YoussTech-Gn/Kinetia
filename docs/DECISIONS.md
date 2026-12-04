@@ -97,3 +97,9 @@ On 2026-12-04 the core [shorthand rule](https://stylelint.io/user-guide/rules/de
 
 - **What:** Kinetia tells the agent to look for a platform component, a proven library or an installed skill before writing a gesture, sheet, swipe row or scroll effect by hand, and to say what it found. `mobile.md` gains a "Reuse before building" table (Expo Router `formSheet`, `@expo/ui` BottomSheet, `@gorhom/bottom-sheet` v5, `ReanimatedSwipeable`, the official `expo-animation` skill). Libraries are recommended, never bundled into Kinetia.
 - **Why:** the maintainer's rule on 2026-12-04: "don't reinvent the wheel". The Daftar work used `ReanimatedSwipeable` but a hand-built sheet. The official Expo skill (`expo-animation`, with Emil Kowalski) overlaps Kinetia's construction advice; Kinetia keeps what it adds (interaction audit, RTL, proof, the Provenia and Lumeni family) and defers to it for recipes when it is installed.
+
+## D-20 · The reduced-motion lint accepts Kinetia's travel token · ACCEPTED
+
+- **What:** `kinetia/reduced-motion` replaces `a11y/media-prefers-reduced-motion` in `stylelint-kinetia.config.mjs`. A selector passes when its transitions touch no movement property, when every movement value it sets is identity or multiplied by `var(--motion-travel)`, or when it has its own reduced-motion block. Keyframe animations still need a block. `tools/run_fixture_checks.mjs` gained controls in both directions.
+- **Why:** on day 11 most Q1 failures with Kinetia came from the old rule rejecting Kinetia's own pattern (one global block sets `--motion-travel` to 0), while the probe confirmed the CSS was correct under reduced motion. A linter that fails the skill's own advice teaches agents to ignore it.
+- **Effect on day 11:** rescored for both modes with the new rule: baseline 11 / 20, with Kinetia 16 / 21 (was 9 / 20 and 15 / 21).

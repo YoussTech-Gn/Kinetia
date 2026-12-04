@@ -57,7 +57,7 @@ Reduced: <still alternative or crossfade>   Direction: <mirrors in RTL? yes/no +
 Verified: lint=<..> probe=<..> rtl=<..> reduced=<..>  (VERIFIED | PARTIAL | NOT_TESTED)
 ```
 
-Show the records to the user with the code.
+Show the records to the user with the code, as code blocks in the final answer, one per motion. Prose that explains the choices does not replace them: an answer without them is not done (day 11: two of five agents skipped them).
 
 ## 4. Implement
 

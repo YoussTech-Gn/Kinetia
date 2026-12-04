@@ -16,11 +16,11 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 ## Next step
 
-**Plan day 12**, plus the day 11 findings: make the lint accept the `--motion-travel` reduced-motion pattern (or teach the per-selector block), add "keep a flipped placement until the exit ends", enforce the Spec Record, rerun the trigger evals (the description changed in D-16), then the day 12 items.
+**Plan day 12**, plus the day 11 findings: ~~lint vs `--motion-travel`~~ (D-20), ~~flipped placement~~ and ~~Spec Record~~ (done), rerun the trigger evals (the description changed in D-16), then the day 12 items.
 
 ## Day 11 with Kinetia vs baseline (2026-12-04)
 
-Five tasks, same model and flags (D-11). **Baseline 9 / 20, with Kinetia 15 / 21**: better on drawer, toasts, save button and bottom sheet, equal on the dropdown. Details, notes and GIFs: [evals/tasks/with-skill/README.md](../evals/tasks/with-skill/README.md). Probe reports: `evals/results/day11/`.
+Five tasks, same model and flags (D-11). **Baseline 11 / 20, with Kinetia 16 / 21** after the lint fix (D-20; first count 9 / 20 and 15 / 21): higher on all five tasks. Details, notes and GIFs: [evals/tasks/with-skill/README.md](../evals/tasks/with-skill/README.md). Probe reports: `evals/results/day11/`.
 
 Also on day 11: RTL from the app's own flag (`motionDirFor`, commit `849f175`), reuse before building (D-19), the maintainer's interaction brief (D-18), and the Daftar device findings (D-17).
 
@@ -126,7 +126,7 @@ The accordion returned to zero height after reversal. Progress scale measured 0,
 | 4 Tools | 8 | Fixtures + `stylelint-kinetia.config.mjs` + `tools/run_fixture_checks.mjs` (D-07, D-09) | **DONE** | [Day 8 fixture evidence](#day-8-fixture-evidence) |
 | 4 Tools | 9 | `interrupt_probe.mjs` checks 1 and 2, math helpers, `tools/interrupt_probe.test.mjs` | **DONE** | [Probe evidence](#day-9-probe-evidence) |
 | 4 Tools | 10 | Probe check 3 (RTL), `--runs 3`, Lumeni-shaped JSON (D-05), probe in CI | **DONE** | PASS: 7/7 caught, good passes, same result in 10 CI runs. [Evidence](#day-10-probe-evidence) |
-| 5 Proof | 11 | Five tasks with Kinetia vs baseline, before/after GIFs | **DONE** | Baseline 9/20, with Kinetia 15/21. [Day 11](#day-11-with-kinetia-vs-baseline-2026-12-04) |
+| 5 Proof | 11 | Five tasks with Kinetia vs baseline, before/after GIFs | **DONE** | Baseline 11/20, with Kinetia 16/21 (D-20 lint). [Day 11](#day-11-with-kinetia-vs-baseline-2026-12-04) |
 | 5 Proof | 12 | 5 new trigger prompts, final README, `llms.txt`, `SHARING.md`, Lumeni patch, v1.0.0, plus day 11 findings | NEXT | |
 
 ## Waiting on the maintainer (Youssef)

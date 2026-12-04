@@ -84,10 +84,17 @@ for (const [css, rule] of [
   ["transition: opacity 1s, 2s all", all],
   ["transition: width 1s", performance],
   ["left: 0", "logical-css/require-logical-properties"],
-  ["animation: fade 1s", "a11y/media-prefers-reduced-motion"],
+  ["animation: fade 1s", "kinetia/reduced-motion"],
+  ["transition: transform 1s; transform: translateX(8px)", "kinetia/reduced-motion"],
   ["animation-timeline: scroll(); animation: fade 1s", timeline],
 ]) {
   const diagnostics = await lint(".sample { " + css + " }", rule);
   assert.ok(diagnostics.some(w => w.rule === rule && w.severity === "error"), "No detection for " + css);
+}
+// Kinetia's own reduced-motion pattern (D-20): travel multiplied by --motion-travel passes.
+for (const css of ["transition: transform 1s; transform: translateX(calc(8px * var(--motion-travel)))",
+  "transition: opacity 150ms; opacity: 0", "transition: scale 1s; scale: 1"]) {
+  const diagnostics = await lint(".sample { " + css + " }", "token pattern");
+  assert.ok(!diagnostics.some(w => w.rule === "kinetia/reduced-motion"), "False positive for " + css);
 }
 console.log("PASS rule controls for shorthand, longhand, layout, direction, reduced motion and timeline order");
