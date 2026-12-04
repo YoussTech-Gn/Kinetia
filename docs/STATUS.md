@@ -24,6 +24,14 @@ Kinetia's workflow was applied by hand to the maintainer's Expo app on a separat
 
 **Gap in the skill to fix on day 11 or 12:** `motion-tokens.ts` and `references/mobile.md` derive `motionDir` from `I18nManager.isRTL`. Apps that switch language at runtime without `forceRTL` (Daftar, decision 0005) keep the native direction LTR, so `motionDir` stays 1 in Arabic. The skill must tell the agent to read the app's own RTL flag when it exists.
 
+### Maintainer review on the phone (2026-12-04)
+
+The maintainer tested the branch on his phone and found UX defects the first pass missed: the row swipe sat on the leading edge, a colour still showed when swiping the other way, two rows could stay open at once, the list was cramped, "Masquer annulées" was unclear, the Clients filter did not say what each choice holds, and the Reports ring showed a bare percentage. Fixed on the branch and written into `references/mobile.md` (section "Swipe actions on list rows", checklist item 9) and `references/diagnose.md` (three new rows), with sources K41–K43.
+
+**Lesson for the skill:** a motion pass must also check placement, reachability, one-open-at-a-time and what each control says, and must try every gesture in both directions on a device. Do not stop at timing.
+
+**Idea to study (maintainer, OPEN):** a "live" mode. With the device connected and hot reload running, the maintainer describes a problem out loud; Kinetia first checks the claim against UX and motion principles and its sources (the maintainer's opinion is input, not truth), reproduces it on the device, then fixes and re-verifies. Candidate for the mobile reference after day 12.
+
 ## Day 10 probe evidence
 
 On 2026-12-04 the probe gained check 3: with `--rtl` it sets `dir="rtl"` on the root, waits for running animations to settle, and compares the sign of each target's horizontal travel with its LTR run. Travel must mirror when the target's computed direction changes and must not when it stays (an LTR island). Each check runs `--runs` times (default 3) on sequential pages and FAILs on a strict majority. The report keeps Lumeni's keys plus `version` and `checks` (D-05).

@@ -39,6 +39,16 @@ For direct manipulation use Gesture Handler and a shared value. Follow the insta
 - On release, select the destination from the current position and velocity. For an offset measured in points, use `offset.value = withSpring(target, { ...motionSprings.ui, velocity })` [K34]. Convert velocity to the same units and sign as the offset. Use damping, stiffness and mass together. Omit duration and dampingRatio from that preset.
 - On cancellation, settle to a valid state. Ignore stale completion callbacks after reversal. A second press must not duplicate a pending action.
 
+## Swipe actions on list rows
+
+A swipe action is motion plus a promise about where the action lives. Check these before tuning timing:
+
+- Put a destructive action (Delete, Archive) on the trailing edge: the SwiftUI default edge [K41]. Trailing is the right in LTR and the left in RTL. Keep one action side per list unless both sides carry distinct, well-known actions.
+- Allow one open row at a time. When a row starts to open, close the previously open one, and close it on scroll [K43]. Two open rows read as two pending deletions.
+- Nothing behind a closed row may show. On translucent surfaces put an opaque backing (with the row's corner radius) between the row and its actions, and keep the action transparent and untouchable until the row moves.
+- Swipe is hidden: keep the same action reachable by a visible control (tap, menu or detail screen) [K42].
+- When the app mirrors layout itself instead of the OS, `I18nManager.isRTL` stays false. Take the direction from the app's language and pass it to `motionDir` and to the swipe side.
+
 ## Motion preference and direction
 
 Read `useReducedMotion()` at the component top level [K35]. For reduced motion, set the final state directly and keep the action and status accessible. Restart the app when testing changes to the launch-time preference. For live preference changes use the project's accessibility subscription.
@@ -55,5 +65,6 @@ Read `I18nManager.isRTL` through `motionDir` [K36]. For a logical horizontal off
 6. Switch to RTL and restart. Check position, drag direction and release.
 7. Rotate during travel and check updated bounds.
 8. Record the screen and replay the same interaction before and after the fix.
+9. For list rows, open one row, then another: only one may stay open. Swipe the other way: nothing may appear.
 
 Report device, runtime and observations per check. Expo Go results apply to that client. Test a release build separately for performance claims.

@@ -44,3 +44,6 @@ Sources opened 2026-12-04. Derived calculations and project defaults are identif
 | K38 | Reanimated cancellation | https://docs.swmansion.com/react-native-reanimated/docs/core/cancelAnimation/ | 2026-12-04 |
 | K39 | Reanimated timing | https://docs.swmansion.com/react-native-reanimated/docs/animations/withTiming/ | 2026-12-04 |
 | K40 | Expo CLI | https://docs.expo.dev/more/expo-cli/ | 2026-12-04 |
+| K41 | SwiftUI swipeActions (default edge: trailing) | https://developer.apple.com/documentation/swiftui/view/swipeactions(edge:allowsfullswipe:content:) | 2026-12-04 |
+| K42 | NN/g: contextual swipe | https://www.nngroup.com/articles/contextual-swipe/ | 2026-12-04 |
+| K43 | Gesture Handler: ReanimatedSwipeable | https://docs.swmansion.com/react-native-gesture-handler/docs/components/reanimated_swipeable/ | 2026-12-04 |
