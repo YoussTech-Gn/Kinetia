@@ -1,0 +1,119 @@
+/* Kinetia motion tokens (copied from the skill template; do not invent new numbers). */
+:root {
+  --motion-duration-press: 90ms;
+  --motion-duration-fast: 150ms;
+  --motion-duration-base: 240ms;
+  --motion-duration-slow: 380ms;
+  --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --motion-travel: 1;
+  --motion-dir: 1;
+}
+[dir="rtl"] { --motion-dir: -1; }
+[dir="ltr"] { --motion-dir: 1; }
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-travel: 0; }
+}
+
+body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; }
+form { display: grid; gap: 12px; max-inline-size: 320px; }
+
+/* ---------- Save button ---------- */
+#save {
+  --save-bg: #2563eb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  justify-self: start;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--save-bg);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; /* no double-tap zoom on a button users double-click */
+  transition:
+    background-color var(--motion-duration-fast) linear,
+    transform var(--motion-duration-base) var(--motion-ease-out);
+}
+#save:hover { --save-bg: #1d4ed8; }
+#save:focus-visible { outline: 2px solid #1e3a8a; outline-offset: 2px; }
+
+/* Pressed: quick press-in, slower release so it settles. */
+#save:active:not([aria-disabled="true"]) {
+  --save-bg: #1e40af;
+  transform: scale(calc(1 - 0.03 * var(--motion-travel)));
+  transition-duration: var(--motion-duration-fast), var(--motion-duration-press);
+}
+
+#save[data-state="saving"] { --save-bg: #3b82f6; cursor: progress; }
+#save[data-state="saved"]  { --save-bg: #15803d; }
+#save[data-state="failed"] { --save-bg: #b91c1c; }
+
+/* Labels share one grid cell, so the button keeps the width of its longest
+   label and never jumps between states. Only the active one is visible. */
+.save-labels { display: grid; }
+.label {
+  grid-area: 1 / 1;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--motion-duration-fast) linear,
+    visibility 0s linear var(--motion-duration-fast);
+}
+#save[data-state="idle"]   .label[data-for="idle"],
+#save[data-state="saving"] .label[data-for="saving"],
+#save[data-state="saved"]  .label[data-for="saved"],
+#save[data-state="failed"] .label[data-for="failed"] {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* Icon slot: collapses to zero width when idle, opens for the other states. */
+.save-icon {
+  display: grid;
+  inline-size: 0;
+  margin-inline-end: -8px; /* cancels the flex gap while collapsed */
+  transition:
+    inline-size var(--motion-duration-base) var(--motion-ease-out),
+    margin var(--motion-duration-base) var(--motion-ease-out);
+}
+#save:not([data-state="idle"]) .save-icon { inline-size: 16px; margin-inline-end: 0; }
+
+.icon {
+  grid-area: 1 / 1;
+  inline-size: 16px;
+  block-size: 16px;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(calc(1 - 0.4 * var(--motion-travel)));
+  transition:
+    opacity var(--motion-duration-fast) linear,
+    transform var(--motion-duration-base) var(--motion-ease-out),
+    visibility 0s linear var(--motion-duration-fast);
+}
+#save[data-state="saving"] .icon-spinner,
+#save[data-state="saved"]  .icon-check,
+#save[data-state="failed"] .icon-error {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+/* Spinner rotation lives on the inner circle so it never fights the
+   scale-in transition on the svg. Reduced motion: a slow opacity pulse. */
+.icon-spinner circle { transform-origin: 50% 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .icon-spinner circle { animation: save-spin 700ms linear infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon-spinner { animation: save-pulse 1200ms ease-in-out infinite alternate; }
+}
+@keyframes save-spin { to { transform: rotate(360deg); } }
+@keyframes save-pulse { from { opacity: 1; } to { opacity: 0.4; } }

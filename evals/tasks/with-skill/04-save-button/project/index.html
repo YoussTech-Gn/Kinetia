@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Save button task</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <form id="profile">
+    <label>Name <input name="name" value="Amina" /></label>
+    <button id="save" type="submit" data-state="idle">
+      <span class="save-icon" aria-hidden="true">
+        <svg class="icon icon-spinner" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="26 12" /></svg>
+        <svg class="icon icon-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <svg class="icon icon-error" viewBox="0 0 16 16"><path d="M8 4v5M8 11.5v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      </span>
+      <span class="save-labels">
+        <span class="label" data-for="idle">Save</span>
+        <span class="label" data-for="saving" aria-hidden="true">Saving…</span>
+        <span class="label" data-for="saved" aria-hidden="true">Saved</span>
+        <span class="label" data-for="failed" aria-hidden="true">Retry</span>
+      </span>
+    </button>
+    <p id="status" role="status"></p>
+  </form>
+  <script src="save.js"></script>
+</body>
+</html>

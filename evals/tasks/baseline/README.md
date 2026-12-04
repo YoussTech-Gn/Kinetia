@@ -18,6 +18,10 @@ Rubric: [../README.md](../README.md#scoring-rubric-same-for-every-task). `PENDIN
 
 Day 2 acceptance ("every task has a written baseline result: what passed and what failed"): **PASS**, with Q1 and Q2 explicitly pending. The baseline is not 5/5, so the tasks can show a difference (PLAN.md: if the baseline passed everything, the tasks would need to be harder).
 
+## Day 11 scores (Q1, Q2 filled in)
+
+Q1 and Q2 were scored on 2026-12-04 with the same lint and probe as the with-Kinetia run: Q1 FAIL on tasks 1 to 4; Q2 FAIL on the dropdown (as predicted in note 1), PASS on the drawer, NOT_APPLICABLE on toasts and the save button, NOT_TESTED on the bottom sheet. Baseline total 9 / 20. Side-by-side table: [../with-skill/README.md](../with-skill/README.md).
+
 ## What the baseline got right
 
 The baseline agent is strong. It kept the project's stack every time (no new library), used logical properties, set `visibility` on closed panels, used transitions for the drawer, swallowed double submits, passed release velocity into the spring, and let the sheet be caught mid-animation.

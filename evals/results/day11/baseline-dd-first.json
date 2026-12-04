@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "tool": "kinetia interrupt_probe",
+  "version": "0.1.0",
+  "generatedAt": "2026-12-04T18:27:38.099Z",
+  "target": "http://localhost:4601/",
+  "limits": [
+    "Chromium only; Firefox and WebKit were not probed.",
+    "Interruption requested 80 ms after the trigger; 3 run(s), FAIL needs a strict majority.",
+    "Direction compares the sign of horizontal travel with dir=rtl set on the root.",
+    "Reduced motion expects each target hidden before opening and after closing; always-visible elements FAIL it by design.",
+    "Mobile motion is not probed; use the emulator checklist."
+  ],
+  "checks": [
+    {
+      "id": "reduced-motion",
+      "status": "PASS",
+      "evidence": {
+        "selector": "main > div:first-child [role=menu]",
+        "runs": [
+          {
+            "status": "PASS",
+            "issues": [],
+            "initial": null,
+            "opened": {
+              "x": 24,
+              "y": 74,
+              "w": 192,
+              "h": 122,
+              "opacity": 1,
+              "visible": true,
+              "dir": "ltr"
+            },
+            "closed": null
+          },
+          {
+            "status": "PASS",
+            "issues": [],
+            "initial": null,
+            "opened": {
+              "x": 24,
+              "y": 74,
+              "w": 192,
+              "h": 122,
+              "opacity": 1,
+              "visible": true,
+              "dir": "ltr"
+            },
+            "closed": null
+          },
+          {
+            "status": "PASS",
+            "issues": [],
+            "initial": null,
+            "opened": {
+              "x": 24,
+              "y": 74,
+              "w": 192,
+              "h": 122,
+              "opacity": 1,
+              "visible": true,
+              "dir": "ltr"
+            },
+            "closed": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "interruption",
+      "status": "FAIL",
+      "evidence": {
+        "selector": "main > div:first-child [role=menu]",
+        "runs": [
+          {
+            "status": "FAIL",
+            "peak": 7.272740170056352,
+            "frames": 11,
+            "reason": "incorrect settled position or missing open state"
+          },
+          {
+            "status": "FAIL",
+            "peak": 7.358761396677765,
+            "frames": 11,
+            "reason": "incorrect settled position or missing open state"
+          },
+          {
+            "status": "SKIPPED",
+            "reason": "already open at interruption"
+          }
+        ]
+      }
+    },
+    {
+      "id": "direction",
+      "status": "SKIPPED",
+      "evidence": {
+        "selector": "main > div:first-child [role=menu]",
+        "runs": [
+          {
+            "status": "SKIPPED",
+            "reason": "missing samples",
+            "ltr": {
+              "dx": null,
+              "dir": "ltr"
+            },
+            "rtl": {
+              "dx": null,
+              "dir": "rtl"
+            }
+          },
+          {
+            "status": "SKIPPED",
+            "reason": "missing samples",
+            "ltr": {
+              "dx": null,
+              "dir": "ltr"
+            },
+            "rtl": {
+              "dx": null,
+              "dir": "rtl"
+            }
+          },
+          {
+            "status": "SKIPPED",
+            "reason": "missing samples",
+            "ltr": {
+              "dx": null,
+              "dir": "ltr"
+            },
+            "rtl": {
+              "dx": null,
+              "dir": "rtl"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

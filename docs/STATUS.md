@@ -2,7 +2,7 @@
 
 Single place that says where the build is. Update it at the end of every plan day (see [AGENTS.md](../AGENTS.md)). Days and checks come from [PLAN.md](PLAN.md) section 8.
 
-Last updated: 2026-12-04 · Version in SKILL.md: 0.1.0 · Branch: `main` (days 1 to 10 pushed 2026-12-04, CI run 47368110548 green), remote `origin` = https://github.com/YoussTech-Gn/Kinetia
+Last updated: 2026-12-04 (day 11) · Version in SKILL.md: 0.1.0 · Branch: `main` (days 1 to 10 pushed 2026-12-04, CI run 47368110548 green), remote `origin` = https://github.com/YoussTech-Gn/Kinetia
 
 ## Day 5 review · 2026-12-04
 
@@ -16,7 +16,15 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 ## Next step
 
-**Plan day 11** — Run the five tasks with Kinetia (`node evals/run_tasks.mjs --mode with-skill`, same model and flags as the baseline, D-11), score Q1 and Q2 for both modes with the lint and probe, and record before/after GIFs.
+**Plan day 12**, plus the day 11 findings: make the lint accept the `--motion-travel` reduced-motion pattern (or teach the per-selector block), add "keep a flipped placement until the exit ends", enforce the Spec Record, rerun the trigger evals (the description changed in D-16), then the day 12 items.
+
+## Day 11 with Kinetia vs baseline (2026-12-04)
+
+Five tasks, same model and flags (D-11). **Baseline 9 / 20, with Kinetia 15 / 21**: better on drawer, toasts, save button and bottom sheet, equal on the dropdown. Details, notes and GIFs: [evals/tasks/with-skill/README.md](../evals/tasks/with-skill/README.md). Probe reports: `evals/results/day11/`.
+
+Also on day 11: RTL from the app's own flag (`motionDirFor`, commit `849f175`), reuse before building (D-19), the maintainer's interaction brief (D-18), and the Daftar device findings (D-17).
+
+**Roadmap: live mode (maintainer idea, after v1.0.0).** With the phone connected and hot reload running, the maintainer describes a problem out loud. Kinetia checks the claim against its sources first (his opinion is input, not truth), reproduces it on the device, fixes it, re-verifies on the device, and reports in one line. The Daftar sessions on 2026-12-04 were a manual run of this loop: adb screenshots and screen recordings, frame contact sheets, and px-to-pt conversion (mobile.md item 12).
 
 ## Field trial on Daftar (2026-12-04, before day 11)
 
@@ -118,8 +126,8 @@ The accordion returned to zero height after reversal. Progress scale measured 0,
 | 4 Tools | 8 | Fixtures + `stylelint-kinetia.config.mjs` + `tools/run_fixture_checks.mjs` (D-07, D-09) | **DONE** | [Day 8 fixture evidence](#day-8-fixture-evidence) |
 | 4 Tools | 9 | `interrupt_probe.mjs` checks 1 and 2, math helpers, `tools/interrupt_probe.test.mjs` | **DONE** | [Probe evidence](#day-9-probe-evidence) |
 | 4 Tools | 10 | Probe check 3 (RTL), `--runs 3`, Lumeni-shaped JSON (D-05), probe in CI | **DONE** | PASS: 7/7 caught, good passes, same result in 10 CI runs. [Evidence](#day-10-probe-evidence) |
-| 5 Proof | 11 | Five tasks with Kinetia vs baseline, before/after GIFs | NEXT | |
-| 5 Proof | 12 | 5 new trigger prompts, final README, `llms.txt`, `SHARING.md`, Lumeni patch, v1.0.0 | TODO | |
+| 5 Proof | 11 | Five tasks with Kinetia vs baseline, before/after GIFs | **DONE** | Baseline 9/20, with Kinetia 15/21. [Day 11](#day-11-with-kinetia-vs-baseline-2026-12-04) |
+| 5 Proof | 12 | 5 new trigger prompts, final README, `llms.txt`, `SHARING.md`, Lumeni patch, v1.0.0, plus day 11 findings | NEXT | |
 
 ## Waiting on the maintainer (Youssef)
 
