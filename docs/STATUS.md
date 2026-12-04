@@ -16,7 +16,7 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 ## Next step
 
-**Plan day 12**, plus the day 11 findings: ~~lint vs `--motion-travel`~~ (D-20), ~~flipped placement~~ and ~~Spec Record~~ (done), rerun the trigger evals (the description changed in D-16), then the day 12 items.
+**Plan day 12**, plus the day 11 findings: ~~lint vs `--motion-travel`~~ (D-20), ~~flipped placement~~ and ~~Spec Record~~ (done), ~~rerun the trigger evals~~ (round2: 12/12 train, 13/13 validation, no sibling leaks), then the day 12 items.
 
 ## Day 11 with Kinetia vs baseline (2026-12-04)
 
@@ -127,7 +127,7 @@ The accordion returned to zero height after reversal. Progress scale measured 0,
 | 4 Tools | 9 | `interrupt_probe.mjs` checks 1 and 2, math helpers, `tools/interrupt_probe.test.mjs` | **DONE** | [Probe evidence](#day-9-probe-evidence) |
 | 4 Tools | 10 | Probe check 3 (RTL), `--runs 3`, Lumeni-shaped JSON (D-05), probe in CI | **DONE** | PASS: 7/7 caught, good passes, same result in 10 CI runs. [Evidence](#day-10-probe-evidence) |
 | 5 Proof | 11 | Five tasks with Kinetia vs baseline, before/after GIFs | **DONE** | Baseline 11/20, with Kinetia 16/21 (D-20 lint). [Day 11](#day-11-with-kinetia-vs-baseline-2026-12-04) |
-| 5 Proof | 12 | 5 new trigger prompts, final README, `llms.txt`, `SHARING.md`, Lumeni patch, v1.0.0, plus day 11 findings | NEXT | |
+| 5 Proof | 12 | 5 new trigger prompts, final README, `llms.txt`, `SHARING.md`, Lumeni patch, v1.0.0, plus day 11 findings | NEXT | Trigger round2 PASS: 5 new prompts, 25/25 unanimous ([results](../evals/results/README.md)). |
 
 ## Waiting on the maintainer (Youssef)
 
