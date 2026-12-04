@@ -3,7 +3,7 @@ name: kinetia
 description: Designs, implements, and verifies how interfaces move and respond to touch for websites and web apps (CSS, Tailwind v4, React, Next.js, Motion, GSAP) and React Native or Expo apps (Reanimated 4, Gesture Handler). Use when adding, tuning, debugging, or reviewing animations, transitions, springs, gestures, swipe and scroll behavior, press feedback, enter and exit of sheets and dialogs, or reduced-motion and RTL behavior, including deciding that no animation is better. Not for visual redesigns, design systems, or layouts with no interaction question (use Provenia), and not for full UX or accessibility audits (use Lumeni).
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 ---
 
 # Kinetia

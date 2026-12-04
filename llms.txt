@@ -1,0 +1,28 @@
+# Kinetia
+
+> Agent Skill for interface motion and touch response on the web (CSS, Tailwind v4, React, Next.js, Motion, GSAP) and in React Native / Expo (Reanimated 4, Gesture Handler). It decides whether something should move, builds the motion with the project's own tools, and proves it survives interruption, reduced motion and right-to-left layouts.
+
+Kinetia is a folder: SKILL.md, references loaded on demand, motion tokens and a lint config in assets, and an optional Chromium probe in scripts. Install the whole `skills/kinetia` folder, for example with `gh skill install YoussTech-Gn/Kinetia kinetia --agent <agent>`. Without a shell the agent can still decide and specify motion, and reports the checks it could not run as NOT_TESTED.
+
+## Start
+
+- [README](https://github.com/YoussTech-Gn/Kinetia/blob/main/README.md): install for each agent, what the skill proves, measured results and limits.
+- [Skill instructions](https://github.com/YoussTech-Gn/Kinetia/blob/main/skills/kinetia/SKILL.md): the workflow (discover, decide, specify, implement, rules, prove). Read it before changing any motion.
+- [Raw skill file](https://raw.githubusercontent.com/YoussTech-Gn/Kinetia/main/skills/kinetia/SKILL.md): plain text with YAML frontmatter, for an agent that can fetch a URL.
+
+## References (loaded by the skill when needed)
+
+- [Tokens](https://github.com/YoussTech-Gn/Kinetia/blob/main/skills/kinetia/references/tokens.md): shared curves and durations, kept in step with Provenia.
+- [Web](https://github.com/YoussTech-Gn/Kinetia/blob/main/skills/kinetia/references/web.md): CSS, Tailwind v4 and React patterns with dated browser support.
+- [Mobile](https://github.com/YoussTech-Gn/Kinetia/blob/main/skills/kinetia/references/mobile.md): Reanimated 4, Gesture Handler, sheets, swipe rows, RTL, libraries to reuse.
+- [Interaction](https://github.com/YoussTech-Gn/Kinetia/blob/main/skills/kinetia/references/interaction.md): press, scroll, swipe, long press, enter and exit, and the questions to answer before a screen is done.
+- [Diagnose](https://github.com/YoussTech-Gn/Kinetia/blob/main/skills/kinetia/references/diagnose.md): symptom to cause to fix.
+- [Spec Record](https://github.com/YoussTech-Gn/Kinetia/blob/main/skills/kinetia/references/spec-record.md): the record every shipped motion comes with.
+
+## Optional
+
+- [Eval results](https://github.com/YoussTech-Gn/Kinetia/blob/main/evals/results/README.md): trigger routing rounds and the five-task comparison with and without the skill.
+- [AGENTS.md](https://github.com/YoussTech-Gn/Kinetia/blob/main/AGENTS.md): for an agent working on this repository itself.
+- [Changelog](https://github.com/YoussTech-Gn/Kinetia/blob/main/CHANGELOG.md)
+- [License](https://github.com/YoussTech-Gn/Kinetia/blob/main/LICENSE): MIT, copyright YoussTech.
+- [Sharing copy](https://github.com/YoussTech-Gn/Kinetia/blob/main/docs/SHARING.md): draft posts and the GitHub settings the maintainer sets by hand.

@@ -36,7 +36,7 @@ This file is for **any coding agent** (Claude Code, Codex, Cursor, Gemini CLI, W
 | `skills/kinetia/references/` | One-level-deep references: `tokens.md`, then `web.md`, `mobile.md`, `physics.md`, `diagnose.md`, `spec-record.md`, `sources.md`. | Agent, on demand |
 | `skills/kinetia/assets/` | `motion-tokens.css`, `motion-tokens.ts`, `stylelint-kinetia.config.mjs`. Copied into user projects. | Agent |
 | `skills/kinetia/scripts/` | `interrupt_probe.mjs` (checks reduced motion, interruption, direction; Lumeni-shaped JSON) + its `package.json` and lockfile (Stylelint, Playwright; optional for users). | Agent |
-| `evals/triggers.json` | Layer 1: 20 prompts, 12 train / 8 validation. | Maintainer |
+| `evals/triggers.json` | Layer 1: 25 prompts: the original 20 (12 train / 8 validation) plus 5 held-out validation prompts added on day 12. | Maintainer |
 | `evals/tasks/` | Layer 2: five tasks, `baseline/` and later `with-skill/` results. | Maintainer |
 | `evals/fixtures/` | Layer 3: `bad-motion.html` (7 seeded bugs), `good-motion.html`. Day 8. | CI |
 | `tools/` | `check_repo.mjs` (layer 4), `check_contract.mjs`, `regression.test.mjs`, `interrupt_probe.test.mjs`, `run_fixture_checks.mjs`. | CI, maintainer |

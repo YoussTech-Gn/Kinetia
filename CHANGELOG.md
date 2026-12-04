@@ -4,11 +4,27 @@ Versions follow [Semantic Versioning](https://semver.org/): a change to the skil
 
 ## [Unreleased]
 
-### Fixed
+## 1.0.0
+
+First release, 2026-12-04. Includes the work of plan days 4 to 12.
+
+### Added
+- Day 12: five never-used trigger prompts (round2: 12/12 train, 13/13 validation, no activation on Provenia or Lumeni prompts). Final README with a before/after drawer GIF recorded from the fixtures, install through `gh skill install` and per-agent paths, `llms.txt`, `docs/SHARING.md`, and a Lumeni patch in `docs/upstream/` (not applied).
+- Day 11: the five tasks run with the skill. With the fixed lint, 11/20 without Kinetia and 16/21 with it, higher on every task. Probe reports and dropdown GIFs in `evals/results/day11/`.
+- Interaction audit reference (`references/interaction.md`): press, direction lock, scroll versus swipe, long press, release, enter and exit, confirm, lag, loading, and eight questions before a screen is done (D-17, D-18).
+- `motionDirFor(isRTL)` in `motion-tokens.ts` for apps whose RTL flag differs from the native layout direction.
+- "Reuse before building": the skill points to proven libraries and skills (Expo UI bottom sheet, gorhom bottom sheet, `ReanimatedSwipeable`, the Expo animation skill) before custom code (D-19).
+
+### Changed
+- The description now covers touch response and interaction review, not only animation (D-16).
+- Lint rule `kinetia/reduced-motion` replaces `a11y/media-prefers-reduced-motion`: a transition that only moves by `--motion-travel`, or touches no movement property, passes without its own media block (D-20).
+- Enter and exit keep the placement an element opened with (side, pivot, flip) until the exit ends. Motion Spec Records are required in the final answer (D-20).
+
+### Fixed (days 4 to 10)
 - Reject invalid evaluation selections and failed agent responses before saving results. Handle repository paths containing spaces.
 - Validate source dates, version matching and contract inputs. Clarify pivot measurement, stagger edge cases and canceled transitions.
 
-### Added
+### Added (days 4 to 10)
 - Day 10: probe check 3 (horizontal travel mirrors with each target's own direction, `--rtl`), `--runs` with a two-of-three FAIL rule, repeatable `--target`, sequential pages, and a Lumeni-shaped JSON report (D-05). The fixture check now covers defects 2, 3, 4, 6 and 7.
 - Day 9 added a Chromium interruption and reduced-motion probe, frame-math tests and automated fixture checks for defects 2, 3 and 7.
 - Day 8 added paired motion fixtures, the inverted lint check and a rule for animation timeline resets. Pinned Stylelint 18.2.0, stylelint-high-performance-animation 2.1.0, stylelint-plugin-logical-css 2.1.1, @double-great/stylelint-a11y 3.8.4 and Playwright 1.65.2. The reduced-motion drawer now hides as soon as its fade finishes.

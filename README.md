@@ -1,43 +1,129 @@
 # Kinetia
 
+[![MIT license](https://img.shields.io/github/license/YoussTech-Gn/Kinetia)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/YoussTech-Gn/Kinetia)](https://github.com/YoussTech-Gn/Kinetia/commits/main)
+
 > Kinetia decides whether something should move, builds the motion, and proves it does not break when interrupted, with reduced motion on, or in right-to-left layouts.
 
-**Status: in development (0.1.0 scaffold). Not ready to install.** Progress: [docs/STATUS.md](docs/STATUS.md).
+![The same drawer, reversed 80 ms after opening, slowed 8 times. Top: two @keyframes, the drawer jumps to fully open before closing and the probe reports FAIL. Bottom: one transition, it turns back from where it is and the probe reports PASS.](docs/media/drawer-interrupt.gif)
 
-Kinetia is an [Agent Skill](https://agentskills.io) for websites and web apps (CSS, Tailwind v4, React, Next.js, Motion, GSAP) and React Native / Expo apps (Reanimated 4, Gesture Handler).
+*The same drawer, closed 80 ms after it started opening, slowed 8×. Top: two `@keyframes` jump 580 px and Kinetia's probe reports FAIL. Bottom: one transition turns back from where it is, PASS. Both pages are in [evals/fixtures/](evals/fixtures/); the recording script is [tools/record_drawer_gif.mjs](tools/record_drawer_gif.mjs).*
 
-## What Kinetia will prove
+Kinetia is an [Agent Skill](https://agentskills.io) for websites and web apps (CSS, Tailwind v4, React, Next.js, Motion, GSAP) and React Native / Expo apps (Reanimated 4, Gesture Handler). It also reviews how controls respond to the finger: press feedback, scroll versus swipe, long press, enter and exit of sheets and dialogs. A smooth animation on a row that steals the scroll is still a defect.
+
+[Install](#install) · [What it proves](#what-kinetia-proves) · [Results](#measured-results) · [Limits](#limits) · [Share it](#share-it)
+
+## What Kinetia proves
 
 1. **Reduced motion never hides anything.** With `prefers-reduced-motion: reduce`, content still appears, and closed panels stay closed.
 2. **Interrupted motion does not teleport.** Open a drawer and close it 80 ms later: it reverses from where it is instead of jumping.
 3. **Direction follows the language.** Horizontal motion mirrors in RTL, including an LTR island inside an RTL page.
 
-The browser probe is planned for days 9 and 10. The CSS checks below run now.
+On the web, the bundled probe checks all three in Chromium and exits 1 on a failure. On mobile, the agent follows a written device checklist (no automated mobile probe in v1). Every motion the agent ships comes with a short Motion Spec Record: what moves, why, the tokens it uses, and which checks ran. A check that did not run is reported as `NOT_TESTED`, never as passed.
 
-## Check the motion examples
+"No motion" is a valid answer, and often the better one.
 
-Use a Node version supported by the pinned Stylelint release (22.22.2+ on the 22 line, 24.15+ on the 24 line, or 26+). From the repository root run
+## Install
 
-```sh
-npm ci --prefix skills/kinetia/scripts
-node tools/run_fixture_checks.mjs --lint
+Kinetia is a folder, not one file: `SKILL.md` plus `references/`, `assets/` (motion tokens, lint config) and `scripts/` (the probe). Install the whole `skills/kinetia` folder.
+
+### Any agent, with the GitHub CLI (recommended)
+
+[`gh skill install`](https://cli.github.com/manual/gh_skill_install) copies the folder into the directory your agent reads (tested with GitHub CLI 2.96). From your project:
+
+```bash
+gh skill install YoussTech-Gn/Kinetia kinetia --agent claude-code
 ```
 
-The command requires [good-motion.html](evals/fixtures/good-motion.html) to pass and [bad-motion.html](evals/fixtures/bad-motion.html) to fail for both seeded CSS defects. An unrelated syntax error fails the check. Open either page locally to try the toggle, reverse it quickly, or switch the document direction.
+Replace `claude-code` with `cursor`, `codex`, `gemini-cli`, `windsurf`, `github-copilot`, or another value from `gh skill install --help`. Add `--scope user` to install it for every project on this machine. `gh skill update` pulls a newer release later.
+
+### Without the GitHub CLI
+
+Clone once, then copy the folder to your agent's skill path:
+
+```bash
+git clone --depth 1 https://github.com/YoussTech-Gn/Kinetia.git /tmp/kinetia
+mkdir -p .claude/skills && cp -r /tmp/kinetia/skills/kinetia .claude/skills/
+```
+
+| Agent | Project path | Invoke |
+|---|---|---|
+| Claude Code | `.claude/skills/kinetia/` ([docs](https://code.claude.com/docs/en/skills)) | `/kinetia`, or describe a motion task |
+| Cursor | `.cursor/skills/kinetia/` or `.agents/skills/kinetia/` ([docs](https://cursor.com/docs/skills)) | `/kinetia` in Agent chat |
+| Codex CLI | `.agents/skills/kinetia/` ([docs](https://developers.openai.com/codex/skills)) | `$kinetia` |
+| Windsurf | `.windsurf/skills/kinetia/` ([docs](https://docs.windsurf.com/windsurf/cascade/skills)) | `@kinetia` |
+| Gemini CLI | `.gemini/skills/kinetia/` or `.agents/skills/kinetia/` ([docs](https://geminicli.com/docs/cli/skills/)) | ask it to use the kinetia skill; `/skills list` to confirm |
+
+Gemini CLI also has its own installer: `gemini skills install https://github.com/YoussTech-Gn/Kinetia.git --path skills/kinetia --scope workspace`. If your version rejects `--path`, use one of the methods above.
+
+**Chat without file access** (ChatGPT, Claude on the web): paste [SKILL.md](https://raw.githubusercontent.com/YoussTech-Gn/Kinetia/main/skills/kinetia/SKILL.md) as the first message. The agent can then decide and specify motion, but cannot run the checks, and has to say so.
+
+### Optional: the checks
+
+Kinetia works without them and marks those checks `NOT_TESTED`. To let the agent run the lint and the web probe, install the pinned tools once inside the skill folder (Node 22.22.2+, 24.15+ or 26+):
+
+```bash
+cd .claude/skills/kinetia/scripts
+npm ci
+npx playwright install chromium
+```
+
+Use your agent's skill path in place of `.claude/skills/kinetia`. Nothing is installed globally.
+
+### First prompt
+
+```text
+Use the kinetia skill.
+
+Our dropdown should open from its button and close fast. It must work in the
+Arabic (RTL) version and with reduced motion. Stack: React + Tailwind v4.
+Run the checks you can and report the ones you could not.
+```
+
+Other good first asks: "the bottom sheet snaps back too hard after a drag", "rows light up when I scroll the list", "should this toast animate at all?".
+
+## Measured results
+
+Five tasks (dropdown, drawer, toasts, save button, bottom sheet), each run by the same model with the same tools, once without the skill and once with it, then scored by the lint, the probe and a fixed rubric ([details](evals/tasks/with-skill/README.md)):
+
+| Task | Without Kinetia | With Kinetia |
+|---|---|---|
+| Dropdown | 2 / 5 | 3 / 5 |
+| Drawer | 4 / 5 | 5 / 5 |
+| Toasts | 2 / 4 | 3 / 4 |
+| Save button | 1 / 3 | 2 / 4 |
+| Bottom sheet | 2 / 3 | 3 / 3 |
+| **Total** | **11 / 20** | **16 / 21** |
+
+Kinetia scored higher on every task, but it did not make every task pass: the dropdown with Kinetia still failed the probe when the menu flipped upward, and two answers still failed the lint. Those findings became rules in the skill ([docs/DECISIONS.md](docs/DECISIONS.md), D-20).
+
+Routing: on 25 prompts (13 should load Kinetia, 12 should not, 7 of them close calls meant for Provenia or Lumeni), the description chose correctly in 75 of 75 runs ([results](evals/results/README.md)).
 
 ## The family
 
 | Skill | Use it for |
 |---|---|
-| [Provenia](https://github.com/YoussTech-Gn/Provenia) | Visual design, redesigns, design systems. Owns the motion numbers. |
+| [Provenia](https://github.com/YoussTech-Gn/Provenia) | Visual design, redesigns, design systems. Owns the shared motion numbers. |
 | [Lumeni](https://github.com/YoussTech-Gn/lumeni) | Reviewing the whole experience (UX, accessibility). |
-| Kinetia | Any question about one specific motion: should it move, how, and does it survive interruption, reduced motion and RTL. |
+| Kinetia | One motion or one interaction: should it move, how, and does it survive interruption, reduced motion and RTL. |
 
-## Limits (honest)
+Each works alone. When more than one is installed, Kinetia hands design questions to Provenia and whole-app reviews to Lumeni.
 
-- No automated probe for mobile in v1: React Native motion is checked with a written emulator checklist.
-- Results will be measured on this repo's fixtures and five tasks only.
+## Limits
+
+- No automated probe for mobile in v1. React Native motion is checked with a written checklist on a device or emulator.
+- The probe runs in Chromium only. Firefox and WebKit differences are covered by written rules, not by a run.
+- The numbers above come from this repository's fixtures and five tasks, one model, one run each. They are not a benchmark across agents.
+- Kinetia points to proven libraries (for example the Expo UI bottom sheet or `ReanimatedSwipeable`) and does not bundle them.
 
 ## For contributors and agents
 
-Start with [AGENTS.md](AGENTS.md). The build plan is [docs/PLAN.md](docs/PLAN.md). License: [MIT](LICENSE).
+Start with [AGENTS.md](AGENTS.md). Status: [docs/STATUS.md](docs/STATUS.md). Decisions: [docs/DECISIONS.md](docs/DECISIONS.md). Run `node tools/check_repo.mjs` before and after a change; `node tools/run_fixture_checks.mjs --lint` and `--probe` check the tools against the fixtures.
+
+## Share it
+
+If Kinetia helped, star the repository or send one of the drafts in [docs/SHARING.md](docs/SHARING.md).
+
+## License
+
+[MIT](LICENSE). Copyright (c) 2026 YoussTech.
