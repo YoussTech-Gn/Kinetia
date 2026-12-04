@@ -5,7 +5,7 @@
 
 > Kinetia decides whether something should move, builds the motion, and proves it does not break when interrupted, with reduced motion on, or in right-to-left layouts.
 
-![Two illustrated travel menus close 80 ms after opening. The left drawer jumps fully open before closing. The right drawer reverses smoothly. The position graphs show the jump and the continuous turn.](docs/media/drawer-interrupt.gif)
+![Two illustrated travel menus close 80 ms after opening. The left drawer jumps fully open before closing. The right drawer reverses smoothly. The position graphs show the jump and the continuous turn.](docs/media/drawer-reversal.webp)
 
 *Both drawers get the same close command at 80 ms. Two keyframe animations restart from fully open. One CSS transition reverses from its current position. The [renderer](tools/record_drawer_gif.mjs) replays positions from the [test fixtures](evals/fixtures/) at 8× slow motion.*
 

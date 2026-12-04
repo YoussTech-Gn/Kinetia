@@ -290,8 +290,8 @@ try {
         c.roundRect(0, 0, 652, 340, 22);
         c.clip();
         landscape();
-        box(0, 0, 652, 340, 0, "rgba(15,13,35," + pos * 0.32 + ")");
-        drawer(652 - 358 * pos);
+        // Keep the landscape static so GIF frames only encode the drawer and trace changes.
+        drawer(Math.round(652 - 358 * pos));
         c.restore();
         const X = (t) => 6 + (t / 460) * 640,
           Y = (p) => 755 - p * 115;
@@ -346,12 +346,18 @@ try {
     "-i",
     join(dir, "%d.png"),
     "-filter_complex",
-    "split[a][b];[a]palettegen=stats_mode=full[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle",
+    "scale=1080:-2:flags=lanczos,split[a][b];[a]palettegen=stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle",
     "-loop",
     "0",
     "-final_delay",
     "110",
     "docs/media/drawer-interrupt.gif",
+  ]);
+  // The README uses a smaller animated WebP. Keep the GIF for sharing.
+  execFileSync("ffmpeg", [
+    "-loglevel", "error", "-y", "-framerate", "25", "-i", join(dir, "%d.png"),
+    "-vf", "tpad=stop_mode=clone:stop=26,fps=20,scale=960:-2:flags=lanczos",
+    "-c:v", "libwebp_anim", "-quality", "83", "-loop", "0", "docs/media/drawer-reversal.webp",
   ]);
 } finally {
   await browser.close();
