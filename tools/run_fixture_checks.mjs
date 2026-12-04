@@ -12,24 +12,23 @@ if (process.argv.length !== 3 || !["--lint", "--probe"].includes(process.argv[2]
 
 const root = new URL("../", import.meta.url);
 if (process.argv[2] === "--probe") {
-  const { launch, probe } = await import("../skills/kinetia/scripts/interrupt_probe.mjs");
+  const { launch, report } = await import("../skills/kinetia/scripts/interrupt_probe.mjs");
+  // Which check catches which seeded defect (PLAN.md fixture table). Other target/check pairs are not asserted.
+  const catches = [["#drawer", "interruption", 2], ["#reveal", "reduced-motion", 3], ["#direction", "direction", 4],
+    ["#island", "direction", 6], ["#closed", "reduced-motion", 7]];
   const browser = await launch();
   try {
     for (const kind of ["good", "bad"]) {
       const url = new URL("evals/fixtures/" + kind + "-motion.html", root).href;
-      const [drawer, reveal, closed] = await probe(browser, {
-        url, trigger: "#toggle", targets: ["#drawer", "#reveal", "#closed"], interrupt: 80,
-      });
+      const result = await report(browser, { url, trigger: "#toggle", interrupt: 80, rtl: true,
+        targets: ["#drawer", "#reveal", "#direction", "#island", "#closed"] }, 3);
+      assert.deepEqual(Object.keys(result), ["schema_version", "tool", "version", "generatedAt", "target", "limits", "checks"]);
+      const status = (selector, id) => result.checks.find(c => c.evidence.selector === selector && c.id === id)?.status;
       const expected = kind === "good" ? "PASS" : "FAIL";
-      assert.equal(drawer.reduced.status, "PASS");
-      assert.equal(drawer.reversal.status, expected, JSON.stringify(drawer.reversal));
-      assert.equal(reveal.reduced.status, expected);
-      assert.equal(closed.reduced.status, expected);
-      if (kind === "bad") {
-        assert.ok(reveal.reduced.issues.includes("not visible when opened"));
-        assert.ok(closed.reduced.issues.includes("visible before opening"));
-      }
-      console.log(kind, "2 reversal, 3 reveal, 7 closed:", expected);
+      for (const [selector, id, defect] of catches)
+        assert.equal(status(selector, id), expected, `${kind} defect ${defect}: ${selector} ${id}`);
+      assert.equal(status("#drawer", "reduced-motion"), "PASS");
+      console.log(kind, "defects 2, 3, 4, 6, 7 over 3 runs:", expected);
     }
   } finally { await browser.close(); }
   process.exit(0);

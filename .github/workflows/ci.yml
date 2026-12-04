@@ -3,6 +3,7 @@ on:
   push:
     branches: [main, 'day-*/**']
   pull_request:
+  workflow_dispatch: # repeated probe trials (plan day 10)
 jobs:
   checks:
     runs-on: ubuntu-latest
@@ -28,6 +29,6 @@ jobs:
         if: hashFiles('skills/kinetia/scripts/interrupt_probe.mjs') != ''
         working-directory: skills/kinetia/scripts
         run: npx playwright install --with-deps chromium
-      - name: Check reduced motion and interruption on both fixtures
+      - name: Probe both fixtures (reduced motion, interruption, RTL direction; 3 runs each)
         if: hashFiles('skills/kinetia/scripts/interrupt_probe.mjs') != ''
         run: node tools/run_fixture_checks.mjs --probe

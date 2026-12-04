@@ -34,12 +34,12 @@ This file is for **any coding agent** (Claude Code, Codex, Cursor, Gemini CLI, W
 | `skills/kinetia/` | **The skill.** Only this folder is installed into users' projects. | The agent using Kinetia |
 | `skills/kinetia/SKILL.md` | Entry point. ≤ 1,200 words body, description ≤ 1,024 chars, name `kinetia`. | Agent |
 | `skills/kinetia/references/` | One-level-deep references: `tokens.md`, then `web.md`, `mobile.md`, `physics.md`, `diagnose.md`, `spec-record.md`, `sources.md`. | Agent, on demand |
-| `skills/kinetia/assets/` | `motion-tokens.css`, `motion-tokens.ts`, later `stylelint-kinetia.config.mjs`. Copied into user projects. | Agent |
-| `skills/kinetia/scripts/` | Later: `interrupt_probe.mjs` + its `package.json` (Playwright, optional). | Agent |
+| `skills/kinetia/assets/` | `motion-tokens.css`, `motion-tokens.ts`, `stylelint-kinetia.config.mjs`. Copied into user projects. | Agent |
+| `skills/kinetia/scripts/` | `interrupt_probe.mjs` (checks reduced motion, interruption, direction; Lumeni-shaped JSON) + its `package.json` and lockfile (Stylelint, Playwright; optional for users). | Agent |
 | `evals/triggers.json` | Layer 1: 20 prompts, 12 train / 8 validation. | Maintainer |
 | `evals/tasks/` | Layer 2: five tasks, `baseline/` and later `with-skill/` results. | Maintainer |
 | `evals/fixtures/` | Layer 3: `bad-motion.html` (7 seeded bugs), `good-motion.html`. Day 8. | CI |
-| `tools/` | `check_repo.mjs` (layer 4), `check_contract.mjs`, later `interrupt_probe.test.mjs`, `run_fixture_checks.mjs`. | CI, maintainer |
+| `tools/` | `check_repo.mjs` (layer 4), `check_contract.mjs`, `regression.test.mjs`, `interrupt_probe.test.mjs`, `run_fixture_checks.mjs`. | CI, maintainer |
 | `docs/` | PLAN, ANALYSIS, STATUS, DECISIONS, CONTRACT, `upstream/` patches, later RESEARCH_LOG and SHARING. | Maintainer, agents |
 
 ## Commands
