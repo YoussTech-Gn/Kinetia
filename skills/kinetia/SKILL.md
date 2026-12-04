@@ -20,7 +20,7 @@ Before writing any motion code, read the project:
 - Existing motion tokens (`--motion-*`, Provenia tokens, a design system)? Reuse them.
 - Is the product shipped in an RTL language (`dir="rtl"`, `I18nManager`)?
 
-Then open only the references the task needs: [tokens.md](references/tokens.md) always; [web.md](references/web.md) for web, `references/mobile.md` for Expo / React Native; [physics.md](references/physics.md) for springs, pivots and stagger; `references/diagnose.md` when motion already exists and feels wrong. Never add a new animation library without the user's permission; use what is installed.
+Then open only the references the task needs: [tokens.md](references/tokens.md) always; [web.md](references/web.md) for web, [mobile.md](references/mobile.md) for Expo / React Native; [physics.md](references/physics.md) for springs, pivots and stagger; [diagnose.md](references/diagnose.md) when motion already exists and feels wrong. Never add a new animation library without the user's permission; use what is installed.
 
 ## 2. Decide
 
@@ -93,6 +93,6 @@ Run what the session allows, in this order, and report each result:
 1. **Lint:** `npx stylelint --config <kinetia>/assets/stylelint-kinetia.config.mjs "<changed css>"`.
 2. **Probe (web):** `node <kinetia>/scripts/interrupt_probe.mjs --url <page> --trigger <sel> --target <sel> [--close <sel>] --rtl`. It checks reduced motion, anti-teleport on reversal at 80 ms, and RTL direction. It needs Playwright; if missing, ask before installing.
 3. **Trace (optional):** `playwright-cli` or `chrome-devtools-mcp` for a performance trace when smoothness is in doubt.
-4. **Mobile:** walk the emulator checklist in `references/mobile.md` (fast tap, drag and release, interrupt, double tap, reduce motion, RTL, rotation, screen recording).
+4. **Mobile:** walk the emulator checklist in [mobile.md](references/mobile.md) (fast tap, drag and release, interrupt, double tap, reduce motion, RTL, rotation, screen recording).
 
 Write each motion's status: `VERIFIED` (executed and rendered check passed), `PARTIAL` (at least one executed check), or `NOT_TESTED` (code read only). Name every check that did not run and why. Never claim a motion is verified without a real run.

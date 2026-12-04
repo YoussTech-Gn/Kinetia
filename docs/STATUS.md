@@ -2,7 +2,7 @@
 
 Single place that says where the build is. Update it at the end of every plan day (see [AGENTS.md](../AGENTS.md)). Days and checks come from [PLAN.md](PLAN.md) section 8.
 
-Last updated: 2026-12-04 · Version in SKILL.md: 0.1.0 · Branch: `main`, remote `origin` = https://github.com/YoussTech-Gn/Kinetia (pushed 2026-12-03)
+Last updated: 2026-12-04 · Version in SKILL.md: 0.1.0 · Branch: `day-7/mobile-motion`, remote `origin` = https://github.com/YoussTech-Gn/Kinetia (pushed 2026-12-03)
 
 ## Day 5 review · 2026-12-04
 
@@ -16,7 +16,28 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 ## Next step
 
-**Plan day 7** — Write `references/mobile.md` and `references/diagnose.md`. Build a real Expo app with `motion-tokens.ts` and verify the easing functions and springs on an emulator.
+**Plan day 8** — Build the good and bad motion fixtures, pin compatible Stylelint tooling and run the inverted checks for seeded defects 1 and 5. See D-07 and D-09.
+
+## Day 7 Android evidence
+
+On 2026-12-04, an isolated copy of an existing Expo Router app loaded a temporary measurement screen inside its providers. Metro built the Android development bundle (4,534 modules in 53,198 ms). Expo Go 58.0.6 ran it on a read-only Pixel 10 Pro XL emulator. Installed versions were Expo 58.0.26, React Native 0.88.1, Reanimated 4.7.1, Worklets 0.13.0 and Gesture Handler 3.3.0. No native APK was compiled.
+
+The screen sampled layout widths in logical points. It expanded from 40 to 240, collapsed, requested reversal 130 ms into another expansion, then expanded again. These are observed samples from the first normal run. Sample counts depend on scheduling.
+
+| Path | Intermediate samples | Peak | Final |
+|---|---|---|---|
+| CSS out | 38 | 240 | 240 |
+| CSS inOut | 35 | 240 | 240 |
+| Spring ui | 34 | 243 | 240 |
+| Spring snappy | 46 | 240 | 240 |
+| Spring expressive | 28 | 249.3 | 240 |
+| Existing app easing via withTiming | 40 | 240 | 240 |
+
+Intermediate samples were strictly between 41 and 239. Width was a measurement aid. These observations do not establish frame rate or continuity at reversal.
+
+On this Android build, setting only `animator_duration_scale` to zero left `useReducedMotion()` false. The installed Reanimated NativeProxy.kt reads `TRANSITION_ANIMATION_SCALE`. Restoring the animator scale, setting the transition scale to zero and restarting returned true. The test screen explicitly suppressed travel. All six paths stayed at 40 with zero intermediate samples. Both settings were restored to 1.
+
+TypeScript passed for the test project and ESLint passed on the measurement screen and token copy. The token copy matched the original by SHA-256 before a comment clarification. The mobile acceptance check covers CSS curves and physical springs. Physical taps, gesture release, double submission, RTL, rotation, video capture, iOS and release performance were NOT_TESTED.
 
 ## Day 6 web checks 2026-12-04
 
@@ -45,8 +66,8 @@ The accordion returned to zero height after reversal. Progress scale measured 0,
 | 2 Structure | 4 | SKILL.md seven sections + description tuning | **DONE** | PASS: SKILL.md body 831 words (≤ 1,200, `check_repo.mjs`); trigger round1 12/12 train, 8/8 validation, no Kinetia on Provenia/Lumeni prompts ([results](../evals/results/README.md)). |
 | 3 References | 5 | `sources.md`, `physics.md`, `spec-record.md` | **DONE** | PASS: `node tools/check_repo.mjs` → `ok: 22 markdown files`; source IDs used and defined. Original research example unavailable; labeled substitute documented in D-13. |
 | 3 References | 6 | `web.md` (test every CSS pattern in Chromium, Firefox, WebKit; Tailwind v4 syntax on a real project) | **DONE** | PASS with documented instant-close fallbacks. See [Day 6 web checks](#day-6-web-checks-2026-12-04). |
-| 3 References | 7 | `mobile.md`, `diagnose.md`, try `motion-tokens.ts` in a real Expo app | NEXT | |
-| 4 Tools | 8 | Fixtures + `stylelint-kinetia.config.mjs` + `tools/run_fixture_checks.mjs` (D-07, D-09) | TODO | |
+| 3 References | 7 | `mobile.md`, `diagnose.md`, try `motion-tokens.ts` in a real Expo app | **DONE** | PASS on Android Expo Go. See [measurements](#day-7-android-evidence). |
+| 4 Tools | 8 | Fixtures + `stylelint-kinetia.config.mjs` + `tools/run_fixture_checks.mjs` (D-07, D-09) | NEXT | |
 | 4 Tools | 9 | `interrupt_probe.mjs` checks 1 and 2, math helpers, `tools/interrupt_probe.test.mjs` | TODO | |
 | 4 Tools | 10 | Probe check 3 (RTL), `--runs 3`, Lumeni-shaped JSON (D-05), probe in CI | TODO | |
 | 5 Proof | 11 | Five tasks with Kinetia vs baseline, before/after GIFs | TODO | |

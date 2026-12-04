@@ -30,3 +30,17 @@ Sources opened 2026-12-04. Derived calculations and project defaults are identif
 | K24 | React 19.3 release | https://react.dev/blog/2026/09/09/react-19-3 | 2026-12-04 |
 | K25 | Web Platform DX: transition-behavior | https://raw.githubusercontent.com/web-platform-dx/web-features/main/features/transition-behavior.yml | 2026-12-04 |
 | K26 | Next.js 16 upgrade guide | https://nextjs.org/docs/app/guides/upgrading/version-16 | 2026-12-04 |
+| K27 | Expo SDK 58 | https://docs.expo.dev/versions/v58.0.0/ | 2026-12-04 |
+| K28 | Expo documentation index | https://docs.expo.dev/llms.txt | 2026-12-04 |
+| K29 | Expo SDK 58 Reanimated | https://docs.expo.dev/versions/v58.0.0/sdk/reanimated/ | 2026-12-04 |
+| K30 | Expo New Architecture | https://docs.expo.dev/guides/new-architecture/ | 2026-12-04 |
+| K31 | React Native 0.82 | https://reactnative.dev/blog/2025/10/08/react-native-0.82 | 2026-12-04 |
+| K32 | Reanimated installation | https://docs.swmansion.com/react-native-reanimated/docs/fundamentals/getting-started/ | 2026-12-04 |
+| K33 | Reanimated transition timing functions | https://docs.swmansion.com/react-native-reanimated/docs/css-transitions/transition-timing-function/ | 2026-12-04 |
+| K34 | Reanimated physical springs | https://docs.swmansion.com/react-native-reanimated/docs/animations/withSpring/ | 2026-12-04 |
+| K35 | Reanimated reduced motion | https://docs.swmansion.com/react-native-reanimated/docs/device/useReducedMotion/ | 2026-12-04 |
+| K36 | React Native I18nManager | https://reactnative.dev/docs/i18nmanager | 2026-12-04 |
+| K37 | Gesture Handler pan gesture | https://docs.swmansion.com/react-native-gesture-handler/docs/gestures/use-pan-gesture/ | 2026-12-04 |
+| K38 | Reanimated cancellation | https://docs.swmansion.com/react-native-reanimated/docs/core/cancelAnimation/ | 2026-12-04 |
+| K39 | Reanimated timing | https://docs.swmansion.com/react-native-reanimated/docs/animations/withTiming/ | 2026-12-04 |
+| K40 | Expo CLI | https://docs.expo.dev/more/expo-cli/ | 2026-12-04 |

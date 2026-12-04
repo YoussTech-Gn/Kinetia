@@ -1,0 +1,59 @@
+# Expo and React Native motion
+
+## Check the project first
+
+Read installed versions of Expo, React Native, Reanimated, Worklets and Gesture Handler. Check the matching SDK documentation and native runtime [K27] [K28]. Expo SDK 55 onward and React Native 0.82 onward require the New Architecture [K30] [K31]. Reanimated 4 requires it too [K32]. For a legacy Reanimated 3 project, explain the constraint and get permission before upgrading.
+
+With Expo, use the SDK-compatible dependencies and let `babel-preset-expo` configure Worklets [K29]. Do not duplicate the plugin. With a manually configured Community CLI project, place `react-native-worklets/plugin` last in Babel plugins [K32]. Restart Metro with a cleared cache after Babel changes [K40]. Confirm native modules are present in the client before attributing a launch failure to motion.
+
+## Pick the matching easing API
+
+Map [tokens](tokens.md) to the existing theme. Use an Animated component and a CSS transition when React state supplies the destination. For example, a status label can fade between visible emphasis levels [K33].
+
+```tsx
+import Animated from 'react-native-reanimated';
+import { motionDurations, motionEase } from './motion-tokens';
+
+export function Status({ active }: { active: boolean }) {
+  return (
+    <Animated.Text style={{
+      opacity: active ? 1 : 0.8,
+      transitionProperty: 'opacity',
+      transitionDuration: motionDurations.fast,
+      transitionTimingFunction: motionEase.out,
+    }}>
+      {active ? 'Saving' : 'Ready'}
+    </Animated.Text>
+  );
+}
+```
+
+The template calls `cubicBezier(...)` to create a CSS timing descriptor [K33]. For `withTiming`, pass a callable easing such as the project's `Easing.bezier(...)` using the same control points [K39]. A CSS descriptor or a string is the wrong input for that parameter.
+
+## Drag, interrupt and release
+
+For direct manipulation use Gesture Handler and a shared value. Follow the installed API, including the hook-based pan callbacks where available [K37].
+
+- On activation, cancel any current animation and save its current position as the drag origin [K38].
+- Add the gesture translation to that origin. Clamp to the measured bounds and recalculate them on rotation.
+- On release, select the destination from the current position and velocity. For an offset measured in points, use `offset.value = withSpring(target, { ...motionSprings.ui, velocity })` [K34]. Convert velocity to the same units and sign as the offset. Use damping, stiffness and mass together. Omit duration and dampingRatio from that preset.
+- On cancellation, settle to a valid state. Ignore stale completion callbacks after reversal. A second press must not duplicate a pending action.
+
+## Motion preference and direction
+
+Read `useReducedMotion()` at the component top level [K35]. For reduced motion, set the final state directly and keep the action and status accessible. Restart the app when testing changes to the launch-time preference. For live preference changes use the project's accessibility subscription.
+
+Read `I18nManager.isRTL` through `motionDir` [K36]. For a logical horizontal offset, convert physical drag and velocity into logical coordinates with the direction sign, then convert the logical position back for rendering. Avoid mirroring OS-managed layout twice. Leave vertical motion unchanged.
+
+## Emulator checklist
+
+1. Tap quickly and verify that press feedback resets.
+2. Drag and release at different speeds. Check the selected destination.
+3. Reverse during travel and inspect consecutive frames for discontinuity.
+4. Double tap and count submitted actions.
+5. Enable reduced motion and restart. Check every final state.
+6. Switch to RTL and restart. Check position, drag direction and release.
+7. Rotate during travel and check updated bounds.
+8. Record the screen and replay the same interaction before and after the fix.
+
+Report device, runtime and observations per check. Expo Go results apply to that client. Test a release build separately for performance claims.
