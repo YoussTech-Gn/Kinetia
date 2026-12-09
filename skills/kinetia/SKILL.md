@@ -64,13 +64,7 @@ Show the records to the user with the code, as code blocks in the final answer, 
 - Use the token names from [tokens.md](references/tokens.md); copy `assets/motion-tokens.css` or `assets/motion-tokens.ts` if the project has none. Do not invent new numbers.
 - Use the library already in the project. Pick the lightest tool that meets the need:
 
-| Need | Web | Expo / React Native |
-|---|---|---|
-| State change, hover, open/close | CSS `transition` (with `@starting-style` for entry) | Reanimated CSS transitions |
-| Enter/exit of mounted elements in React | Motion (`LazyMotion` + `m`) if installed, else CSS | Reanimated layout animations |
-| Imperative sequence, timeline | WAAPI, or GSAP if installed | `withSequence`, `withDelay` |
-| Scroll-linked | `animation-timeline` inside `@supports` | Reanimated `useScrollOffset` |
-| Gesture with release velocity | Motion drag, or Pointer Events + WAAPI | Gesture Handler + `withSpring` |
+Implement: choose the tool for the need in `references/web.md` (web) or `references/mobile.md` (Expo). Do not guess an API from memory.
 
 - Reduced motion: remove travel, keep meaning. CSS: multiply distances by `--motion-travel`. Motion and Reanimated: `useReducedMotion()`. GSAP: `gsap.matchMedia()`.
 - Horizontal motion multiplies by `--motion-dir` (web) or `motionDir` (React Native).

@@ -143,6 +143,10 @@ Read the [contribution guide](CONTRIBUTING.md) for setup, checks, and pull reque
 
 If Kinetia helped, star the repository or send one of the drafts in [docs/SHARING.md](docs/SHARING.md).
 
+## Built on
+
+Kinetia is MIT. Its design draws on nine projects, credited in [CREDITS.md](CREDITS.md).
+
 ## License
 
 [MIT](LICENSE). Copyright (c) 2026 YoussTech.

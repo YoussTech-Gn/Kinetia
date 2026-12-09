@@ -85,3 +85,15 @@ Find out who mirrors the layout before reading a direction. If the app relies on
 12. Convert distances before judging a threshold: `adb shell input` uses pixels, React Native thresholds use density-independent points (pixels ÷ density). A 120 px drag on a 2.8x phone is only 43 pt.
 
 Report device, runtime and observations per check. Expo Go results apply to that client. Test a release build separately for performance claims.
+
+## Need to tool
+
+The Implement step points here for Expo and React Native. The cells below were moved unchanged from `SKILL.md`.
+
+| Need | Expo / React Native |
+|---|---|
+| State change, hover, open/close | Reanimated CSS transitions |
+| Enter/exit of mounted elements in React | Reanimated layout animations |
+| Imperative sequence, timeline | `withSequence`, `withDelay` |
+| Scroll-linked | Reanimated `useScrollOffset` |
+| Gesture with release velocity | Gesture Handler + `withSpring` |

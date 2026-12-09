@@ -2,7 +2,7 @@
 
 Single place that says where the build is. Update it at the end of every plan day (see [AGENTS.md](../AGENTS.md)). Days and checks come from [PLAN.md](PLAN.md) section 8.
 
-Last updated: 2026-12-04 (day 12) · Version in SKILL.md: 1.0.0 · Branch: `main` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
+Last updated: 2026-12-09 (Kinetia 2.0 phase 0, local branch `kinetia-2.0`) · Version in SKILL.md: 1.0.0 · Branch: `kinetia-2.0` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
 
 ## Day 5 review · 2026-12-04
 
@@ -16,9 +16,23 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 ## Next step
 
+Kinetia 2.0 phase 1 (taste, slop audit, intent landing) on local branch `kinetia-2.0`. Phase 0 is recorded below. No push, tag or release.
+
 [v1.0.0](https://github.com/YoussTech-Gn/Kinetia/releases/tag/v1.0.0) was released on 2026-12-04. CI passed on `3e90cb2` and the GitHub CLI install resolved to the release tag. The repository description and all nine topics match [SHARING.md](SHARING.md). The 1280 × 640 [social preview](media/social-preview.png) is ready to upload.
 
 [Upstream status](upstream/README.md) records both open pull requests. See the [maintainer checklist](#waiting-on-the-maintainer-youssef) below. Live mode remains a follow-up after release.
+
+## Kinetia 2.0 phase 0 (2026-12-09)
+
+Governance, credits and the research log. Local branch `kinetia-2.0`. Version was not bumped.
+
+- `CREDITS.md` names the nine sources plus Emil Kowalski, Jakub Krehel and Jhey Tompkins. `THIRD_PARTY_NOTICES.md` states that nothing is copied. `docs/RESEARCH_LOG.md` records each source from a fresh clone (commits `d77a9fc`, `4a9ca87`, `19fc338`, `3ef11ef`, `2fb67e3`, `903f1e8`, `a0bec71`) with the copyright line read from that tree. License lines matched the brief. Both Apache licenses end with the unfilled template `Copyright [yyyy] [name of copyright owner]` and have no NOTICE file.
+- Source rows K56–K64 added. They are cited once from `references/web.md` so the existing "defined but never cited" check can pass before the later references exist.
+- Decisions D-22 and D-23 pasted. Heading mapped from `### D-22: Title` to `## D-22 · Title · ACCEPTED`. Field names Status, Date, Context, Decision and Consequences were kept.
+- The Implement table moved unchanged into `references/web.md` and `references/mobile.md` under `## Need to tool`. Block S0 replaced the table in `SKILL.md`.
+- **Word budget:** `node tools/check_repo.mjs` printed `ok: 32 markdown files, version 1.0.0` and `note: SKILL.md body 1114 words, description 626 chars`. The phase target was at most 1,040 words. The body is 1,114. No further sentences were cut. `node --test tools/regression.test.mjs` passed 5 tests, including the negative credit-name test. `git diff --check` is recorded with the commit.
+
+Open research items 1, 2, 4 and 9 are written in [RESEARCH_LOG.md](RESEARCH_LOG.md). Items 3, 5, 6, 7, 8 and 10 from the brief remain open.
 
 ## Day 12: proof and release prep (2026-12-04)
 

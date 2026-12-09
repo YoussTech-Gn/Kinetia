@@ -21,11 +21,11 @@ From PLAN.md section 2: everything the agent needs is inside `skills/kinetia/`; 
 
 ## D-04 · Kinetia repo on GitHub; Provenia and Lumeni are read-only · ACCEPTED
 
-- The maintainer created `https://github.com/YoussTech-Gn/Kinetia` (public) on 2026-12-03; it is the `origin` remote of `D:\Agents_Docs\Kinetia`, branch `main`. The maintainer approved pushing `main` on 2026-12-03 (first push, CI run 47195074430 green). Agents push finished day commits to `origin main`; tags and releases wait for day 12 and the maintainer's word.
+- The maintainer created `https://github.com/YoussTech-Gn/Kinetia` (public) on 2026-12-03; it is the `origin` remote of `<REPO_DIR>`, branch `main`. The maintainer approved pushing `main` on 2026-12-03 (first push, CI run 47195074430 green). Agents push finished day commits to `origin main`; tags and releases wait for day 12 and the maintainer's word.
 - Commits use the GitHub no-reply address `242962393+YoussTech-Gn@users.noreply.github.com` (repo-local `git config user.email`); GitHub rejects pushes that expose a private email.
 - Agents must never push to, open PRs on, or edit `YoussTech-Gn/Provenia` or `YoussTech-Gn/lumeni`. The planned PRs are prepared as patches in [docs/upstream/](upstream/README.md); the maintainer applies them.
 - `gh` on this machine is logged in as `YoussTech-Gn` (checked 2026-12-03 with `gh api user`).
-- Reference copies for reading: `D:\Agents_Docs\Skills\provenia` and `D:\Agents_Docs\Skills\ux-audit` are **older** local clones (the latter is Lumeni under its old name). Read the current upstream with a fresh shallow clone into a temp folder instead (see `docs/STATUS.md`, "Commands").
+- Reference copies for reading: `<PROJECTS_DIR>\Skills\provenia` and `<PROJECTS_DIR>\Skills\ux-audit` are **older** local clones (the latter is Lumeni under its old name). Read the current upstream with a fresh shallow clone into a temp folder instead (see `docs/STATUS.md`, "Commands").
 
 ## D-05 · Probe JSON keeps Lumeni's real top-level keys · ACCEPTED
 
@@ -110,3 +110,19 @@ On 2026-12-04 the core [shorthand rule](https://stylelint.io/user-guide/rules/de
 - **Correction:** day 11 note 3 and D-20's "frozen placement" finding were wrong. The day 11 dropdown with Kinetia already kept its placement while closing; the failure was false alarm (1). The rule "keep the placement until the exit ends" stays in `interaction.md` because it is correct practice, but it did not come from a real failure.
 - **New real finding:** with the fixed direction check, the day 11 dropdown with Kinetia fails in RTL. Its source mirrors the pivot with `:dir(rtl)`, but the Vite 8 + Tailwind 4 build (Lightning CSS) rewrote `:dir(rtl)` to `:lang(ar, he, …)` selectors, and the probe page sets `dir` without an RTL `lang`, so the pivot stays on the left. Checked in the built CSS and with the computed `transform-origin`. `web.md` now tells agents to mirror pivots with `--motion-dir` and to check the built CSS (K55); `diagnose.md` has the symptom.
 - **Effect on day 11:** with Kinetia, dropdown Q4 (RTL) becomes No: 2 / 5, total 15 / 21. Baseline unchanged at 11 / 20 (its pivot is mirrored in JavaScript from the computed direction). With Kinetia scores higher on four tasks and ties on the dropdown.
+
+## D-22 · Clean-room by default for the nine Kinetia 2.0 sources · ACCEPTED
+
+- **Status:** ACCEPTED
+- **Date:** 2026-12-09
+- **Context:** Kinetia 2.0 was designed after studying nine projects and services (motion-design-skill, design-motion-principles, genjutsu, Creator MCP, Rive MCP/CLI, compose-animations, flutter-animations, verify-ui-motion, compose-preview). Five are MIT, two are Apache-2.0, two are hosted services without an open license. Ideas and facts are free to reuse; expression (text, code, tables, file structure) is what licenses protect. Both Apache repositories ship an unfilled copyright template and no NOTICE file.
+- **Decision:** Read each source, close it, and write Kinetia's own words and code. Do not copy text, code, tables or file layouts from any source. Copying from an MIT source is allowed only with the maintainer's explicit approval and then the upstream copyright and permission notice goes into `THIRD_PARTY_NOTICES.md`. Nothing is copied from Apache-2.0 sources or from services. Every source and each upstream designer it distills is credited by name in `CREDITS.md`. Credits never imply endorsement ("designed after studying", "credited in").
+- **Consequences:** Every adopted idea is traced in `docs/RESEARCH_LOG.md` with URL, commit, read date, license quote, what was adopted and what was rejected. `tools/check_repo.mjs` checks that each source in the log is named in `CREDITS.md`. A future copy requires a new decision.
+
+## D-23 · SKILL.md word budget is spent on the pipeline, not on lookup tables · ACCEPTED
+
+- **Status:** ACCEPTED
+- **Date:** 2026-12-09
+- **Context:** The `SKILL.md` body limit is 1,200 words and v1.0.0 uses 1,186. Kinetia 2.0 adds an Intent step, a mode, and an evidence pointer.
+- **Decision:** Lookup tables and per-platform detail live in `references/`. `SKILL.md` keeps the pipeline, the hard rules and one pointer line per capability. Phase 0 frees budget by moving the Implement "Need / Web / Expo" table into `references/web.md` and `references/mobile.md`, with a target of at most 1,040 words. Later phases add only the Intent paragraph, the Prove pointer and the scope gate.
+- **Consequences:** New capabilities cannot grow `SKILL.md` past its cap. A phase whose `SKILL.md` edit would exceed the cap must move text to `references/` instead of raising the limit.

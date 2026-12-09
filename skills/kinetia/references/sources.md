@@ -59,3 +59,12 @@ Sources opened 2026-12-04. Derived calculations and project defaults are identif
 | K53 | Expo UI BottomSheet (drop-in for @gorhom/bottom-sheet) | https://docs.expo.dev/versions/latest/sdk/ui/drop-in-replacements/bottomsheet/ | 2026-12-04 |
 | K54 | @gorhom/bottom-sheet (v5, package.json peers) | https://github.com/gorhom/react-native-bottom-sheet | 2026-12-04 |
 | K55 | Parcel CSS (now Lightning CSS) v1.8.0 release notes: `:dir()` downlevelled to `:lang()`; reproduced in a Vite 8 + Tailwind 4 build | https://github.com/parcel-bundler/parcel-css/releases/tag/v1.8.0 | 2026-12-04 |
+| K56 | LottieFiles motion-design-skill, commit d77a9fc | https://github.com/lottiefiles/motion-design-skill | 2026-12-09 |
+| K57 | Kyle Zantos design-motion-principles, commit 4a9ca87 | https://github.com/kylezantos/design-motion-principles | 2026-12-09 |
+| K58 | Adrien Thevon genjutsu, commit 19fc338 | https://github.com/AThevon/genjutsu | 2026-12-09 |
+| K59 | LottieFiles Creator MCP docs (page last updated 2026-11-10; read 2026-12-09) | https://docs.lottiefiles.com/en/creator-mcp | 2026-11-10 |
+| K60 | Rive MCP and CLI docs (read 2026-12-09; MCP page and CLI getting-started page showed no separate last-updated stamp) | https://rive.app/docs/editor/ai/mcp | 2026-12-09 |
+| K61 | Chris Banes skills / compose-animations, commit 3ef11ef | https://github.com/chrisbanes/skills | 2026-12-09 |
+| K62 | madteacher mad-agents-skills / flutter-animations, commit 2fb67e3 | https://github.com/madteacher/mad-agents-skills | 2026-12-09 |
+| K63 | Henry Castro agent-artifacts / verify-ui-motion, commit 903f1e8 | https://github.com/hcastro/agent-artifacts | 2026-12-09 |
+| K64 | yschimke skills / compose-preview, commit a0bec71 | https://github.com/yschimke/skills | 2026-12-09 |

@@ -4,6 +4,12 @@ Versions follow [Semantic Versioning](https://semver.org/): a change to the skil
 
 ## [Unreleased]
 
+### Added
+- Day 13 (Kinetia 2.0 phase 0): `CREDITS.md`, `THIRD_PARTY_NOTICES.md` (nothing copied), `docs/RESEARCH_LOG.md`, source rows K56–K64, and a repository check that every research-log credit name is named in `CREDITS.md`. Decisions D-22 and D-23.
+
+### Changed
+- The Implement need table moved from `SKILL.md` into `references/web.md` and `references/mobile.md`. Version stays 1.0.0. After that move the skill body is 1,114 words, above the 1,040 phase target and under the 1,200 repository limit.
+
 ## 1.0.0
 
 First release, 2026-12-04. Includes the work of plan days 4 to 12.

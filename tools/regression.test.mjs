@@ -2,15 +2,17 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
 
 function fixture(t) {
   const cwd = mkdtempSync(join(tmpdir(), "kinetia review "));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
-  for (const path of ["skills/kinetia", "tools", "CHANGELOG.md",
+  for (const path of ["skills/kinetia", "tools", "CHANGELOG.md", "CREDITS.md", "THIRD_PARTY_NOTICES.md", "docs/RESEARCH_LOG.md",
     "evals/run_tasks.mjs", "evals/run_triggers.mjs", "evals/sibling-descriptions.json", "evals/triggers.json"]) {
-    cpSync(new URL("../" + path, import.meta.url), join(cwd, path), {
+    const dest = join(cwd, path);
+    mkdirSync(dirname(dest), { recursive: true });
+    cpSync(new URL("../" + path, import.meta.url), dest, {
       recursive: true, filter: p => !p.endsWith("node_modules"),
     });
   }
@@ -78,6 +80,12 @@ test("contract requires both curves even when durations match", t => {
   run(args, 1, /both Provenia C2 curves/);
   write("sample.md", bands + "cubic-bezier(0.23, 1, 0.32, 1) and cubic-bezier(0.77, 0, 0.175, 1)\n## C3. Other");
   run(args, 0, /ok:/);
+});
+
+test("repository check rejects a credit name missing from CREDITS.md", t => {
+  const { read, write, run } = fixture(t);
+  write("CREDITS.md", read("CREDITS.md").replaceAll("Kyle Zantos", "REDACTED"));
+  run(["tools/check_repo.mjs"], 1, /missing credit name: Kyle Zantos/);
 });
 
 test("repository check rejects invalid dates and partial version matches", t => {

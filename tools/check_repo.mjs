@@ -137,5 +137,22 @@ if (existsSync(trigPath)) {
   if (new Set(t.map((p) => p.id)).size !== t.length) errors.push("evals/triggers.json: duplicate ids");
 } else errors.push("evals/triggers.json is missing");
 
+// 7. Every researched source is credited, and the notices file exists.
+const creditsPath = join(root, "CREDITS.md");
+const noticesPath = join(root, "THIRD_PARTY_NOTICES.md");
+const researchPath = join(root, "docs", "RESEARCH_LOG.md");
+if (!existsSync(noticesPath)) errors.push("THIRD_PARTY_NOTICES.md is missing");
+if (!existsSync(creditsPath)) errors.push("CREDITS.md is missing");
+if (!existsSync(researchPath)) errors.push("docs/RESEARCH_LOG.md is missing");
+if (existsSync(creditsPath) && existsSync(researchPath)) {
+  const credits = read(creditsPath);
+  for (const name of ["Emil Kowalski", "Jakub Krehel", "Jhey Tompkins"]) {
+    if (!credits.includes(name)) errors.push(`CREDITS.md missing ${name}`);
+  }
+  const names = [...read(researchPath).matchAll(/^- Credit name:\s*(.+)$/gm)].map((m) => m[1].trim());
+  if (!names.length) errors.push("docs/RESEARCH_LOG.md has no Credit name lines");
+  for (const name of names) if (!credits.includes(name)) errors.push(`CREDITS.md missing credit name: ${name}`);
+}
+
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 console.log(`ok: ${md.length} markdown files, version ${ver}${notes.length ? "\nnote: " + notes.join("\nnote: ") : ""}`);

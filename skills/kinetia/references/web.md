@@ -120,3 +120,17 @@ The first example fades on insertion [K13]. The second uses the optional plugin 
 ## Browser verification
 
 Use Playwright engines [K21] to check the open, closed and rapidly reopened states. Reverse the accordion mid-transition. Compare scroll progress at the start, midpoint and end in both directions. Repeat with reduced motion and with enhancement rules disabled. Record instant closure separately from animated exit.
+
+## Need to tool
+
+The Implement step points here for web. The cells below were moved unchanged from `SKILL.md`.
+
+| Need | Web |
+|---|---|
+| State change, hover, open/close | CSS `transition` (with `@starting-style` for entry) |
+| Enter/exit of mounted elements in React | Motion (`LazyMotion` + `m`) if installed, else CSS |
+| Imperative sequence, timeline | WAAPI, or GSAP if installed |
+| Scroll-linked | `animation-timeline` inside `@supports` |
+| Gesture with release velocity | Motion drag, or Pointer Events + WAAPI |
+
+Studies indexed for the notes added after v1.0.0: [K56], [K57], [K58], [K59], [K60], [K61], [K62], [K63], [K64].
