@@ -16,6 +16,9 @@ Versions follow [Semantic Versioning](https://semver.org/): a change to the skil
 ### Added
 - Day 15 (Kinetia 2.0 phase 2): Compose, Flutter and Lottie/Rive adapters (`references/compose.md`, `flutter.md`, `assets.md`) and `motion-tokens.kt` / `motion-tokens.dart` with the same numbers. Four-way token parity. Decision D-24. Spec Record `Medium`. Description mentions Compose, Flutter, Lottie/Rive and motion audits after round3 (validation 1, no sibling activation, 32/32). Version stays 1.0.0. Body stays 1,174 words.
 
+### Added
+- Day 16 (Kinetia 2.0 phase 3): `analyze_recording.mjs`, `record_web.mjs`, `record_android.sh`, and `references/record.md`. Evidence ladder (block E), Prove pointer (block S3), Spec Record `Expect` / `Evidence` / `Verified` (blocks R3 and R4). Synthetic analyzer tests: 20 passed. No analyzer default was changed. Task 05 on a device or browser is `NOT_TESTED` (no device, Playwright browser not installed). Version stays 1.0.0. Body is 989 words.
+
 ## 1.0.0
 
 First release, 2026-12-04. Includes the work of plan days 4 to 12.

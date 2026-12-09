@@ -78,7 +78,7 @@ Find out who mirrors the layout before reading a direction. If the app relies on
 5. Enable reduced motion and restart. Check every final state.
 6. Switch to RTL and restart. Check position, drag direction and release.
 7. Rotate during travel and check updated bounds.
-8. Record the screen and replay the same interaction before and after the fix.
+8. Record the interaction and analyze it with [record.md](record.md). Cite frame numbers from the report. Replay the same repro before and after a fix.
 9. For list rows, open one row, then another: only one may stay open. Swipe the other way: nothing may appear, and the list must still scroll.
 10. Scroll the list starting on a row, straight and slightly diagonal, both ways: the list must move the full distance and no row may light up or open.
 11. With a row open, tap another row: it only closes the open row. Drag a closed row sideways and release: no page may open.

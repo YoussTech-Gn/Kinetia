@@ -83,3 +83,4 @@ Sources opened 2026-12-04. Derived calculations and project defaults are identif
 | K77 | Flutter: AnimationController.dispose (the object is not usable after dispose) | https://api.flutter.dev/flutter/animation/AnimationController/dispose.html | 2026-12-09 |
 | K78 | Flutter: Interval (0 until begin, then the curve, then 1 after end) | https://api.flutter.dev/flutter/animation/Interval-class.html | 2026-12-09 |
 | K79 | Flutter: Curves.elasticOut (an oscillating curve that overshoots its bounds) | https://api.flutter.dev/flutter/animation/Curves/elasticOut-constant.html | 2026-12-09 |
+| K80 | Kinetia recorder timing: quiet pad 300 ms and Android interrupt 80 ms after the trigger. Same delay the web probe already uses. Not re-measured on a device on this date | skills/kinetia/scripts/interrupt_probe.mjs | 2026-12-09 |

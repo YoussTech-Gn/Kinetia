@@ -17,6 +17,10 @@ jobs:
 
       - name: Regression tests
         run: node --test tools/regression.test.mjs
+      - name: Install ffmpeg for the recording analyzer
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Recording analyzer (synthetic clips)
+        run: node --test tools/analyze_recording.test.mjs
       - name: Probe unit tests (no browser needed)
         if: hashFiles('tools/interrupt_probe.test.mjs') != ''
         run: node --test tools/interrupt_probe.test.mjs

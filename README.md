@@ -130,8 +130,9 @@ Each works alone. When more than one is installed, Kinetia hands design question
 
 ## Limits
 
-- No automated probe for mobile in v1. React Native motion is checked with a written checklist on a device or emulator.
-- The probe runs in Chromium only. Firefox and WebKit differences are covered by written rules, not by a run.
+- No automated probe for mobile in v1. React Native motion is checked with a written checklist on a device or emulator, or with a recording analyzed by `skills/kinetia/scripts/analyze_recording.mjs`.
+- The probe runs in Chromium only. It sees DOM geometry, not pixels. Firefox and WebKit differences are covered by written rules, not by a run.
+- The recording analyzer sees real frames. It can flag a freeze, a stutter or a jump. It does not judge whether the motion looks good, and a debug build can run slower than a release build. A recording that was not made is `NOT_TESTED`.
 - The numbers above come from this repository's fixtures and five tasks, one model, one run each. They are not a benchmark across agents.
 - Kinetia points to proven libraries (for example the Expo UI bottom sheet or `ReanimatedSwipeable`) and does not bundle them.
 

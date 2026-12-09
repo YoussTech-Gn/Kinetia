@@ -37,7 +37,7 @@ List, per screen, every element that reacts to touch: buttons, rows, chips, tabs
 
 ## 3. Test on a device, every gesture both ways
 
-For each item in the inventory: tap it, press and scroll away, scroll across it vertically with a slightly diagonal finger, swipe it both directions, long press it, and trigger its enter and exit. Repeat in the other text direction and with reduced motion. Record what happened, not what the code suggests. A finding that was only read in code is `NOT_TESTED`.
+For each item in the inventory: tap it, press and scroll away, scroll across it vertically with a slightly diagonal finger, swipe it both directions, long press it, and trigger its enter and exit. Repeat in the other text direction and with reduced motion. Record what happened, not what the code suggests. A finding that was only read in code is `NOT_TESTED`. A screen recording is judged by [record.md](record.md), not by watching the clip once.
 
 After a change to a shared component, open every screen that uses it and look at it at rest before testing gestures: a styling change can break a layout that no type check sees. With NativeWind v4, a function `style` on `Pressable` can be dropped; keep layout in a static style and put the pressed look on a child [K47].
 

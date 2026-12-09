@@ -2,7 +2,7 @@
 
 Single place that says where the build is. Update it at the end of every plan day (see [AGENTS.md](../AGENTS.md)). Days and checks come from [PLAN.md](PLAN.md) section 8.
 
-Last updated: 2026-12-09 (Kinetia 2.0 phase 2, local branch `kinetia-2.0`) · Version in SKILL.md: 1.0.0 · Branch: `kinetia-2.0` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
+Last updated: 2026-12-09 (Kinetia 2.0 phase 3, local branch `kinetia-2.0`) · Version in SKILL.md: 1.0.0 · Branch: `kinetia-2.0` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
 
 ## Day 5 review · 2026-12-04
 
@@ -16,7 +16,7 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 ## Next step
 
-Kinetia 2.0 phase 3 (recording analyzer, recorders, evidence landing) on local branch `kinetia-2.0`. Phase 2 is recorded below. No push, tag or release.
+Kinetia 2.0 phase 4 (tasks 07–10, scope gate, version 2.0.0 files, no tag) on local branch `kinetia-2.0`. Phase 3 is recorded below. No push, tag or release.
 
 [v1.0.0](https://github.com/YoussTech-Gn/Kinetia/releases/tag/v1.0.0) was released on 2026-12-04. CI passed on `3e90cb2` and the GitHub CLI install resolved to the release tag. The repository description and all nine topics match [SHARING.md](SHARING.md). The 1280 × 640 [social preview](media/social-preview.png) is ready to upload.
 
@@ -33,6 +33,17 @@ Governance, credits and the research log. Local branch `kinetia-2.0`. Version wa
 - **Word budget:** `node tools/check_repo.mjs` printed `ok: 32 markdown files, version 1.0.0` and `note: SKILL.md body 1114 words, description 626 chars`. The phase target was at most 1,040 words. The body is 1,114. No further sentences were cut. `node --test tools/regression.test.mjs` passed 5 tests, including the negative credit-name test. `git diff --check` is recorded with the commit.
 
 Open research items 1, 2, 4 and 9 are written in [RESEARCH_LOG.md](RESEARCH_LOG.md). Items 3, 5, 6, 7, 8 and 10 from the brief remain open.
+
+## Kinetia 2.0 phase 3 (2026-12-09)
+
+Recording analyzer, recorders and the evidence landing. Version was not bumped.
+
+- `skills/kinetia/scripts/analyze_recording.mjs` follows `DESIGN_analyzer.md`. ffmpeg and ffprobe only. Every tunable default is in one `DEFAULTS` object, a CLI flag, and the report. No default was changed after the clips ran.
+- Check-level `PARTIAL` is not in the v1 probe vocabulary (`PASS`, `FAIL`, `SKIPPED`, `NOT_APPLICABLE` only). The analyzer reports those partial results as `SKIPPED` with a reason that says `PARTIAL mapped to SKIPPED`. Open item 1 for Youssef.
+- `node --test tools/analyze_recording.test.mjs`: 20 passed, 0 failed, 0 skipped. ffmpeg 9.1 was already on the machine. The variable-rate fixture uses a 250 ms timestamp gap. A 150 ms gap at the 25 fps ffprobe reported for that file was an 80 ms stutter, because the first resampled sample is the change. The freeze threshold was not edited.
+- Blocks E, S3, R3 and R4 pasted. The old Spec Record had no separate `Evidence` line (it was folded into `Verified`); R3 inserted `Evidence` and replaced `Verified`. S3 replaced the Prove command list, which the design says the ladder replaces. `node tools/check_repo.mjs` printed `ok: 42 markdown files, version 1.0.0` and `note: SKILL.md body 989 words, description 698 chars`. The phase target was at most 1,140 words. The body is 989.
+- Task 05 real recording: `NOT_TESTED`. `adb devices` listed no device. Playwright is installed under `skills/kinetia/scripts`, and `chromium.launch()` failed because the browser executable is missing (`npx playwright install`). That install was not run. Android script not run. Playwright video-clock offset: `UNVERIFIED`. Contact-sheet `drawbox` filter ran and wrote `sheet.png`; the border color was not sampled.
+- Open items left: check-level `PARTIAL`, the video-clock offset, border-color sampling, and the experimental RTL flip (not built).
 
 ## Kinetia 2.0 phase 2 (2026-12-09)
 
