@@ -13,6 +13,9 @@ Files for 2.0.0 prepared on 2026-12-09. Not tagged and not published. The citati
 
 ## [Unreleased]
 
+### Changed
+- Day 18: the recording-analyzer tests use `-fps_mode` when the installed ffmpeg lists it, and `-vsync` otherwise. ffmpeg 9.1 (`-fps_mode`) and a portable ffmpeg 4.4.1 (`-vsync`) both passed 20 tests, 0 failed, 0 skipped.
+
 ### Added
 - Day 13 (Kinetia 2.0 phase 0): `CREDITS.md`, `THIRD_PARTY_NOTICES.md` (nothing copied), `docs/RESEARCH_LOG.md`, source rows K56–K64, and a repository check that every research-log credit name is named in `CREDITS.md`. Decisions D-22 and D-23.
 

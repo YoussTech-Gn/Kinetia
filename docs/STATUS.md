@@ -2,7 +2,7 @@
 
 Single place that says where the build is. Update it at the end of every plan day (see [AGENTS.md](../AGENTS.md)). Days and checks come from [PLAN.md](PLAN.md) section 8.
 
-Last updated: 2026-12-09 (Kinetia 2.0 phase 4, local branch `kinetia-2.0`) · Version in SKILL.md: 2.0.0 · Branch: `kinetia-2.0` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
+Last updated: 2026-12-09 (Day 18, local branch `kinetia-2.0`) · Version in SKILL.md: 2.0.0 · Branch: `kinetia-2.0` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
 
 ## Day 5 review · 2026-12-04
 
@@ -16,7 +16,7 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 ## Next step
 
-Waiting on Youssef. No push, tag or release. Model scores for tasks 01–05 (re-run) and 07–10 are NOT_TESTED. The blind run (which app) is NOT_TESTED. GitHub CI for this branch was not observed.
+Day 18 is committed. Still NOT_TESTED: the task 05 browser recording, model scores for tasks 01–05 and 06–10, the Daftar blind run, and GitHub CI for this branch. No push, tag or release. Youssef approved `npx playwright install chromium` from `skills/kinetia/scripts` for the follow-up; that install is not part of Day 18.
 
 Commands, when he wants the scores:
 
@@ -27,7 +27,15 @@ node evals/run_tasks.mjs --mode baseline --only 01-dropdown,02-drawer,03-toasts,
 node evals/run_tasks.mjs --mode with-skill --only 01-dropdown,02-drawer,03-toasts,04-save-button,05-bottom-sheet
 ```
 
-Blind run: pick an app, say so, and run one motion pass on it. Until then it stays NOT_TESTED. Do not install Playwright browsers unless he agrees (`npx playwright install` from `skills/kinetia/scripts`).
+Blind run: the follow-up names Daftar on `kinetia/blind-run-v2`. Until that run is recorded it stays NOT_TESTED.
+
+## Day 18: ffmpeg before 5.1 (2026-12-09)
+
+`tools/analyze_recording.test.mjs` uses `-fps_mode` when `ffmpeg -h full` lists it, and `-vsync` with the same mode (`cfr` or `vfr`) when it does not. ffmpeg 9.1 no longer accepts `-vsync`.
+
+- ffmpeg 9.1-full_build-www.gyan.dev, rate flag `-fps_mode`: 20 passed, 0 failed, 0 skipped. Log: [evals/results/day18/analyze-recording-tests.md](../evals/results/day18/analyze-recording-tests.md).
+- ffmpeg 4.4.1-essentials_build-www.gyan.dev, portable copy, its `bin` prepended only for that process: rate flag `-vsync`, `-fps_mode` absent from help. 20 passed, 0 failed, 0 skipped. Same log.
+- GitHub CI for this branch: NOT_TESTED.
 
 ## Kinetia 2.0 phase 4 (2026-12-09)
 

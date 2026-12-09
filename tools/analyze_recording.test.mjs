@@ -14,6 +14,15 @@ const ffmpeg = spawnSync("ffmpeg", ["-version"], { encoding: "utf8" });
 const haveFfmpeg = ffmpeg.status === 0;
 const ci = process.env.CI === "true" || process.env.GITHUB_ACTIONS === "true";
 
+function ffmpegSupportsFpsMode() {
+  const help = spawnSync("ffmpeg", ["-hide_banner", "-h", "full"], {
+    encoding: "utf8",
+    maxBuffer: 16 * 1024 * 1024,
+  });
+  const text = `${help.stdout || ""}\n${help.stderr || ""}`;
+  return /-fps_mode\b/.test(text);
+}
+
 if (!haveFfmpeg) {
   if (ci) {
     console.error("FAIL ffmpeg missing in CI");
@@ -25,6 +34,15 @@ if (!haveFfmpeg) {
 
 const root = mkdtempSync(join(tmpdir(), "kinetia-analyze-"));
 process.on("exit", () => rmSync(root, { recursive: true, force: true }));
+
+// ffmpeg 5.1 renamed -vsync to -fps_mode. Older builds reject -fps_mode.
+const fpsMode = ffmpegSupportsFpsMode();
+const versionLine = (ffmpeg.stdout || ffmpeg.stderr || "").split(/\r?\n/).find((line) => line.startsWith("ffmpeg version")) || "ffmpeg version unknown";
+console.log(`${versionLine}; rate flag: ${fpsMode ? "-fps_mode" : "-vsync"}`);
+
+function rateArgs(mode) {
+  return fpsMode ? ["-fps_mode", mode] : ["-vsync", mode];
+}
 
 function paint(x, y) {
   const buf = Buffer.alloc(W * H * 3);
@@ -74,7 +92,7 @@ function encode(name, frames, fps, { vfrStall = -1 } = {}) {
   if (vfrStall < 0) {
     const run = spawnSync("ffmpeg", [
       "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", `${W}x${H}`, "-r", String(fps),
-      "-i", "pipe:0", "-fps_mode", "cfr", "-r", String(fps), "-c:v", "libx264", "-pix_fmt", "yuv420p", dest,
+      "-i", "pipe:0", ...rateArgs("cfr"), "-r", String(fps), "-c:v", "libx264", "-pix_fmt", "yuv420p", dest,
     ], { input: Buffer.concat(frames), maxBuffer: 32 * 1024 * 1024 });
     if (run.status !== 0) throw new Error(run.stderr.toString());
     return dest;
@@ -94,7 +112,7 @@ function encode(name, frames, fps, { vfrStall = -1 } = {}) {
   writeFileSync(join(dir, "list.ffconcat"), lines.join("\n"));
   const encoded = spawnSync("ffmpeg", [
     "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", join(dir, "list.ffconcat"),
-    "-fps_mode", "vfr", "-c:v", "libx264", "-pix_fmt", "yuv420p", dest,
+    ...rateArgs("vfr"), "-c:v", "libx264", "-pix_fmt", "yuv420p", dest,
   ], { encoding: "utf8" });
   if (encoded.status !== 0) throw new Error(encoded.stderr);
   return dest;
