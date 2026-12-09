@@ -2,7 +2,7 @@
 
 Single place that says where the build is. Update it at the end of every plan day (see [AGENTS.md](../AGENTS.md)). Days and checks come from [PLAN.md](PLAN.md) section 8.
 
-Last updated: 2026-12-09 (Day 18, local branch `kinetia-2.0`) · Version in SKILL.md: 2.0.0 · Branch: `kinetia-2.0` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
+Last updated: 2026-12-09 (Day 19, local branch `kinetia-2.0`) · Version in SKILL.md: 2.0.0 · Branch: `kinetia-2.0` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
 
 ## Day 5 review · 2026-12-04
 
@@ -16,7 +16,7 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 ## Next step
 
-Day 18 is committed. Still NOT_TESTED: the task 05 browser recording, model scores for tasks 01–05 and 06–10, the Daftar blind run, and GitHub CI for this branch. No push, tag or release. Youssef approved `npx playwright install chromium` from `skills/kinetia/scripts` for the follow-up; that install is not part of Day 18.
+Day 19 recorded task 05 in Chromium. Still NOT_TESTED: model scores for tasks 01–05 and 06–10, the Daftar blind run, Android for task 05, and GitHub CI for this branch. No push, tag or release.
 
 Commands, when he wants the scores:
 
@@ -28,6 +28,18 @@ node evals/run_tasks.mjs --mode with-skill --only 01-dropdown,02-drawer,03-toast
 ```
 
 Blind run: the follow-up names Daftar on `kinetia/blind-run-v2`. Until that run is recorded it stays NOT_TESTED.
+
+## Day 19: task 05 recording and video clock (2026-12-09)
+
+`npx playwright install chromium` from `skills/kinetia/scripts` installed Chromium 159.0.8154.6 (Playwright 1.65.2).
+
+Task 05 ran as Expo web from a temp copy of `evals/tasks/05-bottom-sheet/project` (the repo copy was not edited). The temp copy added `react-dom` 19.3.1, `react-native-web` 0.21.2, `typescript` 5.9.3 and an `app.json`, then `npx expo start --web --offline --port 8089`. `record_web.mjs` clicked `text=Open sheet`. Android remains NOT_TESTED.
+
+Analyzer stdout: `POSSIBLE FREEZE OR STUTTER: still frames 5-11 (200-440 ms)`. The process exit was 1 because `still_runs` is FAIL. Files: `evals/results/day19/task05.webm`, `task05.events.json`, `report.json`, `sheet.png`, `sheet.index.json`.
+
+Frame 4 (160 ms) is the first active frame and shows the Open sheet button. Frames 5–11 (200–440 ms) are the freeze: the button is still there and the sheet is not (checked at 400 ms, frame 10). Frame 12 (480 ms) shows the Filters sheet. A frame at 1000 ms still shows it. The open is one frame, which matches `App.tsx` mounting the sheet with no animation. The sidecar trigger is host `t: 485`. Its offset status is `UNVERIFIED` because that file was written before the calibration note changed.
+
+Video-clock calibration [K81](../skills/kinetia/references/sources.md), five runs, in [evals/results/day19/video-clock-offset.md](../evals/results/day19/video-clock-offset.md). Warm runs: green offset 41–49 ms, red offset 64–70 ms. The first launch was 205 ms and 231 ms. `record.md` no longer says the offset was unmeasured. GitHub CI: NOT_TESTED.
 
 ## Day 18: ffmpeg before 5.1 (2026-12-09)
 

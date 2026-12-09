@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0",
+  "tool": "kinetia analyze_recording",
+  "version": "2.0.0",
+  "generatedAt": "2026-12-09T07:01:18.840Z",
+  "target": "task05.webm",
+  "limits": [
+    "changed-area measures change, not quality",
+    "changed-area saturates when most of the screen is already changing",
+    "the motion window ends when per-frame change falls under the threshold, so it is shorter than a token duration",
+    "curve family is not judged",
+    "check-level PARTIAL is reported as SKIPPED because the v1 probe vocabulary has no PARTIAL"
+  ],
+  "checks": [
+    {
+      "id": "capture_adequate",
+      "status": "PASS",
+      "evidence": {
+        "sourceFps": 25,
+        "analysisFps": 25,
+        "windowFrames": 9
+      }
+    },
+    {
+      "id": "single_motion",
+      "status": "PASS",
+      "evidence": {
+        "longestGapMs": 320
+      }
+    },
+    {
+      "id": "still_runs",
+      "status": "FAIL",
+      "evidence": {
+        "runs": [
+          {
+            "startFrame": 5,
+            "endFrame": 11,
+            "startMs": 200,
+            "endMs": 440,
+            "lengthMs": 280,
+            "class": "freeze",
+            "partially_excused": false
+          }
+        ],
+        "excused": [],
+        "isolatedStillFrames": 0,
+        "holdsDependent": false
+      }
+    },
+    {
+      "id": "hold_observed",
+      "status": "NOT_APPLICABLE",
+      "evidence": {}
+    },
+    {
+      "id": "hold_position",
+      "status": "NOT_APPLICABLE",
+      "evidence": {}
+    },
+    {
+      "id": "holds_budget",
+      "status": "NOT_APPLICABLE",
+      "evidence": {}
+    },
+    {
+      "id": "interrupt_jump",
+      "status": "SKIPPED",
+      "evidence": {
+        "reason": "no --interrupt-at"
+      }
+    },
+    {
+      "id": "duration",
+      "status": "SKIPPED",
+      "evidence": {
+        "reason": "no --expect-ms"
+      }
+    },
+    {
+      "id": "artifact_integrity",
+      "status": "PASS",
+      "evidence": {
+        "sheet": "sheet.png",
+        "bytes": 16222,
+        "frames": 9,
+        "drawbox": true
+      }
+    }
+  ],
+  "evidence": {
+    "video": {
+      "sourceFps": 25,
+      "variableFrameRate": false,
+      "durationMs": 1680,
+      "width": 1280,
+      "height": 720
+    },
+    "analysis": {
+      "fps": 25,
+      "scaleWidth": 320,
+      "pixelThreshold": 8,
+      "noise": 0,
+      "peak": 1,
+      "motionThreshold": 0.15,
+      "stillThreshold": 0.03
+    },
+    "window": {
+      "startMs": 160,
+      "endMs": 480,
+      "windowMs": 320,
+      "settleMs": 320
+    },
+    "frames": [
+      {
+        "i": 4,
+        "tMs": 160,
+        "activity": 1,
+        "meanAbsDiff": 10.716979166666667,
+        "class": "active"
+      },
+      {
+        "i": 5,
+        "tMs": 200,
+        "activity": 0,
+        "meanAbsDiff": 0.00045138888888888887,
+        "class": "freeze"
+      },
+      {
+        "i": 6,
+        "tMs": 240,
+        "activity": 0,
+        "meanAbsDiff": 0.0014583333333333334,
+        "class": "freeze"
+      },
+      {
+        "i": 7,
+        "tMs": 280,
+        "activity": 0,
+        "meanAbsDiff": 0.0009375,
+        "class": "freeze"
+      },
+      {
+        "i": 8,
+        "tMs": 320,
+        "activity": 0,
+        "meanAbsDiff": 0.0007986111111111112,
+        "class": "freeze"
+      },
+      {
+        "i": 9,
+        "tMs": 360,
+        "activity": 0,
+        "meanAbsDiff": 0.0004166666666666667,
+        "class": "freeze"
+      },
+      {
+        "i": 10,
+        "tMs": 400,
+        "activity": 0,
+        "meanAbsDiff": 0.0014583333333333334,
+        "class": "freeze"
+      },
+      {
+        "i": 11,
+        "tMs": 440,
+        "activity": 0,
+        "meanAbsDiff": 0.00006944444444444444,
+        "class": "freeze"
+      },
+      {
+        "i": 12,
+        "tMs": 480,
+        "activity": 0.5826388888888889,
+        "meanAbsDiff": 6.594895833333333,
+        "class": "active"
+      }
+    ],
+    "holds": [],
+    "files": {
+      "sheet": "sheet.png",
+      "sheetIndex": "sheet.index.json"
+    },
+    "parameters": {
+      "fps": 25,
+      "motionThreshold": 0.15,
+      "stillFactor": 0.2,
+      "minStillMs": 50,
+      "freezeMs": 100,
+      "jumpFactor": 3,
+      "jumpPartial": 2,
+      "maxGapMs": 600,
+      "pixelThreshold": 8,
+      "scaleWidth": 320,
+      "padMs": 250,
+      "minWindowFrames": 8,
+      "holdCoverage": 0.8,
+      "maxHoldShare": 0.5,
+      "holdTolFrames": 1
+    }
+  },
+  "summary": {
+    "pass": 3,
+    "partial": 0,
+    "fail": 1,
+    "skipped": 2,
+    "notApplicable": 3,
+    "freezeOrStutter": true
+  }
+}

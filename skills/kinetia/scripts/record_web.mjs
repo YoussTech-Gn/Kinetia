@@ -73,7 +73,7 @@ async function main() {
     clock: "video_ms",
     offset: {
       status: "UNVERIFIED",
-      note: "Host milliseconds since page creation. The Playwright video-clock offset was not measured.",
+      note: "Host milliseconds since page creation. This clip did not measure its own video-clock offset. The calibration is in references/record.md.",
     },
     events: [{ name: "trigger", t: triggerAt }],
   };

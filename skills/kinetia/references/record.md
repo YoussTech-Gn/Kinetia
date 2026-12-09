@@ -23,7 +23,7 @@ The sidecar `<video>.events.json` uses video milliseconds:
 { "clock": "video_ms", "events": [{ "name": "trigger", "t": 0 }, { "name": "interrupt", "t": 0 }] }
 ```
 
-Playwright's video clock starts at page or context creation. The offset from that instant to the first video frame was not measured in this repository. `record.md` marks it `UNVERIFIED`. The script writes host-clock deltas and `"offset": { "status": "UNVERIFIED" }`. Do not treat those times as frame-accurate until a run measures them. The analyzer searches around `--interrupt-at` for that reason.
+`record_web.mjs` stores `created` as `Date.now()` immediately after `newPage()`. Video time 0 is not that stamp. On 2026-12-09, Playwright 1.65.2 and Chromium 159.0.8154.6, five recordings of a full-screen color change measured the gap [K81]. The offset is `(page Date.now() at the color change) - created - (video timestamp of the first frame of that color)`. A positive value means video time 0 is after `created`. The first video frame was at 0 ms in every run, and the frame step was 40 ms. The first launch read 205 ms on the green change and 231 ms on the red change. The next four launches read 41, 43, 47 and 49 ms on green, and 64, 67, 67 and 70 ms on red. Those runs do not share one millisecond, so the script does not subtract a constant. The sidecar still has `"status": "UNVERIFIED"` because that field means this clip did not measure its own offset. Do not treat the sidecar times as frame-accurate. The analyzer searches around `--interrupt-at` for that reason.
 
 ## Android
 

@@ -1,0 +1,13 @@
+{
+  "clock": "video_ms",
+  "offset": {
+    "status": "UNVERIFIED",
+    "note": "Host milliseconds since page creation. The Playwright video-clock offset was not measured."
+  },
+  "events": [
+    {
+      "name": "trigger",
+      "t": 485
+    }
+  ]
+}
