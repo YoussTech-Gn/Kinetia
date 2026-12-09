@@ -126,3 +126,11 @@ On 2026-12-04 the core [shorthand rule](https://stylelint.io/user-guide/rules/de
 - **Context:** The `SKILL.md` body limit is 1,200 words and v1.0.0 uses 1,186. Kinetia 2.0 adds an Intent step, a mode, and an evidence pointer.
 - **Decision:** Lookup tables and per-platform detail live in `references/`. `SKILL.md` keeps the pipeline, the hard rules and one pointer line per capability. Phase 0 frees budget by moving the Implement "Need / Web / Expo" table into `references/web.md` and `references/mobile.md`, with a target of at most 1,040 words. Later phases add only the Intent paragraph, the Prove pointer and the scope gate.
 - **Consequences:** New capabilities cannot grow `SKILL.md` past its cap. A phase whose `SKILL.md` edit would exceed the cap must move text to `references/` instead of raising the limit.
+
+## D-24 · Native scope is Jetpack Compose and Flutter adapters; SwiftUI stays out · ACCEPTED
+
+- **Status:** ACCEPTED
+- **Date:** 2026-12-09
+- **Context:** `PLAN.md` deferred native Compose and SwiftUI. Five of the nine studied sources cover Compose or Flutter, and none covers SwiftUI.
+- **Decision:** Kinetia 2.0 adds `references/compose.md` and `references/flutter.md` as adapters, with kt and dart token files. SwiftUI is out of scope for 2.0. Adapters decide which smallest API fits the motion and state its lifecycle; they add no new shared numbers.
+- **Consequences:** Token parity is enforced across css, ts, kt and dart. The `SKILL.md` description mentions Compose and Flutter only if the round3 trigger run passes (D-16). SwiftUI work needs a new decision.

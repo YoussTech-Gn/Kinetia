@@ -96,6 +96,20 @@ test("lint flags every slop category and leaves the good page clean", () => {
   assert.match(r.stdout, /PASS slop-motion.html flagged 7 categories/);
 });
 
+test("token parity fails when the kotlin preset changes", t => {
+  const { read, write, run } = fixture(t);
+  const path = "skills/kinetia/assets/motion-tokens.kt";
+  write(path, read(path).replace("press = 90", "press = 91"));
+  run(["tools/check_repo.mjs"], 1, /token parity: duration press ts=90 kt=91/);
+});
+
+test("token parity fails when the dart preset changes", t => {
+  const { read, write, run } = fixture(t);
+  const path = "skills/kinetia/assets/motion-tokens.dart";
+  write(path, read(path).replace("press = 90", "press = 91"));
+  run(["tools/check_repo.mjs"], 1, /token parity: duration press ts=90 dart=91/);
+});
+
 test("repository check rejects invalid dates and partial version matches", t => {
   const { read, write, run } = fixture(t);
   const args = ["tools/check_repo.mjs"];

@@ -68,3 +68,18 @@ Sources opened 2026-12-04. Derived calculations and project defaults are identif
 | K62 | madteacher mad-agents-skills / flutter-animations, commit 2fb67e3 | https://github.com/madteacher/mad-agents-skills | 2026-12-09 |
 | K63 | Henry Castro agent-artifacts / verify-ui-motion, commit 903f1e8 | https://github.com/hcastro/agent-artifacts | 2026-12-09 |
 | K64 | yschimke skills / compose-preview, commit a0bec71 | https://github.com/yschimke/skills | 2026-12-09 |
+| K65 | Compose: Customize animations (spring dampingRatio and stiffness; a spring keeps velocity when the target changes) | https://developer.android.com/develop/ui/compose/animation/customize | 2026-12-09 |
+| K66 | Compose: Spring constants (DampingRatioNoBouncy 1, StiffnessMedium 1500, StiffnessMediumLow 400). Page last updated 2026-12-08 | https://developer.android.com/reference/kotlin/androidx/compose/animation/core/Spring | 2026-12-09 |
+| K67 | Compose: SpringSimulation.kt (natural frequency is sqrt(stiffness); damping coefficient is 2 × that frequency × dampingRatio; mass is implicit 1) | https://github.com/androidx/androidx/blob/androidx-main/compose/animation/animation-core/src/commonMain/kotlin/androidx/compose/animation/core/SpringSimulation.kt | 2026-12-09 |
+| K68 | Compose: MotionDurationScale (scaleFactor 0 finishes on the next frame). Page last updated 2026-12-08 | https://developer.android.com/reference/kotlin/androidx/compose/ui/MotionDurationScale | 2026-12-09 |
+| K69 | Flutter: SpringDescription (mass, stiffness, damping coefficient; withDampingRatio sets damping = ratio × 2 × sqrt(mass × stiffness)) | https://api.flutter.dev/flutter/physics/SpringDescription-class.html | 2026-12-09 |
+| K70 | Flutter: MediaQuery.disableAnimationsOf | https://api.flutter.dev/flutter/widgets/MediaQuery/disableAnimationsOf.html | 2026-12-09 |
+| K71 | Flutter: timeDilation (slows animations to help in development) | https://api.flutter.dev/flutter/scheduler/timeDilation.html | 2026-12-09 |
+| K72 | Compose: Quick guide (alpha keeps the composable in composition; AnimatedVisibility removes it) | https://developer.android.com/develop/ui/compose/animation/quick-guide | 2026-12-09 |
+| K73 | Compose: AnimatedVisibility (content is removed and disposed after the exit finishes) | https://developer.android.com/reference/kotlin/androidx/compose/animation/AnimatedVisibility.composable | 2026-12-09 |
+| K74 | Compose: AnimatedContent (read targetState in the content lambda; contentKey; outgoing content is disposed) | https://developer.android.com/reference/kotlin/androidx/compose/animation/AnimatedContent.composable | 2026-12-09 |
+| K75 | Compose: CapturedAnimatedVisibility (child leaves composition immediately; the exit plays a captured frame) | https://developer.android.com/reference/kotlin/androidx/compose/animation/CapturedAnimatedVisibility.composable | 2026-12-09 |
+| K76 | Flutter: AnimationController (create in initState, dispose in dispose; play, reverse, stop, fling) | https://api.flutter.dev/flutter/animation/AnimationController-class.html | 2026-12-09 |
+| K77 | Flutter: AnimationController.dispose (the object is not usable after dispose) | https://api.flutter.dev/flutter/animation/AnimationController/dispose.html | 2026-12-09 |
+| K78 | Flutter: Interval (0 until begin, then the curve, then 1 after end) | https://api.flutter.dev/flutter/animation/Interval-class.html | 2026-12-09 |
+| K79 | Flutter: Curves.elasticOut (an oscillating curve that overshoots its bounds) | https://api.flutter.dev/flutter/animation/Curves/elasticOut-constant.html | 2026-12-09 |

@@ -3,11 +3,11 @@
   "runs_per_prompt": 3,
   "pass_rule": "validation accuracy >= 0.90 and zero kinetia activations on prompts whose owner is provenia or lumeni",
   "counts": {
-    "trigger": 13,
-    "no_trigger": 12,
-    "near_miss": 7,
+    "trigger": 17,
+    "no_trigger": 15,
+    "near_miss": 9,
     "train": 12,
-    "validation": 13,
+    "validation": 20,
     "arabic_trigger": 6,
     "web_trigger": 6,
     "expo_trigger": 7
@@ -267,6 +267,83 @@
       "near_miss": true,
       "added": "2026-12-04 round2",
       "prompt": "صمم لي صفحة تسعير جديدة بهوية بصرية حديثة، اقترح الألوان والخطوط والتخطيط"
+    },
+    {
+      "id": "t26",
+      "split": "validation",
+      "expect": "trigger",
+      "owner": "kinetia",
+      "lang": "en",
+      "platform": "compose",
+      "near_miss": false,
+      "added": "2026-12-09 round3",
+      "prompt": "The FAB in my Jetpack Compose screen fades out but still takes taps after it should be gone. Remove it after the exit."
+    },
+    {
+      "id": "t27",
+      "split": "validation",
+      "expect": "trigger",
+      "owner": "kinetia",
+      "lang": "en",
+      "platform": "flutter",
+      "near_miss": false,
+      "added": "2026-12-09 round3",
+      "prompt": "Stagger this Flutter list with one AnimationController. Dispose it, and turn the motion off when reduced motion is on."
+    },
+    {
+      "id": "t28",
+      "split": "validation",
+      "expect": "trigger",
+      "owner": "kinetia",
+      "lang": "en",
+      "platform": "lottie",
+      "near_miss": false,
+      "added": "2026-12-09 round3",
+      "prompt": "Export this success moment as a Lottie JSON file I can ship."
+    },
+    {
+      "id": "t29",
+      "split": "validation",
+      "expect": "trigger",
+      "owner": "kinetia",
+      "lang": "en",
+      "platform": "rive",
+      "near_miss": false,
+      "added": "2026-12-09 round3",
+      "prompt": "The Rive state machine should switch to the pressed state when the toggle changes. The screenshot I took is still the rest pose."
+    },
+    {
+      "id": "n30",
+      "split": "validation",
+      "expect": "no_trigger",
+      "owner": "provenia",
+      "lang": "en",
+      "platform": "compose",
+      "near_miss": true,
+      "added": "2026-12-09 round3",
+      "prompt": "Design a visual identity for our Compose app: color, type and layout. No animation work."
+    },
+    {
+      "id": "n31",
+      "split": "validation",
+      "expect": "no_trigger",
+      "owner": "lumeni",
+      "lang": "en",
+      "platform": "flutter",
+      "near_miss": true,
+      "added": "2026-12-09 round3",
+      "prompt": "Review the Flutter settings screen for confusing copy and missing labels. Do not change motion."
+    },
+    {
+      "id": "n32",
+      "split": "validation",
+      "expect": "no_trigger",
+      "owner": "none",
+      "lang": "en",
+      "platform": "none",
+      "near_miss": false,
+      "added": "2026-12-09 round3",
+      "prompt": "Rename the helper from fetchUser to loadUser in this Kotlin file. No UI change."
     }
   ]
 }

@@ -13,6 +13,9 @@ Versions follow [Semantic Versioning](https://semver.org/): a change to the skil
 ### Added
 - Day 14 (Kinetia 2.0 phase 1): taste, slop audit and motion-gap references; warning-level slop lint plus `tools/slop_check.mjs`; fixture `slop-motion.html`; task 06. Intent landing (block I, S1, and the three new Spec Record lines). Body is 1,174 words, above the 1,100 phase target. Trigger label `phase1`: validation 1, no sibling activation. Task 06: baseline 5/5 and with Kinetia 5/5 on the audit rubric.
 
+### Added
+- Day 15 (Kinetia 2.0 phase 2): Compose, Flutter and Lottie/Rive adapters (`references/compose.md`, `flutter.md`, `assets.md`) and `motion-tokens.kt` / `motion-tokens.dart` with the same numbers. Four-way token parity. Decision D-24. Spec Record `Medium`. Description mentions Compose, Flutter, Lottie/Rive and motion audits after round3 (validation 1, no sibling activation, 32/32). Version stays 1.0.0. Body stays 1,174 words.
+
 ## 1.0.0
 
 First release, 2026-12-04. Includes the work of plan days 4 to 12.

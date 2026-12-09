@@ -97,3 +97,5 @@ The Implement step points here for Expo and React Native. The cells below were m
 | Imperative sequence, timeline | `withSequence`, `withDelay` |
 | Scroll-linked | Reanimated `useScrollOffset` |
 | Gesture with release velocity | Gesture Handler + `withSpring` |
+
+Expo and React Native stay on this page. Jetpack Compose is [compose.md](compose.md). Flutter is [flutter.md](flutter.md). A Lottie or Rive file is [assets.md](assets.md). The same numbers are in the Kotlin and Dart token files ([tokens.md](tokens.md)).

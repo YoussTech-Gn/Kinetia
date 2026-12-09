@@ -3,7 +3,7 @@
 Fill one record for each motion before implementation, show it with the code, and report only checks actually run.
 
 ```text
-Motion: <name>            Decision: animate | still | reduce
+Motion: <name>        Decision: animate | still | reduce        Medium: code | lottie | rive
 Intent: <one sentence: what moves, why, how it feels>
 Allowed: <deliberate devices the Intent permits | none>
 Profile: restraint | polish | play        (from Provenia C2 if installed; else assumed)

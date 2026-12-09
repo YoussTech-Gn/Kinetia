@@ -2,7 +2,7 @@
 
 Single place that says where the build is. Update it at the end of every plan day (see [AGENTS.md](../AGENTS.md)). Days and checks come from [PLAN.md](PLAN.md) section 8.
 
-Last updated: 2026-12-09 (Kinetia 2.0 phase 0, local branch `kinetia-2.0`) · Version in SKILL.md: 1.0.0 · Branch: `kinetia-2.0` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
+Last updated: 2026-12-09 (Kinetia 2.0 phase 2, local branch `kinetia-2.0`) · Version in SKILL.md: 1.0.0 · Branch: `kinetia-2.0` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
 
 ## Day 5 review · 2026-12-04
 
@@ -16,7 +16,7 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 ## Next step
 
-Kinetia 2.0 phase 2 (Compose, Flutter, asset handoff) on local branch `kinetia-2.0`. Phase 1 is recorded below. No push, tag or release.
+Kinetia 2.0 phase 3 (recording analyzer, recorders, evidence landing) on local branch `kinetia-2.0`. Phase 2 is recorded below. No push, tag or release.
 
 [v1.0.0](https://github.com/YoussTech-Gn/Kinetia/releases/tag/v1.0.0) was released on 2026-12-04. CI passed on `3e90cb2` and the GitHub CLI install resolved to the release tag. The repository description and all nine topics match [SHARING.md](SHARING.md). The 1280 × 640 [social preview](media/social-preview.png) is ready to upload.
 
@@ -33,6 +33,17 @@ Governance, credits and the research log. Local branch `kinetia-2.0`. Version wa
 - **Word budget:** `node tools/check_repo.mjs` printed `ok: 32 markdown files, version 1.0.0` and `note: SKILL.md body 1114 words, description 626 chars`. The phase target was at most 1,040 words. The body is 1,114. No further sentences were cut. `node --test tools/regression.test.mjs` passed 5 tests, including the negative credit-name test. `git diff --check` is recorded with the commit.
 
 Open research items 1, 2, 4 and 9 are written in [RESEARCH_LOG.md](RESEARCH_LOG.md). Items 3, 5, 6, 7, 8 and 10 from the brief remain open.
+
+## Kinetia 2.0 phase 2 (2026-12-09)
+
+Compose, Flutter and asset adapters. Version was not bumped. `SKILL.md` body stayed 1,174 words.
+
+- New references: `compose.md`, `flutter.md`, `assets.md`. Token files `motion-tokens.kt` and `motion-tokens.dart` copy the existing durations, curves and spring triples. No new shared number.
+- Spring mapping, checked 2026-12-09 and written in `tokens.md` with K65–K79: Reanimated stores damping / stiffness / mass [K34]. Flutter `SpringDescription` takes that coefficient [K69]. Compose `spring(dampingRatio, stiffness)` has implicit mass 1, so `dampingRatio` is the existing zeta [K67]. Compose's own `StiffnessMedium` is 1500 [K66] and was not adopted.
+- `tools/check_repo.mjs` compares all four token files. `node --test tools/regression.test.mjs` passed 8 tests, including a changed `press` value in the Kotlin file and in the Dart file.
+- Block D24 pasted. Heading mapped from `### D-24: Title` to `## D-24 · Title · ACCEPTED`. Block R2 replaced the first Spec Record line with Medium. The rest of the template was not rewritten.
+- Description gained `, Jetpack Compose and Flutter motion, Lottie/Rive handoff, motion audits` (698 characters). Round3 (`node evals/run_triggers.mjs --split all --runs 3 --label round3`, model `sonnet`): train 1, validation 1, sibling leaks none. 32/32 prompts passed, each 3/3. The description was kept. Evidence: [evals/results/triggers-round3.json](../evals/results/triggers-round3.json).
+- `node tools/check_repo.mjs` printed `ok: 40 markdown files, version 1.0.0` and `note: SKILL.md body 1174 words, description 698 chars`.
 
 ## Kinetia 2.0 phase 1 (2026-12-09)
 

@@ -2,7 +2,7 @@
 // Maintainer check, no dependencies: node tools/check_repo.mjs
 // Adapted from Lumeni scripts/check_repo.mjs (links, anchors, source IDs, frontmatter, CHANGELOG)
 // plus Kinetia checks (PLAN.md section 3): SKILL.md body <= 1,200 words, description <= 1,024 chars,
-// motion-tokens.css and motion-tokens.ts carry the same numbers, every Baseline row has a check date,
+// motion-tokens.css, .ts, .kt and .dart carry the same numbers, every Baseline row has a check date,
 // and evals/triggers.json keeps the planned counts.
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, normalize, relative, sep } from "node:path";
@@ -84,7 +84,7 @@ const log = existsSync(join(root, "CHANGELOG.md")) ? read(join(root, "CHANGELOG.
 if (!log) errors.push("CHANGELOG.md is missing");
 else if (ver && !log.split(/\r?\n/).some(line => line.trim() === `## ${ver}`)) errors.push(`CHANGELOG.md has no entry for ${ver}`);
 
-// 4. Token parity between motion-tokens.css and motion-tokens.ts.
+// 4. Token parity between motion-tokens.css, .ts, .kt and .dart.
 const cssPath = join(skillDir, "assets", "motion-tokens.css");
 const tsPath = join(skillDir, "assets", "motion-tokens.ts");
 if (existsSync(cssPath) && existsSync(tsPath)) {
@@ -108,6 +108,34 @@ if (existsSync(cssPath) && existsSync(tsPath)) {
   }
   if (/['"]cubic-bezier\(/.test(ts)) errors.push("motion-tokens.ts uses a 'cubic-bezier(...)' string; use cubicBezier()");
   if (!/\[dir="ltr"\]\s*\{\s*--motion-dir:\s*1/.test(css)) errors.push('motion-tokens.css lacks the [dir="ltr"] rule for nested direction');
+  const ktPath = join(skillDir, "assets", "motion-tokens.kt");
+  const dartPath = join(skillDir, "assets", "motion-tokens.dart");
+  if (!existsSync(ktPath) || !existsSync(dartPath)) errors.push("assets/motion-tokens.kt or motion-tokens.dart is missing");
+  else {
+    const kt = read(ktPath), dart = read(dartPath);
+    const grab = (text, re) => text.match(re)?.[1];
+    for (const key of ["press", "fast", "base", "slow", "staggerStep", "staggerCap"]) {
+      const tsVal = grab(ts, new RegExp(`\\b${key}:\\s*(\\d+)`));
+      const ktVal = grab(kt, new RegExp(`\\b${key}\\s*=\\s*(\\d+)`));
+      const dartVal = grab(dart, new RegExp(`\\b${key}\\s*=\\s*(\\d+)`));
+      if (ktVal !== tsVal) errors.push(`token parity: duration ${key} ts=${tsVal} kt=${ktVal}`);
+      if (dartVal !== tsVal) errors.push(`token parity: duration ${key} ts=${tsVal} dart=${dartVal}`);
+    }
+    for (const name of ["out", "inOut"]) {
+      const tsEase = nums(grab(ts, new RegExp(`\\b${name}:\\s*cubicBezier\\(([^)]*)\\)`)));
+      const ktEase = nums(grab(kt, new RegExp(`\\b${name}\\s*=\\s*doubleArrayOf\\(([^)]*)\\)`)));
+      const dartEase = nums(grab(dart, new RegExp(`\\b${name}\\s*=\\s*\\[([^\\]]*)\\]`)));
+      if (!ktEase || ktEase.join() !== tsEase.join()) errors.push(`token parity: ease ${name} ts=${tsEase} kt=${ktEase}`);
+      if (!dartEase || dartEase.join() !== tsEase.join()) errors.push(`token parity: ease ${name} ts=${tsEase} dart=${dartEase}`);
+    }
+    const spring = (text, name, kind) => grab(text, new RegExp(`\\b${name}\\b[\\s\\S]{0,200}?${kind}\\s*[:=]\\s*(\\d+)`));
+    for (const name of ["ui", "snappy", "expressive"]) {
+      for (const kind of ["damping", "stiffness", "mass"]) {
+        const tsVal = spring(ts, name, kind), ktVal = spring(kt, name, kind), dartVal = spring(dart, name, kind);
+        if (tsVal !== ktVal || tsVal !== dartVal) errors.push(`token parity: spring ${name} ${kind} ts=${tsVal} kt=${ktVal} dart=${dartVal}`);
+      }
+    }
+  }
 } else errors.push("assets/motion-tokens.css or motion-tokens.ts is missing");
 
 // 5. Every row of a Baseline table in references/web.md carries a check date.
