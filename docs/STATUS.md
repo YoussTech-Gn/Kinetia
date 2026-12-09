@@ -2,7 +2,7 @@
 
 Single place that says where the build is. Update it at the end of every plan day (see [AGENTS.md](../AGENTS.md)). Days and checks come from [PLAN.md](PLAN.md) section 8.
 
-Last updated: 2026-12-09 (Day 20, local branch `kinetia-2.0`) · Version in SKILL.md: 2.0.0 · Branch: `kinetia-2.0` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
+Last updated: 2026-12-09 (Day 21, local branch `kinetia-2.0`) · Version in SKILL.md: 2.0.0 · Branch: `kinetia-2.0` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
 
 ## Day 5 review · 2026-12-04
 
@@ -16,7 +16,7 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 ## Next step
 
-Day 20 recorded the re-run scores. Still NOT_TESTED: dropdown Q2 (no Vite build), sheet Q2 (no emulator), the Daftar blind run, Android for task 05, and GitHub CI for this branch. No push, tag or release.
+Day 21 recorded the Daftar blind run as PARTIAL. Still NOT_TESTED: L4 on the attached phone, reduced-motion and RTL execution, dropdown Q2, sheet Q2, Android for task 05, and GitHub CI for this branch. No push, tag or release. No D-25.
 
 Commands, when he wants the scores:
 
@@ -27,7 +27,9 @@ node evals/run_tasks.mjs --mode baseline --only 01-dropdown,02-drawer,03-toasts,
 node evals/run_tasks.mjs --mode with-skill --only 01-dropdown,02-drawer,03-toasts,04-save-button,05-bottom-sheet
 ```
 
-Blind run: the follow-up names Daftar on `kinetia/blind-run-v2`. Until that run is recorded it stays NOT_TESTED.
+## Day 21: Daftar blind run (2026-12-09)
+
+Worktree `<DAFTAR_DIR>\daftar-blind2` on `kinetia/blind-run-v2`, commit `20763c5` (not pushed). Audit then build, model `sonnet`. Result `PARTIAL`. Lint and `tsc --noEmit` passed. L4, reduced-motion execution and RTL execution are NOT_TESTED. A phone was attached (`SERIAL_REDACTED`) and was not recorded. Score: [evals/results/day21/score.md](../evals/results/day21/score.md).
 
 ## Day 20: task re-run (2026-12-09)
 
