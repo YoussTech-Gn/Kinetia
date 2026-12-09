@@ -9,6 +9,10 @@
 
 *Both drawers get the same close command at 80 ms. Two keyframe animations restart from fully open. One CSS transition reverses from its current position. The [renderer](tools/record_drawer_gif.mjs) replays positions from the [test fixtures](evals/fixtures/) at 8× slow motion.* [Open the GIF](docs/media/drawer-interrupt.gif)
 
+![Synthesized contact sheet of a white box whose motion repeats two frames. This is not a recording of a product.](docs/media/synthesized-stutter-sheet.png)
+
+*Synthesized. A generated clip, not a person's screen, was analyzed on 2026-12-09. The analyzer reported still frames 18–19 (600–633 ms). The sheet is `docs/media/synthesized-stutter-sheet.png`.*
+
 Kinetia is an [Agent Skill](https://agentskills.io) for websites and web apps (CSS, Tailwind v4, React, Next.js, Motion, GSAP) and React Native / Expo apps (Reanimated 4, Gesture Handler). It also reviews how controls respond to the finger: press feedback, scroll versus swipe, long press, enter and exit of sheets and dialogs. A smooth animation on a row that steals the scroll is still a defect.
 
 [Get started](#install) · [When to use Kinetia](#when-to-use-kinetia) · [Results](#measured-results) · [Contribute](CONTRIBUTING.md) · [Limits](#limits)

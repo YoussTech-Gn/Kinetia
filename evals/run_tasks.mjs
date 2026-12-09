@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Layer 2 runner (PLAN.md section 7): runs the five tasks with a fresh headless agent.
+// Layer 2 runner (PLAN.md section 7): runs every numbered task folder with a fresh headless agent.
 //   node evals/run_tasks.mjs --mode baseline     (plan day 2: no Kinetia)
 //   node evals/run_tasks.mjs --mode with-skill   (plan day 11: Kinetia copied into .claude/skills/kinetia)
 // Options: --only 01-dropdown,02-drawer   --model sonnet   --agent-cmd claude

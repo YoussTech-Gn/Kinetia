@@ -3,7 +3,7 @@ name: kinetia
 description: Designs, implements, and verifies how interfaces move and respond to touch for websites and web apps (CSS, Tailwind v4, React, Next.js, Motion, GSAP) and React Native or Expo apps (Reanimated 4, Gesture Handler, Jetpack Compose and Flutter motion, Lottie/Rive handoff, motion audits). Use when adding, tuning, debugging, or reviewing animations, transitions, springs, gestures, swipe and scroll behavior, press feedback, enter and exit of sheets and dialogs, or reduced-motion and RTL behavior, including deciding that no animation is better. Not for visual redesigns, design systems, or layouts with no interaction question (use Provenia), and not for full UX or accessibility audits (use Lumeni).
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
 ---
 
 # Kinetia
@@ -27,6 +27,8 @@ Then open only the references the task needs: [tokens.md](references/tokens.md) 
 When you review an existing app, first do the **fit** step and the **inventory** of [interaction.md](references/interaction.md): what the product is for, whether its layout lets the interactions work, and every element that reacts to touch on each screen. Design problems go to Provenia and usability problems to Lumeni when they are installed (they are the same family); otherwise report them with a proposed fix. Do not restyle the app on your own.
 
 **Mode:** `build` (default) or `audit` (read-only: report findings by severity, edit nothing). **Intent (step 2):** before deciding, write one sentence: what moves, why, how it should feel. Add `Allowed:` (deliberate devices such as overshoot or stagger, or `none`). If the sentence could be written from the product category alone, it is a default, not an intent: rewrite it. Details: `references/intent.md`.
+
+Scope gate: for new motion systems, new flows or assets, show the Intent and wait if a person can answer. Headless or agent-to-agent: proceed and mark `Verified: UNVALIDATED`.
 
 ## 2. Decide
 

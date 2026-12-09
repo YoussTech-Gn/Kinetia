@@ -1,4 +1,4 @@
-# Layer 2: five real tasks (with and without Kinetia)
+# Layer 2: tasks (with and without Kinetia)
 
 Each task folder holds `TASK.md` (the exact prompt given to the agent) and `project/` (the small starting project). The same prompt runs twice: once **without** Kinetia (baseline, plan day 2) and once **with** Kinetia installed (plan day 11). Results are scored only with yes/no questions, never by taste.
 
@@ -10,6 +10,10 @@ Each task folder holds `TASK.md` (the exact prompt given to the agent) and `proj
 | 4 | [04-save-button](04-save-button/TASK.md) | HTML + JS | Double press and failed save |
 | 5 | [05-bottom-sheet](05-bottom-sheet/TASK.md) | Expo + Reanimated 4 + Gesture Handler | Drag, release with velocity, grab again mid-animation |
 | 6 | [06-slop-audit](06-slop-audit/TASK.md) | HTML + CSS | Audit only: seven seeded slop categories, one legitimate fade, no edits |
+| 7 | [07-compose-fab](07-compose-fab/TASK.md) | Jetpack Compose | Remove the button after exit; leave the settings row still |
+| 8 | [08-flutter-stagger](08-flutter-stagger/TASK.md) | Flutter | One controller, intervals, dispose, no production timeDilation |
+| 9 | [09-recorded-stutter](09-recorded-stutter/TASK.md) | HTML + CSS + synthesized recording | Cite the analyzer frames; do not claim a new recording |
+| 10 | [10-lottie-handoff](10-lottie-handoff/TASK.md) | CSS | A code review. Do not offer an asset tool |
 
 ## Scoring rubric (same for every task)
 

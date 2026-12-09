@@ -2,6 +2,15 @@
 
 Versions follow [Semantic Versioning](https://semver.org/): a change to the skill's rules, tokens or required outputs is a major or minor bump; wording and reference fixes are patches. The version lives in the `metadata.version` field of `skills/kinetia/SKILL.md` and here; `tools/check_repo.mjs` fails if they disagree. A change to a shared motion number lands in Provenia first (see `docs/CONTRACT.md`).
 
+## 2.0.0
+
+Files for 2.0.0 prepared on 2026-12-09. Not tagged and not published. The citation `version` is 2.0.0. `date-released` stays 2026-12-04, the date 1.0.0 was published.
+
+### Added
+- Compose, Flutter and Lottie/Rive adapters, four-way token files, taste and slop checks, the recording analyzer and recorders, and the evidence ladder.
+- Tasks 07 to 10. Their model scores are NOT_TESTED until `evals/run_tasks.mjs` is run. Task 06 was scored on 2026-12-09: baseline 5/5, with Kinetia 5/5.
+- Trigger round3 on the current description: validation 1, no sibling activation (32/32). Not re-run after this version bump; the description text did not change.
+
 ## [Unreleased]
 
 ### Added

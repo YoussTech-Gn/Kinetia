@@ -4,7 +4,7 @@ title: "Kinetia: an agent skill for interface motion and touch response"
 type: software
 authors:
   - name: "YoussTech"
-version: "1.0.0"
+version: "2.0.0"
 date-released: "2026-12-04"
 license: MIT
 repository-code: "https://github.com/YoussTech-Gn/Kinetia"

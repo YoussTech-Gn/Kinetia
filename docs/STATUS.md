@@ -2,7 +2,7 @@
 
 Single place that says where the build is. Update it at the end of every plan day (see [AGENTS.md](../AGENTS.md)). Days and checks come from [PLAN.md](PLAN.md) section 8.
 
-Last updated: 2026-12-09 (Kinetia 2.0 phase 3, local branch `kinetia-2.0`) · Version in SKILL.md: 1.0.0 · Branch: `kinetia-2.0` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
+Last updated: 2026-12-09 (Kinetia 2.0 phase 4, local branch `kinetia-2.0`) · Version in SKILL.md: 2.0.0 · Branch: `kinetia-2.0` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
 
 ## Day 5 review · 2026-12-04
 
@@ -16,7 +16,30 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 ## Next step
 
-Kinetia 2.0 phase 4 (tasks 07–10, scope gate, version 2.0.0 files, no tag) on local branch `kinetia-2.0`. Phase 3 is recorded below. No push, tag or release.
+Waiting on Youssef. No push, tag or release. Model scores for tasks 01–05 (re-run) and 07–10 are NOT_TESTED. The blind run (which app) is NOT_TESTED. GitHub CI for this branch was not observed.
+
+Commands, when he wants the scores:
+
+```text
+node evals/run_tasks.mjs --mode baseline --only 07-compose-fab,08-flutter-stagger,09-recorded-stutter,10-lottie-handoff
+node evals/run_tasks.mjs --mode with-skill --only 07-compose-fab,08-flutter-stagger,09-recorded-stutter,10-lottie-handoff
+node evals/run_tasks.mjs --mode baseline --only 01-dropdown,02-drawer,03-toasts,04-save-button,05-bottom-sheet
+node evals/run_tasks.mjs --mode with-skill --only 01-dropdown,02-drawer,03-toasts,04-save-button,05-bottom-sheet
+```
+
+Blind run: pick an app, say so, and run one motion pass on it. Until then it stays NOT_TESTED. Do not install Playwright browsers unless he agrees (`npx playwright install` from `skills/kinetia/scripts`).
+
+## Kinetia 2.0 phase 4 (2026-12-09)
+
+Evals layout and 2.0.0 files. Not tagged.
+
+- Tasks 07–10 added. `evals/run_tasks.mjs` already selects every `NN-*` folder; the comment now says so. Scores for 07–10 are NOT_TESTED. Task 06 stays the 2026-12-09 result: 5/5 and 5/5, so the skill did not beat baseline on that one task.
+- Tasks 01–05 were not re-run. The old 15/21 figure is not a new result.
+- Round3 (description unchanged by this phase): train 1, validation 1, sibling leaks none, 32/32. Not re-run after the version line changed.
+- Block S4 pasted after S1. `metadata.version` is 2.0.0 in the same commit as `CHANGELOG.md` and `CITATION.cff`. `date-released` in the citation stays 2026-12-04. `node tools/check_repo.mjs` printed `ok: 46 markdown files, version 2.0.0` and `note: SKILL.md body 1017 words, description 698 chars`.
+- Synthesized contact sheet, labeled synthesized: `docs/media/synthesized-stutter-sheet.png`. Analyzer line: `POSSIBLE FREEZE OR STUTTER: still frames 18-19 (600-633 ms)`. The clip and `report.json` are in `evals/tasks/09-recorded-stutter/project/`.
+- CI on GitHub: NOT_TESTED. Local `check_repo` is not CI.
+- Open items from the brief, section 11: (1) and (2) recorded in `docs/RESEARCH_LOG.md`. (3) open: the other yschimke tool repositories were not license-checked. (4) Flutter text was written from the API pages, not copied; a stored line-by-line diff was not made. (5) no quota number is written in the skill. (6) open: Apache copyright lines are still the blank template; nothing was copied. (7) open for the old task totals: 01–05 were not re-run. Round3, phase1 triggers and task 06 are real runs. (8) closed: the spring triple maps without a new shared number. (9) closed in the research log and `assets.md`. (10) open: the RTL flip-diff was not built.
 
 [v1.0.0](https://github.com/YoussTech-Gn/Kinetia/releases/tag/v1.0.0) was released on 2026-12-04. CI passed on `3e90cb2` and the GitHub CLI install resolved to the release tag. The repository description and all nine topics match [SHARING.md](SHARING.md). The 1280 × 640 [social preview](media/social-preview.png) is ready to upload.
 

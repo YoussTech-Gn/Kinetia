@@ -1,0 +1,6 @@
+button.save {
+  transition: transform 900ms linear;
+}
+button.save:active {
+  transform: scale(0.96);
+}
