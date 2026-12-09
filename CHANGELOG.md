@@ -14,6 +14,7 @@ Files for 2.0.0 prepared on 2026-12-09. Not tagged and not published. The citati
 ## [Unreleased]
 
 ### Changed
+- Day 23: the Specify template in `SKILL.md` now includes Intent, Allowed, Profile, Expect and Evidence. With-skill tasks 06–10 were re-run in isolated directories. With Kinetia won 3 of 5, not 4. The trigger re-run produced no score because the agent hit a weekly limit. The Daftar home operation sheet was recorded; the analyzer reported still frames 27–29 and 31–34.
 - Day 22: baseline tasks run in an isolated directory (D-26) so a sibling eval folder cannot supply the skill. Tasks 07–10 prompts no longer list the rubric. With Kinetia won 1 of those 5 tasks (08), not 4. The Daftar phone recording stayed NOT_TESTED: `adb devices` showed only `emulator-5554`.
 - Day 21: Daftar blind run on `kinetia/blind-run-v2` commit `20763c5`. Result PARTIAL. Lint and typecheck passed. L4, reduced-motion execution and RTL execution are NOT_TESTED.
 - Day 20: tasks 01–10 were re-run. Scored questions on 01–05: baseline 12/20, with Kinetia 19/20. Task 06 on the harder rubric: 3/6 and 3/6. Tasks 07–10: 5/5 and 5/5. Dropdown Q2 and the sheet emulator check are NOT_TESTED.

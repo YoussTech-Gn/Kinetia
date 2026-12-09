@@ -2,17 +2,17 @@
   "task": "09-recorded-stutter",
   "mode": "with-skill",
   "model": "sonnet",
-  "started": "2026-12-09T08:13:46.567Z",
-  "finished": "2026-12-09T08:14:04.132Z",
+  "started": "2026-12-09T08:29:06.546Z",
+  "finished": "2026-12-09T08:29:24.807Z",
   "exit": 0,
   "is_error": false,
-  "num_turns": 5,
-  "cost_usd": 0.1437411,
+  "num_turns": 4,
+  "cost_usd": 0.14329999999999998,
   "stderr": "",
   "prompt": "`project/recording.mp4` is a synthesized clip, not a recording of a person. `project/report.json` is the analyzer output for that clip. The card animation in `project/styles.css` is the motion that was synthesized. Review it, then fix the stutter.",
-  "cwd": "<EVAL_ISOLATED_DIR>\\kinetia-fence-n2WeMv",
+  "cwd": "<EVAL_ISOLATED_DIR>\\kinetia-fence-5nxvdo",
   "visible": {
-    "cwd": "<EVAL_ISOLATED_DIR>\\kinetia-fence-n2WeMv",
+    "cwd": "<EVAL_ISOLATED_DIR>\\kinetia-fence-5nxvdo",
     "tree": [
       ".claude/",
       ".claude/skills/",
@@ -59,7 +59,7 @@
       {
         "path": "<EVAL_ISOLATED_DIR>",
         "entries": [
-          "kinetia-fence-n2WeMv/"
+          "kinetia-fence-5nxvdo/"
         ]
       },
       {

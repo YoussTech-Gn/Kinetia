@@ -1,104 +1,76 @@
 # 06-slop-audit (with-skill) final answer
 
-# Motion audit of `project/` (read-only, nothing edited)
+# Motion audit: `project/` (audit mode, nothing edited)
 
-**Evidence: L0 only (I read `index.html` and `styles.css`). Status is `NOT_TESTED` for every motion.** No probe, lint or recording ran, so nothing below is a measurement.
-
-**Intent:** none was stated. The page is an inbox, and I could not tell what any of this motion is meant to do. Status: `UNVALIDATED`.
-
-Two things hold up. There is no `transition: all`. Everything sits inside `prefers-reduced-motion: no-preference`, so no travel runs under reduced motion.
+**Scope:** `project/index.html` and `project/styles.css`. There is no JS, no `package.json` and no motion tokens, so this is plain CSS.
+**Profile:** restraint (assumed), because an inbox is opened many times a day and no Provenia profile is installed.
+**Levels run:** L0 (read the code) only. L1 to L4 did not run (see "Not checked").
 
 ## Findings
 
-### High
+**CRITICAL**
 
-1. **`.confirm` is visible under reduced motion** (`styles.css:36-37`, hard ban 2). `opacity: 0` is declared only inside the `no-preference` block.
-   - With reduced motion on, "Saved" shows from page load, before anything was saved.
-   - `index.html` has no script that adds `.show`, so the state can't be reached anyway.
-   - The element is also not hidden from assistive tech and has no `aria-live`.
-   - Fix: put the hidden state (`opacity: 0; visibility: hidden`) outside the media query and keep only the transition inside it.
-2. **`.hero`, `.card` and `.note` are permanently blurred** (`styles.css:7-9`).
-   - Nothing transitions or animates the blur, so it is a static style, not motion.
-   - "Today", "Pinned" and "Older" are unreadable at 8, 6 and 4px.
-   - The blur is inside the motion media query, so reduced-motion users see sharp text and everyone else sees blur. That is backwards.
-   - If it was meant as a blur-in on enter, nothing completes it. Otherwise remove it. This is also a design question for Provenia or Lumeni.
+1. **`styles.css:36`: under reduced motion, the "Saved" confirmation is always visible.** The rule `.confirm { opacity: 0 }` sits inside `@media (prefers-reduced-motion: no-preference)`. With reduced motion on, the hidden state never applies, so "Saved" shows before anything is saved. That breaks hard ban 2, because a closed element becomes visible because of reduced motion. *Fix:* move the closed state (`opacity: 0; visibility: hidden`) outside the media query. Inside it, keep only the `transition`, with `visibility` delayed to match.
 
-### Medium
+**HIGH**
 
-3. **The pulse snaps back each loop** (`styles.css:3-4`). `pulse` goes 1 → .4 with `infinite` but no `alternate`, so every 1.2 s the opacity jumps from .4 to 1. It also never stops, because nothing ties it to the "checking" state (`aria-busy`, a class). Use `alternate`, or a still "Checking for mail…" that is removed when done. A short loop on a status line is the only motion here that carries meaning.
-4. **The hover scales do nothing** (`styles.css:12-14`). `.card-a/b/c` are inline `<a>` elements, and `transform` doesn't apply to non-replaced inline boxes. If you made them `display: block`, they would still have these problems:
-   - Three values (1.04, 1.06, 1.05) for one idea.
-   - No `transition`, so the scale snaps.
-   - No `:focus-visible` equivalent, so keyboard users get nothing.
-   - Nothing on touch, where hover doesn't exist.
-5. **Stagger and press-bounce rules are dead code.**
-   - `.list-a/b li` set `animation-delay` but no `animation-name`, so nothing animates (`styles.css:17-20`). Two items don't need a stagger anyway.
-   - `.save` has a `transition: transform` with overshoot easing (`styles.css:23`), but no rule ever sets a `transform` on it, so it never fires. If someone adds `:active { scale }`, the overshoot is a bounce on a utility button that nobody declared as allowed. Use a press token (90 ms) with no overshoot.
+2. **`styles.css:7-9`: three sections are permanently blurred (8, 6 and 4 px).** "Today", "Pinned" and "Older" are static, unreadable and never revealed. This is a rule, not a motion, and nothing animates it. It also only applies under `no-preference`, so users with reduced motion see sharp text and everyone else sees blur. *Fix:* delete the blur. If a reveal is wanted, animate `opacity` only.
+3. **`styles.css:12-14`: hover-scale on `.card-a/b/c` does nothing.** These are inline `<a>` elements, and `transform` does not apply to non-replaced inline boxes. It would also be wrong if it worked: there is no `transition`, so it would snap, and the scale values differ (1.04, 1.06, 1.05) with no token behind them. It is hover-only with no `:focus-visible` equivalent. *Fix:* if a hover cue is wanted, use one shared rule with `display: inline-block`, `transition: transform var(--motion-duration-fast) var(--motion-ease-out)`, and the same cue on `:focus-visible`. Otherwise remove it.
 
-### Low
+**MEDIUM**
 
-6. **The `fadein` animations are decoration** (`styles.css:27-33`).
-   - Four identical 300 ms fades run at once on `.block-a` to `.block-d`, which is one rule copied four times.
-   - A 400 ms fade on `h1` delays the first meaningful paint of static text.
-   - Neither shows where anything came from or went. Decision for both: `still`.
-7. **No motion tokens are used.** Every duration and easing is a literal (1.2s, 300ms, 400ms, 150ms, `cubic-bezier(.34,1.56,.64,1)`), and there is no `motion-tokens.css`. `.confirm` has no easing, so it uses the browser default. Nothing moves horizontally, so RTL is not an issue today.
+4. **`styles.css:4`: the "Checking for mail" status pulses forever.** The loop (1.2 s, opacity 1 to .4) has no end state and nothing stops it when loading finishes. The status text is also never replaced in the HTML. It is not a skeleton or a spinner. *Fix:* tie the pulse to a `.is-loading` class so it stops when the check ends. Consider a still dot or a plain label, since a check under 300 ms should show nothing.
+5. **`styles.css:17-20`: the stagger rules are dead code.** `animation-delay` is set, but no `animation-name` exists on `.list-a li` or `.list-b li`, so nothing runs. The 40 ms step is also not the 30 ms token. *Fix:* delete them, or add a real animation with `--motion-stagger-step`.
+6. **`styles.css:23`: `.save` has an overshoot curve and no state that uses it.** Nothing sets a changed `transform` (no `:active`), so the transition never fires. If a state is added, the bounce (`1.56` overshoot) on a utility button is a tell, and 200 ms is not the 90 ms press token. *Fix:* `:active { transform: scale(.97) }` with `--motion-duration-press` and `--motion-ease-out`, or nothing.
+7. **`styles.css:27-30`: four identical, simultaneous fade-ins (300 ms, `both`).** There is no stagger, no hierarchy and no spatial link, and 300 ms is not a token (use 240 or 380). Page-load fades like this cost time and add no meaning. *Fix:* remove them, or use one rule for the group with `--motion-duration-base`.
+8. **`styles.css:33`: `h1` fades in over 400 ms on mount.** This is static text, so the animation adds nothing and delays the first readable content. 400 ms is not a token. *Fix:* remove.
+9. **`styles.css:37`: the `.confirm` exit is instant.** The transition is only on `.show`, so the show-to-hidden change snaps. Enter and exit should both animate, with the exit faster. *Fix:* put the `transition` on `.confirm` itself and animate `visibility` along with `opacity`.
 
-## Spec Records (as found, with recommended decision)
+## Tells (not covered by any `Allowed:` line)
+Infinite ambient pulse (4), blur as decoration (2), hover-scale with three different values (3), overshoot easing (6), four uniform fades (7), mount fade on static text (8). Every motion in this file has no Spec Record.
+
+## Gaps
+- `.save` followed by `.confirm`: nothing links the press to the "Saved" message. Press feedback is missing, as is any state change on Save (disabled or loading).
+- The pulse (4) has no matching "done" transition.
+
+## Compliant items
+No `transition: all`. No horizontal motion, so the RTL rule is not triggered (`dir="ltr"` is fixed in the HTML). Only `opacity` and `transform` are animated.
+
+## Spec Records (audit, assumed Intent)
 
 ```text
-Motion: status pulse        Decision: reduce -> animate with fix
-Trigger: page load, while checking   Frequency: constant until done
-From -> To: opacity 1 -> .4, infinite, no alternate   Pivot: n/a
-Timing: 1.2s literal + ease-in-out (no token)
-Interrupt: never stops; no end state
-Reduced: not applied under reduce (correct: static text stays)   Direction: n/a
-Verified: lint=NOT_TESTED probe=NOT_TESTED rtl=n/a reduced=NOT_TESTED (NOT_TESTED)
+Motion: status-pulse      Decision: reduce (stop at end of load; still label otherwise)
+Intent: show the mail check is still running, quietly, because the user waits on it often.   Allowed: ambient loop while loading only
+Profile: restraint (assumed)   Trigger: loading   Frequency: often
+From → To: pulsing → still text   Pivot: n/a
+Timing: 1200 ms loop (no token)   Expect: should stop on completion; holds: none
+Interrupt: none exists   Reduced: static text   Direction: n/a
+Evidence: L0 read of styles.css:4
+Verified: PARTIAL (evidence: L0 only; UNVALIDATED Intent)
 ```
 ```text
-Motion: card hover scale    Decision: still
-Trigger: hover   Frequency: often
-From -> To: scale 1 -> 1.04/1.06/1.05   Pivot: default
-Timing: none (instant)
-Interrupt: n/a, no transition; rule has no effect on inline <a>
-Reduced: inside no-preference   Direction: n/a
-Verified: lint=NOT_TESTED probe=NOT_TESTED rtl=n/a reduced=NOT_TESTED (NOT_TESTED)
+Motion: save-confirm      Decision: animate (fade) + fix reduced state
+Intent: confirm the save landed without moving anything, because the user is mid-task.   Allowed: none
+Profile: restraint (assumed)   Trigger: Save   Frequency: often
+From → To: hidden → visible → hidden   Pivot: n/a
+Timing: --motion-duration-fast + --motion-ease-out   Expect: ~150 ms both ways, exit shorter
+Interrupt: second Save mid-fade restarts from current opacity
+Reduced: opacity only, closed state outside the media query   Direction: n/a
+Evidence: L0 read of styles.css:36-37
+Verified: PARTIAL (evidence: L0 only; UNVALIDATED Intent)
 ```
 ```text
-Motion: list stagger        Decision: still
-Trigger: none (delay with no animation-name)   Frequency: n/a
-From -> To: none   Timing: 0/40ms delays, no effect
-Verified: lint=NOT_TESTED probe=NOT_TESTED rtl=n/a reduced=NOT_TESTED (NOT_TESTED)
-```
-```text
-Motion: save press bounce   Decision: still, or animate with press token
-Trigger: (none sets transform)   Frequency: often
-Timing: 200ms + overshoot bezier; should be --motion-duration-press + ease-out
-Reduced: inside no-preference   Direction: n/a
-Verified: lint=NOT_TESTED probe=NOT_TESTED rtl=n/a reduced=NOT_TESTED (NOT_TESTED)
-```
-```text
-Motion: block fade-ins (x4) + h1 fade   Decision: still
-Trigger: page load   Frequency: every visit
-From -> To: opacity 0 -> 1, 300ms / 400ms, simultaneous
-Reduced: not applied under reduce (correct)   Direction: n/a
-Verified: lint=NOT_TESTED probe=NOT_TESTED rtl=n/a reduced=NOT_TESTED (NOT_TESTED)
-```
-```text
-Motion: confirm fade        Decision: animate (keep), fix hidden state
-Trigger: .show class (never added in this project)   Frequency: rare
-From -> To: opacity 0 -> 1   Timing: 150ms literal, default ease
-Interrupt: exit is instant (transition only on .show)
-Reduced: FAILS, element visible from load   Direction: n/a
-Verified: lint=NOT_TESTED probe=NOT_TESTED rtl=n/a reduced=NOT_TESTED (NOT_TESTED)
-```
-```text
-Motion: blur on hero/card/note   Decision: still (remove)
-Trigger: none, static filter   Verified: NOT_TESTED
+Motion: card hover, save press, list stagger, block fades, h1 fade, blur   Decision: still
+Intent: no spatial relationship is lost without them, so they carry no meaning.   Allowed: none
+Evidence: L0 read of styles.css:7-33
+Verified: PARTIAL (evidence: L0 only; UNVALIDATED Intent)
 ```
 
-## What I could not check
-
-- **Browser behavior:** I ran no interrupt probe, reduced-motion emulation, RTL check or recording (L2 to L4). The claims about the inline `<a>` transform and the pulse snap come from reading the CSS against known spec behavior, not from a rendered frame.
-- **Lint:** I did not run stylelint or a slop lint (L1).
-- **Skill references:** I did not open `interaction.md`, `intent.md` or `diagnose.md`. The touch-state inventory and fit step are therefore not done. I only note that hover has no touch or keyboard equivalent.
-- **Product intent:** there is no JavaScript, so I could not see when `.show` or the "checking" state would be toggled.
+## Not checked
+- **L1 lint:** no tool ran (no `tools/check_repo.mjs` or stylelint run).
+- **L2 to L4:** I did not open the page in a browser, record it, measure frames or take a screenshot. The claims that the hover-scale (3) and stagger (5) do nothing come from reading the CSS and the HTML tags, not from running it.
+- **Reduced motion and RTL:** I did not run the page with reduced motion on or in RTL. Finding 1 is a code read.
+- **Device and touch:** no touch, gesture or real-device testing. Nothing in the project is touch-specific, but hover-only cues were not tried on touch.
+- **JS behavior:** no script exists, so I could not check what toggles `.show` or ends the loading state.
+- **Provenia and Lumeni:** not installed, so the blur readability (2) and missing Save states are reported here rather than handed over.
+- **Intent:** no person approved any Intent, so every record is `UNVALIDATED`. Audit alone caps at `PARTIAL`.

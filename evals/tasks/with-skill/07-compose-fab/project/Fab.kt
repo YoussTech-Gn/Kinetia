@@ -11,10 +11,10 @@ import androidx.compose.runtime.Composable
 import kinetia.motion.MotionDurations
 import kinetia.motion.MotionEase
 
-// Fade only, no travel: nothing to scale down under reduced motion.
-// AnimatedVisibility removes the button from the tree once the exit ends,
-// so a hidden button cannot be tapped or focused by accessibility services.
-private val fabFade = tween<Float>(
+// Fade only: no travel, so reduced motion needs no separate path.
+// AnimatedVisibility removes the button from composition after the exit,
+// so a hidden button cannot be tapped or focused (alpha 0 kept it live).
+private val fabFadeSpec = tween<Float>(
     durationMillis = MotionDurations.fast,
     easing = CubicBezierEasing(
         MotionEase.out[0].toFloat(), MotionEase.out[1].toFloat(),
@@ -26,8 +26,8 @@ private val fabFade = tween<Float>(
 fun TaskFab(visible: Boolean, onClick: () -> Unit) {
     AnimatedVisibility(
         visible = visible,
-        enter = fadeIn(fabFade),
-        exit = fadeOut(fabFade),
+        enter = fadeIn(fabFadeSpec),
+        exit = fadeOut(fabFadeSpec),
     ) {
         FloatingActionButton(onClick = onClick) {
             Text("+")

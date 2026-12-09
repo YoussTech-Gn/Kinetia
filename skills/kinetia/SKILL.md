@@ -53,15 +53,17 @@ Before code, fill one Motion Spec Record per motion (template and a full example
 
 ```text
 Motion: <name>            Decision: animate | still | reduce
-Trigger: <action>  Frequency: <rare | often | constant>
+Intent: <one sentence: what moves, why, how it feels>   Allowed: <deliberate devices | none>
+Profile: restraint | polish | play   Trigger: <action>   Frequency: <rare | often | constant | keyboard>
 From → To: <first state> → <last state>   Pivot: <origin>
-Timing: <token> + <ease token | spring preset>
+Timing: <token> + <ease token | spring preset>   Expect: <duration near a token; holds: none | hold A-B ms (code location)>
 Interrupt: <what happens if the user reverses mid-way>
 Reduced: <still alternative or crossfade>   Direction: <mirrors in RTL? yes/no + why>
-Verified: lint=<..> probe=<..> rtl=<..> reduced=<..>  (VERIFIED | PARTIAL | NOT_TESTED)
+Evidence: <level, result and citation per check>
+Verified: VERIFIED | PARTIAL | NOT_TESTED | UNVALIDATED (evidence: <status>)
 ```
 
-Show the records to the user with the code, as code blocks in the final answer, one per motion. Prose that explains the choices does not replace them: an answer without them is not done (day 11: two of five agents skipped them).
+Show the records to the user with the code, as code blocks in the final answer, one per motion. Prose that explains the choices does not replace them: an answer without them is not done (day 11: two of five agents skipped them). A record without an `Intent:` line is not done. "Review, then fix" means audit first, then build: report findings as CRITICAL, HIGH or MEDIUM with file and line, and list tells (defaults `Allowed:` does not name).
 
 ## 4. Implement
 

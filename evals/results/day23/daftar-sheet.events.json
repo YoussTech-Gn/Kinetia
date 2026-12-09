@@ -1,0 +1,8 @@
+{
+  "clock": "video_ms",
+  "offset": { "status": "UNVERIFIED", "note": "Scheduled from sleeps inside the device shell, not measured against frame 0." },
+  "events": [
+    { "name": "trigger", "t": 400 },
+    { "name": "interrupt", "t": 480 }
+  ]
+}

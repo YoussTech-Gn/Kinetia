@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.0",
+  "tool": "kinetia analyze_recording",
+  "version": "2.0.0",
+  "generatedAt": "2026-12-09T08:44:39.125Z",
+  "target": "daftar-sheet.mp4",
+  "limits": [
+    "changed-area measures change, not quality",
+    "changed-area saturates when most of the screen is already changing",
+    "the motion window ends when per-frame change falls under the threshold, so it is shorter than a token duration",
+    "curve family is not judged",
+    "check-level PARTIAL is reported as SKIPPED because the v1 probe vocabulary has no PARTIAL"
+  ],
+  "checks": [
+    {
+      "id": "capture_adequate",
+      "status": "PASS",
+      "evidence": {
+        "sourceFps": 38.41,
+        "analysisFps": 60,
+        "windowFrames": 15
+      }
+    },
+    {
+      "id": "single_motion",
+      "status": "PASS",
+      "evidence": {
+        "longestGapMs": 83.33333333333333
+      }
+    },
+    {
+      "id": "still_runs",
+      "status": "FAIL",
+      "evidence": {
+        "runs": [
+          {
+            "startFrame": 27,
+            "endFrame": 29,
+            "startMs": 450,
+            "endMs": 483.3333333333333,
+            "lengthMs": 50,
+            "class": "stutter",
+            "partially_excused": false
+          },
+          {
+            "startFrame": 31,
+            "endFrame": 34,
+            "startMs": 516.6666666666666,
+            "endMs": 566.6666666666666,
+            "lengthMs": 66.66666666666667,
+            "class": "stutter",
+            "partially_excused": false,
+            "at_reversal": true
+          }
+        ],
+        "excused": [],
+        "isolatedStillFrames": 0,
+        "holdsDependent": false
+      }
+    },
+    {
+      "id": "hold_observed",
+      "status": "NOT_APPLICABLE",
+      "evidence": {}
+    },
+    {
+      "id": "hold_position",
+      "status": "NOT_APPLICABLE",
+      "evidence": {}
+    },
+    {
+      "id": "holds_budget",
+      "status": "NOT_APPLICABLE",
+      "evidence": {}
+    },
+    {
+      "id": "interrupt_jump",
+      "status": "SKIPPED",
+      "evidence": {
+        "reason": "fewer than 4 active frames before the reversal",
+        "reversalFrame": 29,
+        "searchRange": [
+          23,
+          35
+        ]
+      }
+    },
+    {
+      "id": "duration",
+      "status": "SKIPPED",
+      "evidence": {
+        "reason": "no --expect-ms"
+      }
+    },
+    {
+      "id": "artifact_integrity",
+      "status": "NOT_APPLICABLE",
+      "evidence": {
+        "reason": "no --sheet"
+      }
+    }
+  ],
+  "evidence": {
+    "video": {
+      "sourceFps": 38.41,
+      "variableFrameRate": true,
+      "durationMs": 599,
+      "width": 1084,
+      "height": 2412
+    },
+    "analysis": {
+      "fps": 60,
+      "scaleWidth": 320,
+      "pixelThreshold": 8,
+      "noise": 0,
+      "peak": 0.40072858146067414,
+      "motionThreshold": 0.06010928721910112,
+      "stillThreshold": 0.012021857443820224
+    },
+    "window": {
+      "startMs": 350,
+      "endMs": 583.3333333333334,
+      "windowMs": 233.33333333333337,
+      "settleMs": 150
+    },
+    "frames": [
+      {
+        "i": 21,
+        "tMs": 350,
+        "activity": 0.13271155196629214,
+        "meanAbsDiff": 2.655078125,
+        "class": "active"
+      },
+      {
+        "i": 22,
+        "tMs": 366.6666666666667,
+        "activity": 0.205297577247191,
+        "meanAbsDiff": 3.0443732443820224,
+        "class": "active"
+      },
+      {
+        "i": 23,
+        "tMs": 383.3333333333333,
+        "activity": 0.4101738061797753,
+        "meanAbsDiff": 7.529279318820224,
+        "class": "active"
+      },
+      {
+        "i": 24,
+        "tMs": 400,
+        "activity": 0.40072858146067414,
+        "meanAbsDiff": 8.936881144662921,
+        "class": "active"
+      },
+      {
+        "i": 25,
+        "tMs": 416.6666666666667,
+        "activity": 0.268530547752809,
+        "meanAbsDiff": 6.352615870786517,
+        "class": "active"
+      },
+      {
+        "i": 26,
+        "tMs": 433.3333333333333,
+        "activity": 0.2867363061797753,
+        "meanAbsDiff": 6.519917485955056,
+        "class": "active"
+      },
+      {
+        "i": 27,
+        "tMs": 450,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "stutter"
+      },
+      {
+        "i": 28,
+        "tMs": 466.6666666666667,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "stutter"
+      },
+      {
+        "i": 29,
+        "tMs": 483.3333333333333,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "stutter"
+      },
+      {
+        "i": 30,
+        "tMs": 500,
+        "activity": 0.075390625,
+        "meanAbsDiff": 2.1100201896067414,
+        "class": "active"
+      },
+      {
+        "i": 31,
+        "tMs": 516.6666666666666,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "stutter"
+      },
+      {
+        "i": 32,
+        "tMs": 533.3333333333334,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "stutter"
+      },
+      {
+        "i": 33,
+        "tMs": 550,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "stutter"
+      },
+      {
+        "i": 34,
+        "tMs": 566.6666666666666,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "stutter"
+      },
+      {
+        "i": 35,
+        "tMs": 583.3333333333334,
+        "activity": 0.07578563904494381,
+        "meanAbsDiff": 2.045729459269663,
+        "class": "active"
+      }
+    ],
+    "holds": [],
+    "files": {},
+    "parameters": {
+      "fps": 60,
+      "motionThreshold": 0.15,
+      "stillFactor": 0.2,
+      "minStillMs": 50,
+      "freezeMs": 100,
+      "jumpFactor": 3,
+      "jumpPartial": 2,
+      "maxGapMs": 600,
+      "pixelThreshold": 8,
+      "scaleWidth": 320,
+      "padMs": 250,
+      "minWindowFrames": 8,
+      "holdCoverage": 0.8,
+      "maxHoldShare": 0.5,
+      "holdTolFrames": 1
+    }
+  },
+  "summary": {
+    "pass": 2,
+    "partial": 0,
+    "fail": 1,
+    "skipped": 2,
+    "notApplicable": 4,
+    "freezeOrStutter": true
+  }
+}

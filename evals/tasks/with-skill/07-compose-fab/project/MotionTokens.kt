@@ -1,9 +1,5 @@
-// Kinetia motion tokens (Jetpack Compose). Copy into the user's project.
-// Values match assets/motion-tokens.css and motion-tokens.ts. tools/check_repo.mjs compares them.
-// Compose spring(dampingRatio, stiffness) has no mass. SpringSimulation uses
-// naturalFrequency = sqrt(stiffness) and damping coefficient = 2 * naturalFrequency * dampingRatio,
-// so mass is implicitly 1. Pass dampingRatio = zeta (the ratio column in references/tokens.md)
-// and the stiffness column. Do not adopt Spring.StiffnessMedium (1500).
+// Kinetia motion tokens (Jetpack Compose).
+// Compose spring(dampingRatio, stiffness) has no mass. Pass dampingRatio = zeta and the stiffness column.
 
 package kinetia.motion
 
@@ -17,8 +13,8 @@ object MotionDurations {
 }
 
 object MotionEase {
-    val out = doubleArrayOf(0.23, 1, 0.32, 1)
-    val inOut = doubleArrayOf(0.77, 0, 0.175, 1)
+    val out = doubleArrayOf(0.23, 1.0, 0.32, 1.0)
+    val inOut = doubleArrayOf(0.77, 0.0, 0.175, 1.0)
 }
 
 data class MotionSpring(val damping: Int, val stiffness: Int, val mass: Int)

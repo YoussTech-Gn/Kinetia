@@ -2,7 +2,7 @@
 
 Single place that says where the build is. Update it at the end of every plan day (see [AGENTS.md](../AGENTS.md)). Days and checks come from [PLAN.md](PLAN.md) section 8.
 
-Last updated: 2026-12-09 (Day 22, local branch `kinetia-2.0`) · Version in SKILL.md: 2.0.0 · Branch: `kinetia-2.0` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
+Last updated: 2026-12-09 (Day 23, local branch `kinetia-2.0`) · Version in SKILL.md: 2.0.0 · Branch: `kinetia-2.0` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
 
 ## Day 5 review · 2026-12-04
 
@@ -16,7 +16,27 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 ## Next step
 
-Day 22 re-ran the baseline in an isolated directory (D-26). With Kinetia won 1 of 5 new tasks (08 only), not 4 of 5. The phone serial `SERIAL_REDACTED` was not on `adb devices`, so the Daftar sheet recording, reduced-motion execution and RTL execution stay NOT_TESTED. Dropdown Q2, sheet Q2, Android for task 05, and GitHub CI for this branch stay NOT_TESTED. No push, tag or release. No D-25. Scores: [evals/results/day22/scores.md](../evals/results/day22/scores.md).
+Day 23 pasted the Specify template into `SKILL.md` and re-ran with-skill for tasks 06–10 only. With Kinetia won 3 of 5 (06, 08, 10), not 4 of 5. The trigger re-run wrote no result: the agent exited with a weekly limit. The phone was on `adb devices`. The home operation sheet was recorded and the analyzer reported still frames 27–29 and 31–34. Reduced-motion execution, RTL execution, the quantity bottom sheet, dropdown Q2, sheet Q2, Android for task 05, and GitHub CI stay NOT_TESTED. No push, tag or release. No D-25. Scores: [evals/results/day23/scores.md](../evals/results/day23/scores.md).
+
+## Day 23: specify template and with-skill re-score (2026-12-09)
+
+Block S5 replaced the Specify template in `skills/kinetia/SKILL.md` and appended the Intent sentence. `node tools/check_repo.mjs` printed `ok: 54 markdown files, version 2.0.0` and `note: SKILL.md body 1095 words, description 698 chars`. `references/spec-record.md` was not edited. Its first template still has `Medium`, and its `Frequency`, `Expect`, `Evidence` and `Verified` lines are not the pasted block.
+
+D-26. With-skill only, tasks 06–10, model `sonnet`. Baseline was not re-run. 41 turns, 0.939 USD. `leak` is `[]`. Scores: [evals/results/day23/scores.md](../evals/results/day23/scores.md).
+
+| Task | Baseline | With Kinetia | Higher |
+|---|---|---|---|
+| 06 | 3/6 | 5/6 | with Kinetia |
+| 07 | 3/7 | 3/7 | tie |
+| 08 | 4/10 | 6/10 | with Kinetia |
+| 09 | 6/9 | 5/9 | baseline |
+| 10 | 4/9 | 6/9 | with Kinetia |
+
+With Kinetia won 3 of 5, not 4.
+
+Trigger re-run (`--split all --runs 3 --label day23`, then retries at concurrency 2 and 1): no `triggers-day23.json`. The agent stdout was `You've hit your weekly limit · resets Dec 10, 4pm (Atlantic/Reykjavik)`. Description is still 698 characters. Round3 numbers were not reused as this result.
+
+Daftar: serial `SERIAL_REDACTED` was on `adb devices`. `record_android.sh` recorded the home operation sheet. Analyzer stdout: `POSSIBLE FREEZE OR STUTTER: still frames 27-29 (450-483 ms); POSSIBLE FREEZE OR STUTTER: still frames 31-34 (517-567 ms)`. The file duration was 0.599 s. Reduced-motion execution and RTL execution were not run. The quantity bottom sheet was not this clip. [evals/results/day23/daftar-sheet.md](../evals/results/day23/daftar-sheet.md). No push, tag or release. No D-25.
 ## Day 22: isolated baseline and hidden rubrics (2026-12-09)
 
 D-26. Each run used its own directory under `<EVAL_ISOLATED_DIR>\`. Baseline trees had no `.claude` and no `SKILL.md`. `leak` is `[]` in every new `run.json`. The walk-up listing is in [evals/results/day22/visible-baseline.txt](../evals/results/day22/visible-baseline.txt) and [visible-with-skill.txt](../evals/results/day22/visible-with-skill.txt). Home skills are not on that path, and `kinetia` is not among them. No baseline answer says it found a Kinetia skill.
