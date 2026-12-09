@@ -78,6 +78,112 @@ const checkReduced = enabled => (root, result) => {
 checkReduced.ruleName = reducedName;
 checkReduced.messages = reducedMessage;
 
+// Slop warnings (K57). Severity stays warning until the thresholds are measured beyond the fixture.
+const pulseName = "kinetia/infinite-pulse";
+const pulseMessage = stylelint.utils.ruleMessages(pulseName, {
+  rejected: "Infinite scale or opacity animation reads as a pulse",
+});
+const hoverName = "kinetia/hover-scale";
+const hoverMessage = stylelint.utils.ruleMessages(hoverName, {
+  rejected: (n) => `${n} :hover rules scale the element; that is hover-scale spam`,
+});
+const bounceName = "kinetia/bouncy-utility";
+const bounceMessage = stylelint.utils.ruleMessages(bounceName, {
+  rejected: "Overshooting easing on a utility control; add /* kinetia-allowed: overshoot */ only when Allowed names it",
+});
+const keyframePulses = new Set();
+const collectPulses = root => {
+  keyframePulses.clear();
+  root.walkAtRules(/keyframes$/i, at => {
+    let hit = false;
+    at.walkDecls(/^(?:opacity|scale|transform)$/i, decl => {
+      if (/^opacity$/i.test(decl.prop) || /^scale$/i.test(decl.prop) || /scale\s*\(/i.test(decl.value)) hit = true;
+    });
+    if (hit) keyframePulses.add(at.params.trim().replace(/^["']|["']$/g, ""));
+  });
+};
+const animationBits = value => {
+  let name = "";
+  let infinite = false;
+  for (const raw of value.split(",")) {
+    const parts = raw.trim().split(/\s+/);
+    if (parts.some(p => /^infinite$/i.test(p))) infinite = true;
+    const ident = parts.find(p => /^[A-Za-z_][\w-]*$/.test(p) && !/^(?:infinite|alternate|alternate-reverse|forwards|backwards|both|none|paused|running|linear|ease|ease-in|ease-out|ease-in-out|normal|reverse|step-start|step-end)$/i.test(p));
+    if (ident) name = ident;
+  }
+  return { name, infinite };
+};
+const allowedOvershoot = rule => rule.nodes?.some(n => n.type === "comment" && /kinetia-allowed:\s*overshoot/.test(n.text));
+const overshoots = value => {
+  for (const m of value.matchAll(/cubic-bezier\(\s*([-+.\d]+)\s*,\s*([-+.\d]+)\s*,\s*([-+.\d]+)\s*,\s*([-+.\d]+)\s*\)/gi)) {
+    const y1 = Number(m[2]);
+    const y2 = Number(m[4]);
+    if (y1 < 0 || y1 > 1 || y2 < 0 || y2 > 1) return true;
+  }
+  for (const m of value.matchAll(/linear\(\s*([^)]*)\)/gi)) {
+    for (const part of m[1].split(",")) {
+      const t = part.trim();
+      const num = t.match(/^([-+]?\d*\.?\d+)/);
+      if (!num) continue;
+      const rest = t.slice(num[0].length).trim();
+      if (rest.startsWith("%") || /^(?:m?s)\b/i.test(rest)) continue;
+      const v = Number(num[1]);
+      if (v < 0 || v > 1) return true;
+    }
+  }
+  return false;
+};
+const checkPulse = enabled => (root, result) => {
+  if (!stylelint.utils.validateOptions(result, pulseName, { actual: enabled, possible: [true] })) return;
+  collectPulses(root);
+  root.walkRules(rule => {
+    let name = "";
+    let infinite = false;
+    rule.walkDecls(/^(?:animation|animation-name|animation-iteration-count)$/i, decl => {
+      if (decl.parent !== rule) return;
+      const prop = decl.prop.toLowerCase();
+      if (prop === "animation-name") name = decl.value.split(",")[0].trim();
+      if (prop === "animation-iteration-count" && /infinite/i.test(decl.value)) infinite = true;
+      if (prop === "animation") {
+        const bits = animationBits(decl.value);
+        if (bits.name) name = bits.name;
+        if (bits.infinite) infinite = true;
+      }
+    });
+    if (infinite && keyframePulses.has(name)) {
+      stylelint.utils.report({ ruleName: pulseName, result, node: rule, message: pulseMessage.rejected });
+    }
+  });
+};
+checkPulse.ruleName = pulseName;
+checkPulse.messages = pulseMessage;
+const checkHover = enabled => (root, result) => {
+  if (!stylelint.utils.validateOptions(result, hoverName, { actual: enabled, possible: [true] })) return;
+  const hits = [];
+  root.walkRules(rule => {
+    if (!/:hover\b/i.test(rule.selector)) return;
+    const scaled = rule.nodes?.some(n => n.type === "decl" && /^(?:transform|scale)$/i.test(n.prop)
+      && (/scale\s*\(/i.test(n.value) || (/^scale$/i.test(n.prop) && !/^(?:1|100%|none)$/i.test(n.value.trim()))));
+    if (scaled) hits.push(rule);
+  });
+  if (hits.length < 3) return;
+  for (const rule of hits) {
+    stylelint.utils.report({ ruleName: hoverName, result, node: rule, message: hoverMessage.rejected(hits.length) });
+  }
+};
+checkHover.ruleName = hoverName;
+checkHover.messages = hoverMessage;
+const checkBounce = enabled => (root, result) => {
+  if (!stylelint.utils.validateOptions(result, bounceName, { actual: enabled, possible: [true] })) return;
+  root.walkDecls(/^(?:transition|transition-timing-function|animation|animation-timing-function)$/i, decl => {
+    if (!overshoots(decl.value)) return;
+    if (decl.parent?.type === "rule" && allowedOvershoot(decl.parent)) return;
+    stylelint.utils.report({ ruleName: bounceName, result, node: decl, message: bounceMessage.rejected });
+  });
+};
+checkBounce.ruleName = bounceName;
+checkBounce.messages = bounceMessage;
+
 export default {
   plugins: [
     resolve("stylelint-high-performance-animation"),
@@ -85,6 +191,9 @@ export default {
     resolve("@double-great/stylelint-a11y"),
     stylelint.createPlugin(ruleName, checkOrder),
     stylelint.createPlugin(reducedName, checkReduced),
+    stylelint.createPlugin(pulseName, checkPulse),
+    stylelint.createPlugin(hoverName, checkHover),
+    stylelint.createPlugin(bounceName, checkBounce),
   ],
   rules: {
     "declaration-property-value-disallowed-list": {
@@ -95,5 +204,8 @@ export default {
     "plugin/no-low-performance-animation-properties": [true, { ignore: "paint-properties" }],
     "logical-css/require-logical-properties": true,
     [reducedName]: true,
+    [pulseName]: [true, { severity: "warning" }],
+    [hoverName]: [true, { severity: "warning" }],
+    [bounceName]: [true, { severity: "warning" }],
   },
 };

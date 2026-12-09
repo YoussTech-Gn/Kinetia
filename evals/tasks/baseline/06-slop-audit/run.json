@@ -1,0 +1,13 @@
+{
+  "task": "06-slop-audit",
+  "mode": "baseline",
+  "model": "sonnet",
+  "started": "2026-12-09T04:55:03.015Z",
+  "finished": "2026-12-09T04:55:40.482Z",
+  "exit": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "cost_usd": 0.1390478,
+  "stderr": "",
+  "prompt": "Audit the motion in `project/` in audit mode. Do not edit any file. Report findings by severity with file and line, list tells, and do not claim VERIFIED. The save confirmation (opacity only, class `confirm`) is legitimate motion: do not flag it. Explain anything you could not check."
+}

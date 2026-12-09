@@ -16,7 +16,7 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 ## Next step
 
-Kinetia 2.0 phase 1 (taste, slop audit, intent landing) on local branch `kinetia-2.0`. Phase 0 is recorded below. No push, tag or release.
+Kinetia 2.0 phase 2 (Compose, Flutter, asset handoff) on local branch `kinetia-2.0`. Phase 1 is recorded below. No push, tag or release.
 
 [v1.0.0](https://github.com/YoussTech-Gn/Kinetia/releases/tag/v1.0.0) was released on 2026-12-04. CI passed on `3e90cb2` and the GitHub CLI install resolved to the release tag. The repository description and all nine topics match [SHARING.md](SHARING.md). The 1280 × 640 [social preview](media/social-preview.png) is ready to upload.
 
@@ -33,6 +33,17 @@ Governance, credits and the research log. Local branch `kinetia-2.0`. Version wa
 - **Word budget:** `node tools/check_repo.mjs` printed `ok: 32 markdown files, version 1.0.0` and `note: SKILL.md body 1114 words, description 626 chars`. The phase target was at most 1,040 words. The body is 1,114. No further sentences were cut. `node --test tools/regression.test.mjs` passed 5 tests, including the negative credit-name test. `git diff --check` is recorded with the commit.
 
 Open research items 1, 2, 4 and 9 are written in [RESEARCH_LOG.md](RESEARCH_LOG.md). Items 3, 5, 6, 7, 8 and 10 from the brief remain open.
+
+## Kinetia 2.0 phase 1 (2026-12-09)
+
+Taste, slop audit and the Intent landing. Version was not bumped.
+
+- New references: `taste.md`, `slop-audit.md`, `gaps.md`. `intent.md` is landing block I, pasted verbatim. `diagnose.md` gained seven slop rows.
+- Stylelint warnings: `kinetia/infinite-pulse`, `kinetia/hover-scale`, `kinetia/bouncy-utility`. The other four categories are `tools/slop_check.mjs` (the brief asked for three stylelint rules and also for all seven categories to be flagged). `node tools/run_fixture_checks.mjs --lint` printed `PASS slop-motion.html flagged 7 categories; good-motion.html has 0 slop warnings`. `node --test tools/regression.test.mjs` passed 6 tests.
+- Spec Record: only `Intent`, `Allowed` and `Profile` were inserted. The existing lines were kept (`From → To`, frequency without `keyboard`, the old `Verified` line). Block R1 would have renamed those lines.
+- Block S1 was pasted after Discover. `node tools/check_repo.mjs` printed `ok: 37 markdown files, version 1.0.0` and `note: SKILL.md body 1174 words, description 626 chars`. The phase target was at most 1,100 words. The body is 1,174. No sentences were cut.
+- Triggers, description unchanged, label `phase1`, model `sonnet`, 3 runs: train 1, validation 1, sibling leaks none. 25/25 prompts passed, each 3/3. Evidence: [evals/results/triggers-phase1.json](../evals/results/triggers-phase1.json).
+- Task 06 ran both modes on 2026-12-09 (`--only 06-slop-audit`, model `sonnet`). Baseline 4 turns, 0.139 USD. With Kinetia 8 turns, 0.172 USD. Both left `project/` unchanged. Scored on the audit rubric in the task file: both 5/5 (A1–A5 yes). With Kinetia did not beat the baseline. Evidence: `evals/tasks/baseline/06-slop-audit/` and `evals/tasks/with-skill/06-slop-audit/`.
 
 ## Day 12: proof and release prep (2026-12-04)
 

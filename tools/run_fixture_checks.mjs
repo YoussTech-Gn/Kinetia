@@ -98,3 +98,20 @@ for (const css of ["transition: transform 1s; transform: translateX(calc(8px * v
   assert.ok(!diagnostics.some(w => w.rule === "kinetia/reduced-motion"), "False positive for " + css);
 }
 console.log("PASS rule controls for shorthand, longhand, layout, direction, reduced motion and timeline order");
+
+const { checkCss } = await import("./slop_check.mjs");
+const slop = stylesheet("slop-motion.html");
+const slopWarnings = await lint(slop, "slop");
+for (const rule of ["kinetia/infinite-pulse", "kinetia/hover-scale", "kinetia/bouncy-utility"]) {
+  assert.ok(slopWarnings.some(w => w.rule === rule && w.severity === "warning"), "missing slop warning " + rule);
+}
+assert.ok(!slopWarnings.some(w => w.severity === "error"), "slop-motion.html raised an error: " + slopWarnings.filter(w => w.severity === "error").map(w => w.text).join("; "));
+const slopChecks = checkCss(slop);
+for (const id of ["blur-everywhere", "stagger-spam", "uniform-fade-in", "motion-on-mount"]) {
+  assert.equal(slopChecks.find(c => c.id === id)?.status, "FAIL", id + " should fail on slop-motion.html");
+}
+for (const check of checkCss(good)) assert.equal(check.status, "PASS", "good-motion.html slop " + check.id);
+assert.equal((await lint(".a:hover { transform: scale(1.02); }", "one hover")).filter(w => w.rule === "kinetia/hover-scale").length, 0);
+const allowed = await lint(".save { /* kinetia-allowed: overshoot */ transition: transform 200ms cubic-bezier(.34, 1.56, .64, 1); }", "allowed");
+assert.equal(allowed.filter(w => w.rule === "kinetia/bouncy-utility").length, 0, "allow comment should silence overshoot");
+console.log("PASS slop-motion.html flagged 7 categories; good-motion.html has 0 slop warnings");

@@ -10,6 +10,9 @@ Versions follow [Semantic Versioning](https://semver.org/): a change to the skil
 ### Changed
 - The Implement need table moved from `SKILL.md` into `references/web.md` and `references/mobile.md`. Version stays 1.0.0. After that move the skill body is 1,114 words, above the 1,040 phase target and under the 1,200 repository limit.
 
+### Added
+- Day 14 (Kinetia 2.0 phase 1): taste, slop audit and motion-gap references; warning-level slop lint plus `tools/slop_check.mjs`; fixture `slop-motion.html`; task 06. Intent landing (block I, S1, and the three new Spec Record lines). Body is 1,174 words, above the 1,100 phase target. Trigger label `phase1`: validation 1, no sibling activation. Task 06: baseline 5/5 and with Kinetia 5/5 on the audit rubric.
+
 ## 1.0.0
 
 First release, 2026-12-04. Includes the work of plan days 4 to 12.

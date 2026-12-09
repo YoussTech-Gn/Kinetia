@@ -4,6 +4,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
 function fixture(t) {
   const cwd = mkdtempSync(join(tmpdir(), "kinetia review "));
@@ -86,6 +87,13 @@ test("repository check rejects a credit name missing from CREDITS.md", t => {
   const { read, write, run } = fixture(t);
   write("CREDITS.md", read("CREDITS.md").replaceAll("Kyle Zantos", "REDACTED"));
   run(["tools/check_repo.mjs"], 1, /missing credit name: Kyle Zantos/);
+});
+
+test("lint flags every slop category and leaves the good page clean", () => {
+  const root = fileURLToPath(new URL("..", import.meta.url));
+  const r = spawnSync(process.execPath, ["tools/run_fixture_checks.mjs", "--lint"], { cwd: root, encoding: "utf8" });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /PASS slop-motion.html flagged 7 categories/);
 });
 
 test("repository check rejects invalid dates and partial version matches", t => {

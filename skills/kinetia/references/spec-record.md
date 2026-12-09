@@ -4,6 +4,9 @@ Fill one record for each motion before implementation, show it with the code, an
 
 ```text
 Motion: <name>            Decision: animate | still | reduce
+Intent: <one sentence: what moves, why, how it feels>
+Allowed: <deliberate devices the Intent permits | none>
+Profile: restraint | polish | play        (from Provenia C2 if installed; else assumed)
 Trigger: <action>  Frequency: <rare | often | constant>
 From → To: <first state> → <last state>   Pivot: <origin>
 Timing: <token> + <ease token | spring preset>

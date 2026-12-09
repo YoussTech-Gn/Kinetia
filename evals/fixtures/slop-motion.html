@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slop motion | Kinetia</title>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    /* pulsing */
+    @keyframes pulse { from { opacity: 1; } to { opacity: .4; } }
+    .status { animation: pulse 1.2s ease-in-out infinite; }
+
+    /* blur everywhere */
+    .hero { filter: blur(8px); }
+    .card { filter: blur(6px); }
+    .note { filter: blur(4px); }
+
+    /* hover-scale */
+    .card-a:hover { transform: scale(1.04); }
+    .card-b:hover { transform: scale(1.06); }
+    .card-c:hover { transform: scale(1.05); }
+
+    /* stagger spam */
+    .list-a li:nth-child(1) { animation-delay: 0ms; }
+    .list-a li:nth-child(2) { animation-delay: 40ms; }
+    .list-b li:nth-child(1) { animation-delay: 0ms; }
+    .list-b li:nth-child(2) { animation-delay: 40ms; }
+
+    /* bouncy spring on utility */
+    .save { transition: transform 200ms cubic-bezier(.34, 1.56, .64, 1); }
+
+    /* uniform fade-in */
+    @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+    .block-a { animation: fadein 300ms both; }
+    .block-b { animation: fadein 300ms both; }
+    .block-c { animation: fadein 300ms both; }
+    .block-d { animation: fadein 300ms both; }
+
+    /* motion on mount for static text */
+    h1 { animation: fadein 400ms both; }
+  }
+</style>
+<body>
+  <h1>Welcome back</h1>
+  <p class="status">Syncing</p>
+  <section class="hero">Hero</section>
+  <section class="card">Card</section>
+  <section class="note">Note</section>
+  <a class="card-a" href="#a">One</a>
+  <a class="card-b" href="#b">Two</a>
+  <a class="card-c" href="#c">Three</a>
+  <ul class="list-a"><li>A</li><li>B</li></ul>
+  <ul class="list-b"><li>C</li><li>D</li></ul>
+  <button class="save" type="button">Save</button>
+  <section class="block-a">Block</section>
+  <section class="block-b">Block</section>
+  <section class="block-c">Block</section>
+  <section class="block-d">Block</section>
+</body>

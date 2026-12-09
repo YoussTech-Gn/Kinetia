@@ -26,6 +26,8 @@ Then open only the references the task needs: [tokens.md](references/tokens.md) 
 
 When you review an existing app, first do the **fit** step and the **inventory** of [interaction.md](references/interaction.md): what the product is for, whether its layout lets the interactions work, and every element that reacts to touch on each screen. Design problems go to Provenia and usability problems to Lumeni when they are installed (they are the same family); otherwise report them with a proposed fix. Do not restyle the app on your own.
 
+**Mode:** `build` (default) or `audit` (read-only: report findings by severity, edit nothing). **Intent (step 2):** before deciding, write one sentence: what moves, why, how it should feel. Add `Allowed:` (deliberate devices such as overshoot or stagger, or `none`). If the sentence could be written from the product category alone, it is a default, not an intent: rewrite it. Details: `references/intent.md`.
+
 ## 2. Decide
 
 Answer three questions for each candidate motion:

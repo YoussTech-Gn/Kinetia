@@ -9,6 +9,7 @@ Each task folder holds `TASK.md` (the exact prompt given to the agent) and `proj
 | 3 | [03-toasts](03-toasts/TASK.md) | HTML + JS | A batch of 12 must stay inside the stagger budget |
 | 4 | [04-save-button](04-save-button/TASK.md) | HTML + JS | Double press and failed save |
 | 5 | [05-bottom-sheet](05-bottom-sheet/TASK.md) | Expo + Reanimated 4 + Gesture Handler | Drag, release with velocity, grab again mid-animation |
+| 6 | [06-slop-audit](06-slop-audit/TASK.md) | HTML + CSS | Audit only: seven seeded slop categories, one legitimate fade, no edits |
 
 ## Scoring rubric (same for every task)
 
