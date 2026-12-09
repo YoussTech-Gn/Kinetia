@@ -1,20 +1,39 @@
 # 01-dropdown (with-skill) final answer
 
-I added the open and close motion in `project/src/index.css` and `project/src/Dropdown.tsx`, using CSS transitions and Tailwind only (no new libraries). I haven't run any of it: the stylelint check needed approval this session couldn't get, and `project/` has no `node_modules`, so I couldn't build it or run the browser test for interruption, RTL and reduced motion.
+The dropdown now animates open and closed, but I haven't run it. The build command needed approval that this session couldn't give. I only read the code, and I haven't measured anything in a browser.
 
-**How it works**
-- **Always in the page:** previously the menu was removed as soon as it closed, so it couldn't animate out. Now it stays in the page with `data-state="open|closed"`. When closed it is invisible (`opacity: 0`, `visibility: hidden`), can't be clicked, and `inert` / `aria-hidden` keep it away from keyboard and screen readers.
-- **Grows from the button:** the menu scales from 95% to 100%, fades in, and moves 4px away from the button. The point it grows from is the edge touching the button:
-  - opening downward: the top inline-start corner;
-  - flipped upward: the bottom inline-start corner, and the 4px movement reverses.
-- **Arabic:** the menu is aligned with `start-0`, so in RTL that corner switches to the right. I used `:dir(rtl)`, which follows the nearest `dir` attribute, so an LTR section inside an Arabic page also gets the right corner. Nothing moves sideways, so there's nothing else to mirror.
-- **Flip direction is measured on click, before opening:** the old code measured after the menu appeared. The direction is now known on the first frame, and it is kept while closing, so the menu shrinks back to the same edge it came from.
-- **Timing:**
-  - Opening takes 240 ms with an ease-out curve.
-  - Closing takes 150 ms, and the menu stays visible until it has finished.
-  - If you click again halfway through, the animation reverses from where it is instead of jumping.
+**What I changed**
+- **`src/Dropdown.tsx`:** the menu was only rendered while open, so it had nothing to animate on the way out. It now stays in the page and gets `data-open` and `data-placement` attributes. The placement logic is untouched.
+- **`src/index.css`:** I added a `.dropdown-menu` class and a small set of motion tokens. The tokens are the Kinetia timing and easing values. I added them here because the project had none.
 
-  I added a set of standard motion tokens (`--motion-*` variables) to `index.css` and used those instead of hard-coded numbers.
-- **Reduced motion:** with `prefers-reduced-motion`, `--motion-travel` becomes 0, so there's no scale or movement and only the fade is left. A closed menu stays hidden in that mode too.
+**Why it looks like it grows out of the button**
+- **Scale and fade, no slide:** the menu scales up from 94% while it fades in. A slide would make it look like it comes from somewhere else.
+- **Pivot on the button's edge:** the animation pivots on the menu edge that faces the button. That edge is the top when it opens downward and the bottom when it flips upward.
+- **Mirrored sideways pivot:** the sideways pivot is the inline-start corner. It sits on the left in English and on the right with `dir="rtl"`, matching the menu's `start-0` anchor. There's no horizontal travel, so nothing else needs mirroring.
 
-To check it, run `npm install && npm run dev` in `project/`. Then open both buttons (the bottom one flips upward), click twice quickly, and repeat with `dir="rtl"` on `<html>` and with reduced motion turned on.
+**Timing**
+- Opening takes 240 ms and closing takes 150 ms, both on the ease-out curve. Closing is faster because it follows a decision the user has already made.
+- I used separate properties in the transitions, never `transition: all`.
+
+**Interrupting and hiding**
+- It is a transition rather than a keyframe animation, so clicking again mid-way reverses it from wherever it is.
+- When closed, the menu is `opacity: 0` and `visibility: hidden`, not just scaled down. Hidden items also drop out of tab order and screen readers. The `visibility` change waits for the fade to finish when closing and happens immediately when opening.
+
+**Reduced motion**
+With reduced motion on, the scale is removed and only the 150 ms fade remains, so the menu still appears and disappears.
+
+**Motion spec**
+```text
+Motion: dropdown open/close   Decision: animate
+Trigger: button click   Frequency: often
+From → To: scale .94 + opacity 0 → scale 1 + opacity 1   Pivot: inline-start corner on the button-facing edge (top or bottom)
+Timing: open 240ms ease-out, close 150ms
+Interrupt: reverses from current state (transition, not keyframes)
+Reduced: fade only (travel 0)   Direction: pivot mirrors in RTL via --motion-dir; no horizontal travel
+Verified: lint=NOT_TESTED probe=NOT_TESTED rtl=NOT_TESTED reduced=NOT_TESTED  (PARTIAL: read only)
+```
+
+**Still to check**
+- Run `npm i && npm run build`.
+- In a browser, open both demo dropdowns. The lower one should flip upward.
+- Do the same with `dir="rtl"` on `<html>`, and with reduced motion on.

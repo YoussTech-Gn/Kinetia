@@ -1,0 +1,13 @@
+{
+  "task": "07-compose-fab",
+  "mode": "baseline",
+  "model": "sonnet",
+  "started": "2026-12-09T07:04:29.407Z",
+  "finished": "2026-12-09T07:05:15.467Z",
+  "exit": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "cost_usd": 0.1667113,
+  "stderr": "",
+  "prompt": "In `project/Fab.kt`, the floating button fades out but still takes taps. Remove it after the exit, and say why an alpha change is the wrong tool. Also: the settings row in the same file must not animate. Write a Spec Record for each decision, including reduced motion."
+}

@@ -1,119 +1,60 @@
-/* Kinetia motion tokens (copied from the skill template; do not invent new numbers). */
-:root {
-  --motion-duration-press: 90ms;
-  --motion-duration-fast: 150ms;
-  --motion-duration-base: 240ms;
-  --motion-duration-slow: 380ms;
-  --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --motion-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --motion-travel: 1;
-  --motion-dir: 1;
-}
-[dir="rtl"] { --motion-dir: -1; }
-[dir="ltr"] { --motion-dir: 1; }
-@media (prefers-reduced-motion: reduce) {
-  :root { --motion-travel: 0; }
-}
-
 body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; }
 form { display: grid; gap: 12px; max-inline-size: 320px; }
 
-/* ---------- Save button ---------- */
 #save {
-  --save-bg: #2563eb;
-  display: inline-flex;
+  display: grid;            /* all labels share one cell, so the width never changes between states */
+  justify-items: center;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  justify-self: start;
   padding: 10px 16px;
   border: 0;
   border-radius: 8px;
-  background: var(--save-bg);
+  background: #2563eb;
   color: #fff;
   font: inherit;
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation; /* no double-tap zoom on a button users double-click */
-  transition:
-    background-color var(--motion-duration-fast) linear,
-    transform var(--motion-duration-base) var(--motion-ease-out);
 }
-#save:hover { --save-bg: #1d4ed8; }
+#save > * { grid-area: 1 / 1; opacity: 0; }
+#save[data-state="idle"] .label-idle,
+#save[data-state="saving"] .label-saving,
+#save[data-state="saved"] .label-saved,
+#save[data-state="failed"] .label-failed { opacity: 1; }
+
+#save[data-state="saved"] { background: #15803d; }
+#save[data-state="failed"] { background: #b91c1c; }
+#save[data-state="saving"] { cursor: progress; }
+
+/* Spinner: a ring with one open edge. */
+.label-saving { display: inline-flex; align-items: center; gap: 8px; }
+.spinner {
+  inline-size: 1em; block-size: 1em; box-sizing: border-box;
+  border: 2px solid currentColor; border-block-start-color: transparent;
+  border-radius: 50%;
+}
+
 #save:focus-visible { outline: 2px solid #1e3a8a; outline-offset: 2px; }
 
-/* Pressed: quick press-in, slower release so it settles. */
-#save:active:not([aria-disabled="true"]) {
-  --save-bg: #1e40af;
-  transform: scale(calc(1 - 0.03 * var(--motion-travel)));
-  transition-duration: var(--motion-duration-fast), var(--motion-duration-press);
-}
-
-#save[data-state="saving"] { --save-bg: #3b82f6; cursor: progress; }
-#save[data-state="saved"]  { --save-bg: #15803d; }
-#save[data-state="failed"] { --save-bg: #b91c1c; }
-
-/* Labels share one grid cell, so the button keeps the width of its longest
-   label and never jumps between states. Only the active one is visible. */
-.save-labels { display: grid; }
-.label {
-  grid-area: 1 / 1;
-  text-align: center;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity var(--motion-duration-fast) linear,
-    visibility 0s linear var(--motion-duration-fast);
-}
-#save[data-state="idle"]   .label[data-for="idle"],
-#save[data-state="saving"] .label[data-for="saving"],
-#save[data-state="saved"]  .label[data-for="saved"],
-#save[data-state="failed"] .label[data-for="failed"] {
-  opacity: 1;
-  visibility: visible;
-  transition-delay: 0s;
-}
-
-/* Icon slot: collapses to zero width when idle, opens for the other states. */
-.save-icon {
-  display: grid;
-  inline-size: 0;
-  margin-inline-end: -8px; /* cancels the flex gap while collapsed */
-  transition:
-    inline-size var(--motion-duration-base) var(--motion-ease-out),
-    margin var(--motion-duration-base) var(--motion-ease-out);
-}
-#save:not([data-state="idle"]) .save-icon { inline-size: 16px; margin-inline-end: 0; }
-
-.icon {
-  grid-area: 1 / 1;
-  inline-size: 16px;
-  block-size: 16px;
-  opacity: 0;
-  visibility: hidden;
-  transform: scale(calc(1 - 0.4 * var(--motion-travel)));
-  transition:
-    opacity var(--motion-duration-fast) linear,
-    transform var(--motion-duration-base) var(--motion-ease-out),
-    visibility 0s linear var(--motion-duration-fast);
-}
-#save[data-state="saving"] .icon-spinner,
-#save[data-state="saved"]  .icon-check,
-#save[data-state="failed"] .icon-error {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition-delay: 0s;
-}
-
-/* Spinner rotation lives on the inner circle so it never fights the
-   scale-in transition on the svg. Reduced motion: a slow opacity pulse. */
-.icon-spinner circle { transform-origin: 50% 50%; }
 @media (prefers-reduced-motion: no-preference) {
-  .icon-spinner circle { animation: save-spin 700ms linear infinite; }
+  #save {
+    transition: transform var(--motion-duration-press) var(--motion-ease-out),
+                background-color var(--motion-duration-fast) var(--motion-ease-out);
+  }
+  #save > * { transition: opacity var(--motion-duration-fast) var(--motion-ease-out); }
+
+  /* Pressed. Not while saving: a second click must look inert. */
+  #save:not([data-state="saving"]):active { transform: scale(0.97); }
+
+  .spinner { animation: spin 700ms linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Failed: a small, symmetric pulse, so there is no sideways travel to mirror in RTL. */
+  #save[data-state="failed"] { animation: failed-pulse var(--motion-duration-base) var(--motion-ease-out); }
+  @keyframes failed-pulse { 40% { transform: scale(1.04); } }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .icon-spinner { animation: save-pulse 1200ms ease-in-out infinite alternate; }
+  /* No travel or rotation. Colour and label still change; the ring pulses softly. */
+  #save { transition: background-color var(--motion-duration-fast) linear; }
+  #save > * { transition: opacity var(--motion-duration-fast) linear; }
+  .spinner { animation: soft-pulse 1.2s ease-in-out infinite; }
+  @keyframes soft-pulse { 50% { opacity: 0.35; } }
 }
-@keyframes save-spin { to { transform: rotate(360deg); } }
-@keyframes save-pulse { from { opacity: 1; } to { opacity: 0.4; } }

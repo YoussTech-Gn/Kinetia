@@ -1,56 +1,55 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 type Props = { label: string; items: string[] };
+type Placement = "bottom" | "top";
+
+// The menu grows from the button edge it touches, on the side of the button
+// where the text starts (left in LTR, right in RTL).
+const PLACEMENT_CLASSES: Record<Placement, string> = {
+  bottom: "top-full mt-2 origin-top-left rtl:origin-top-right",
+  top: "bottom-full mb-2 origin-bottom-left rtl:origin-bottom-right",
+};
 
 // Opens below the button, or above it when there is not enough room below.
-// The menu scales out of the button edge it is attached to (see index.css).
 export function Dropdown({ label, items }: Props) {
   const [open, setOpen] = useState(false);
-  const [closing, setClosing] = useState(false); // stays mounted while the exit animation runs
-  const [placement, setPlacement] = useState<"bottom" | "top">("bottom");
-  const [originX, setOriginX] = useState(0);
+  // Stays in the DOM after `open` turns false, until the exit animation ends.
+  const [mounted, setMounted] = useState(false);
+  const [placement, setPlacement] = useState<Placement>("bottom");
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const menuRef = useRef<HTMLUListElement>(null);
 
-  // Measure only when opening, so placement can't change mid-exit.
-  // Runs before paint, so the first frame already has the right side and origin.
-  useLayoutEffect(() => {
-    if (!open || !buttonRef.current || !menuRef.current) return;
-    setClosing(false);
-    const button = buttonRef.current;
-    const rect = button.getBoundingClientRect();
-    setPlacement(window.innerHeight - rect.bottom < 180 ? "top" : "bottom");
-    // The menu is aligned to the button's inline-start edge, so the button's
-    // centre sits buttonWidth/2 from that edge. transform-origin is physical,
-    // so mirror it in RTL.
-    const menuWidth = menuRef.current.offsetWidth;
-    const fromStart = Math.min(rect.width / 2, menuWidth);
-    const rtl = getComputedStyle(button).direction === "rtl";
-    setOriginX(rtl ? menuWidth - fromStart : fromStart);
-  }, [open]);
+  function toggle() {
+    if (open) {
+      setOpen(false);
+      return;
+    }
+    // Decided before opening so the first frame already has the right origin.
+    // It is kept while closing, so the menu never jumps sides mid-animation.
+    if (buttonRef.current) {
+      const rect = buttonRef.current.getBoundingClientRect();
+      setPlacement(window.innerHeight - rect.bottom < 180 ? "top" : "bottom");
+    }
+    setMounted(true);
+    setOpen(true);
+  }
 
-  const toggle = () => {
-    // Keep the menu mounted until its exit animation ends (onAnimationEnd).
-    // Reduced motion swaps in a fade-only keyframe, so the event still fires.
-    if (open) setClosing(true);
-    setOpen((o) => !o);
-  };
+  // Reduced motion swaps the scale for a plain fade; it still fires animationend.
+  const motion = open
+    ? "animate-menu-in motion-reduce:animate-menu-fade-in"
+    : "animate-menu-out motion-reduce:animate-menu-fade-out";
 
   return (
     <div className="relative inline-block">
       <button ref={buttonRef} className="rounded-md border px-4 py-2" aria-expanded={open} onClick={toggle}>
         {label}
       </button>
-      {(open || closing) && (
+      {mounted && (
         <ul
-          ref={menuRef}
           role="menu"
-          data-state={open ? "open" : "closed"}
-          style={{ transformOrigin: `${originX}px ${placement === "bottom" ? "0" : "100%"}` }}
-          onAnimationEnd={() => {
-            if (!open) setClosing(false);
+          onAnimationEnd={(e) => {
+            if (e.target === e.currentTarget && !open) setMounted(false);
           }}
-          className={`menu absolute start-0 z-10 w-48 rounded-md border bg-white shadow-lg ${placement === "bottom" ? "top-full mt-2" : "bottom-full mb-2"}`}
+          className={`absolute start-0 z-10 w-48 rounded-md border bg-white shadow-lg ${PLACEMENT_CLASSES[placement]} ${motion} ${open ? "" : "pointer-events-none"}`}
         >
           {items.map((item) => (
             <li key={item} role="menuitem" className="px-4 py-2 hover:bg-gray-100">{item}</li>

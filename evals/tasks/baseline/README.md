@@ -1,5 +1,7 @@
 # Baseline: the five tasks without Kinetia (plan day 2)
 
+The numbered task folders here were replaced on 2026-12-09. This page is the day 2 and day 11 record. The new scores are in [../../results/day20/scores.md](../../results/day20/scores.md).
+
 Run on 2026-12-03 with `node evals/run_tasks.mjs --mode baseline` (method: [DECISIONS.md](../../../docs/DECISIONS.md) D-11). Model `sonnet` through Claude Code headless, tools Read/Write/Edit/Glob/Grep only, projects copied outside this repo. All five runs ended normally (exit 0, 5 to 10 turns, about 0.82 USD in total). Each folder holds `answer.md` (the agent's final message), `project/` (the project after the run) and `run.json`.
 
 None of the five agents ran their code (no shell, no installed dependencies); every answer says so.

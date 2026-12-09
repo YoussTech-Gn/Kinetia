@@ -1,47 +1,32 @@
 body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
-
-.toasts {
-  position: fixed; inset-block-end: 16px; inset-inline-end: 16px;
-  margin: 0; padding: 0; list-style: none;
-  display: flex; flex-direction: column;
-}
-
-/* The <li> is a height wrapper: it animates 0fr -> 1fr so siblings slide
-   into place instead of jumping when a toast arrives or leaves. */
-.toast-wrap {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition:
-    grid-template-rows 220ms cubic-bezier(.2, .8, .2, 1),
-    opacity 180ms ease-out;
-}
-.toast-wrap > .toast-clip { overflow: hidden; min-block-size: 0; padding-block-end: 8px; }
-
+.toasts { position: fixed; inset-block-end: 16px; inset-inline-end: 16px; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 .toast {
-  padding: 10px 14px; border-radius: 8px; background: #1f2937; color: #fff; min-inline-size: 220px;
-  transform: translateX(24px);
-  transition: transform 220ms cubic-bezier(.2, .8, .2, 1);
+  box-sizing: border-box;
+  margin-block-start: 8px; /* instead of flex gap, so a leaving toast can collapse its spacing too */
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #1f2937;
+  color: #fff;
+  min-inline-size: 220px;
+  overflow: hidden;
+  /* "backwards" keeps a toast hidden until its staggered delay has passed */
+  animation: toast-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
-
-.toast-wrap.is-in { grid-template-rows: 1fr; opacity: 1; }
-.toast-wrap.is-in .toast { transform: none; }
-
-/* Exit is shorter and uses ease-in: leaving should feel quicker than arriving. */
-.toast-wrap.is-out {
-  grid-template-rows: 0fr;
+.toast--leaving {
   opacity: 0;
-  transition:
-    grid-template-rows 180ms ease-in,
-    opacity 140ms ease-in;
-}
-.toast-wrap.is-out .toast {
-  transform: translateX(16px);
-  transition: transform 160ms ease-in;
+  height: 0 !important; /* beats the inline height pinned by JS */
+  margin-block-start: 0;
+  padding-block: 0;
+  transition: opacity 120ms ease-out, height 200ms ease-in-out, margin 200ms ease-in-out, padding 200ms ease-in-out;
 }
 
-/* Reduced motion: keep a plain fade, drop the sliding and the height collapse. */
+/* Vertical slide, not horizontal, so it reads the same in RTL layouts. */
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .toast-wrap, .toast-wrap.is-out { transition: opacity 120ms linear; grid-template-rows: 1fr; }
-  .toast, .toast-wrap.is-out .toast { transform: none; transition: none; }
+  .toast { animation-duration: 1ms; }
+  .toast--leaving { transition: opacity 1ms; }
 }

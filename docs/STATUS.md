@@ -2,7 +2,7 @@
 
 Single place that says where the build is. Update it at the end of every plan day (see [AGENTS.md](../AGENTS.md)). Days and checks come from [PLAN.md](PLAN.md) section 8.
 
-Last updated: 2026-12-09 (Day 19, local branch `kinetia-2.0`) · Version in SKILL.md: 2.0.0 · Branch: `kinetia-2.0` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
+Last updated: 2026-12-09 (Day 20, local branch `kinetia-2.0`) · Version in SKILL.md: 2.0.0 · Branch: `kinetia-2.0` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
 
 ## Day 5 review · 2026-12-04
 
@@ -16,7 +16,7 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 ## Next step
 
-Day 19 recorded task 05 in Chromium. Still NOT_TESTED: model scores for tasks 01–05 and 06–10, the Daftar blind run, Android for task 05, and GitHub CI for this branch. No push, tag or release.
+Day 20 recorded the re-run scores. Still NOT_TESTED: dropdown Q2 (no Vite build), sheet Q2 (no emulator), the Daftar blind run, Android for task 05, and GitHub CI for this branch. No push, tag or release.
 
 Commands, when he wants the scores:
 
@@ -28,6 +28,14 @@ node evals/run_tasks.mjs --mode with-skill --only 01-dropdown,02-drawer,03-toast
 ```
 
 Blind run: the follow-up names Daftar on `kinetia/blind-run-v2`. Until that run is recorded it stays NOT_TESTED.
+
+## Day 20: task re-run (2026-12-09)
+
+Task 06's prompt no longer lists the rubric. The new items are A1–A6 in `evals/tasks/06-slop-audit/TASK.md`. Both modes scored 3/6. With Kinetia did not beat baseline on tasks 06–10 (5/5 and 5/5 on 07–10).
+
+Tasks 01–05, questions that ran: baseline 12/20, with Kinetia 19/20. Table, lint and the two drawer probes: [evals/results/day20/scores.md](../evals/results/day20/scores.md). Dropdown Q2 and sheet Q2 are NOT_TESTED in both modes. The baseline task 08 answer says it found a Kinetia skill in a sibling eval folder.
+
+Model `sonnet`. Baseline 74 turns, 1.697 USD. With Kinetia 122 turns, 2.419 USD. GitHub CI: NOT_TESTED.
 
 ## Day 19: task 05 recording and video clock (2026-12-09)
 

@@ -1,31 +1,41 @@
 # 05-bottom-sheet (with-skill) final answer
 
-The bottom sheet in `project/App.tsx` is now draggable, but **I haven't run or type-checked it**. `node_modules` isn't installed and there is no emulator here. Run `npm install` and test on a device first.
+The sheet is now draggable, but I haven't run any of it. `node_modules` isn't installed, so there was no type-check, no Metro bundle and no device or emulator run. Every behavior below is from reading the code.
 
-The new Gesture Handler 3 hook API (`usePanGesture`) is the part I'm least sure of. If it complains, check three things against the installed version: the callback names (`onBegin`/`onActivate`/`onUpdate`/`onDeactivate`/`onFinalize`), the event fields (`translationY`/`velocityY`), and whether the callbacks run on the UI thread.
+## What I changed
+- **`BottomSheet.tsx`** (new): the sheet's gesture and animation. It takes `open` and `onOpenChange`, and `App.tsx` still owns `open`.
+- **`motion-tokens.ts`** (new): the Kinetia spring tokens. The copy was blocked, so I wrote the same values by hand. I only use the `snappy` spring.
+- **`App.tsx`**: the sheet is now always mounted instead of `open && …`, since an unmounted view can't animate out. The root is a `GestureHandlerRootView`, which gestures require.
 
-**How it behaves:**
-- **Follows the finger:** the sheet moves 1:1 with the drag. Pulling above the open position meets resistance (it moves a third as far).
-- **Settles using the release velocity:** on release, I add about 0.2 s of the current speed to the sheet's position. If that lands past halfway it closes, otherwise it opens. A quick flick therefore beats a slow drag over the same distance. The finger's speed is passed into the spring, so the sheet keeps the same speed after you let go.
-- **Can be grabbed while moving:** the moment the finger touches the sheet, the animation stops where it is and the drag starts from there. If you touch it but don't drag, it finishes the trip from that spot. Pressing the button mid-animation also reverses from the current position instead of jumping.
-- **Stays grabbable while closing:** the sheet only becomes untouchable once a close animation fully finishes. An animation that gets interrupted never marks it closed, so old animations can't override a newer one.
+## Choices
+- **Reuse:** the Expo and community sheets (`@expo/ui`, `@gorhom/bottom-sheet`) aren't in `package.json`, and you said to use what's installed. So this is hand-written with Gesture Handler's pan and a Reanimated spring.
+- **Following the finger:** one shared `offset` value (0 is open, 420 is closed). The drag adds the finger's translation to where the sheet was when touched, clamped to 0–420.
+- **Release:** it projects the position 0.15 s ahead using the release velocity. If that lands past the halfway point it closes, otherwise it opens. The spring starts with the release velocity in px/s, so there's no jump at release.
+- **Grabbing mid-flight:** touch-down (`onBegin`) cancels the running spring and re-anchors the drag at the current position. If the finger lifts without moving, the pan never activates, so `onFinalize` settles it again.
+- **Button and drag together:** a `target` value stops the sheet from animating twice when a drag release also updates `open`.
+- **Spring choice:** `snappy` has no overshoot. A bounce at the open position would show a gap under the sheet.
+- **Reduced motion:** the sheet still follows the finger, but it jumps to its final position on release or button press.
+- **Closed state:** when closed it also gets `opacity: 0` and `display: none`, not just the off-screen transform.
+- **RTL (Arabic):** the sheet only moves vertically and its layout is symmetric, so there is nothing to mirror. The title follows RN's writing-direction alignment. I did not check Arabic on a device.
 
-**Why these choices:**
-- **Libraries:** I used only what's in `package.json`: Gesture Handler 3, Reanimated 4 and `react-native-worklets`. A ready-made sheet (`@expo/ui`'s `BottomSheet` or `@gorhom/bottom-sheet`) would mean adding a dependency, which you ruled out. All the animation logic runs on the UI thread, so React re-renders don't slow the drag.
-- **Spring settings:** they come from a new `project/motion-tokens.ts` file (damping 32 / stiffness 400 / mass 1). That's a small overshoot that still feels physical. The sheet extends 60 pt below the screen edge, so the overshoot and the upward pull never show a gap at the bottom.
-- **Closed state:** the sheet is hidden properly, not just moved off-screen. It turns invisible, stops taking touches and is hidden from screen readers.
-- **Reduced motion:** if the user has it on, the sheet jumps straight to open or closed instead of springing. Dragging still follows the finger, since the user is moving it themselves.
-- **Arabic (RTL):** all the motion is vertical, so nothing needs to be flipped for right-to-left. I also changed the sheet's `left`/`right` to `start`/`end` so its layout mirrors correctly. If your app switches to Arabic itself rather than through the OS (`I18nManager`), the title's text alignment should follow your app's own direction setting.
-
-**Motion spec:**
+## Motion Spec Records
 ```text
-Motion: sheet drag        Decision: animate
-Trigger: pan on sheet / button   Frequency: often
-From → To: translateY 420 (closed, invisible) ↔ 0 (open)   Pivot: bottom edge
-Timing: motionSprings.ui + release velocity (button: velocity 0)
-Interrupt: touch-down stops the spring at its current position; a stopped spring changes no state
-Reduced: jumps to the end state, no spring   Direction: vertical, no RTL flip needed
-Verified: lint=n/a (no CSS) probe=n/a (native) rtl=not run reduced=not run  → NOT_TESTED
+Motion: sheet drag + settle        Decision: animate
+Trigger: touch drag on sheet / Open button   Frequency: often
+From → To: current offset → 0 (open) or 420 (closed)   Pivot: bottom edge
+Timing: spring snappy (40/400/1) with release velocity
+Interrupt: touch-down cancels the spring and re-anchors the drag at the current offset
+Reduced: jump to the final state, no travel   Direction: no mirror, vertical only
+Verified: lint=NOT_TESTED probe=NOT_TESTED rtl=NOT_TESTED reduced=NOT_TESTED  (NOT_TESTED)
 ```
 
-**Still to check on a device:** slow vs. fast release, grabbing it mid-animation (both directions), double-tapping the button, reduced motion on (then restart the app), Arabic/RTL (then restart), and rotating mid-animation. On rotation, the closed position assumes the fixed 420 pt height. The whole sheet is the drag area, so if you later add a scrolling list inside it, limit the drag to the handle and header.
+## Not verified
+- **Gesture Handler 3 API:** I used `Gesture.Pan()` with `GestureDetector`, from memory of the 2.x API. I couldn't check that `react-native-gesture-handler` ~3.5 still supports it, or whether it prefers a hook-based pan. Check this first when you run it.
+- **Worklets import:** `scheduleOnRN` from `react-native-worklets` is also unchecked against ~0.14. If the import fails, `runOnJS` from Reanimated is the fallback.
+- **Checks to run on a device:** these are the emulator checklist steps in the Kinetia skill's `references/mobile.md`.
+  - fast and slow drags, and grabbing the sheet mid-spring
+  - tap without dragging
+  - Open/Close button spam
+  - reduced motion
+  - Arabic RTL
+- **Scrolling content:** if you put scrollable content in the sheet later, the whole-sheet pan will compete with it. You'd then restrict the drag to the handle or coordinate it with the scroll view.

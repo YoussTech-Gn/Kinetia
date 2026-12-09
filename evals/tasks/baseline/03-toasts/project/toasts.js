@@ -1,49 +1,34 @@
 const list = document.getElementById("toasts");
 
-const STAGGER_MS = 60;   // gap between arrivals: 12 toasts land in ~0.7s
-const LIFETIME_MS = 4000; // visible time, counted from each toast's own arrival
-const EXIT_MS = 200;      // slightly above the longest exit transition
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const STAGGER_MS = 60;   // gap between toasts in a batch: 12 files arrive in ~0.7s
+const VISIBLE_MS = 4000; // time each toast stays fully shown
+const EXIT_MS = 200;     // keep in sync with .toast--leaving in styles.css
 
-const queue = [];
-let timer = null;
+// Earliest time the next toast may start entering. Keeps the sequence
+// ordered even if Import is clicked again while a batch is still arriving.
+let nextSlot = 0;
 
 function showToast(text) {
-  queue.push(text);
-  if (timer === null) drain();
-}
-
-// Release one toast per tick; a lone toast appears immediately.
-function drain() {
-  const text = queue.shift();
-  if (text === undefined) { timer = null; return; }
-  mount(text);
-  timer = setTimeout(drain, reduceMotion.matches ? 0 : STAGGER_MS);
-}
-
-function mount(text) {
   const li = document.createElement("li");
-  li.className = "toast-wrap";
-  const clip = document.createElement("div");
-  clip.className = "toast-clip";
-  const toast = document.createElement("div");
-  toast.className = "toast";
-  toast.textContent = text;
-  clip.append(toast);
-  li.append(clip);
+  li.className = "toast";
+  li.textContent = text;
+
+  const now = performance.now();
+  const start = Math.max(now, nextSlot);
+  nextSlot = start + STAGGER_MS;
+  const delay = start - now;
+
+  li.style.animationDelay = `${delay}ms`;
   list.append(li);
 
-  // Commit the start state, then flip to the end state so the transition runs.
-  requestAnimationFrame(() => requestAnimationFrame(() => li.classList.add("is-in")));
-
-  // Each toast leaves LIFETIME_MS after it arrived, so exits are staggered
-  // in the same order as the entrances, with no extra bookkeeping.
-  setTimeout(() => dismiss(li), LIFETIME_MS);
+  setTimeout(() => hideToast(li), delay + VISIBLE_MS);
 }
 
-function dismiss(li) {
-  li.classList.remove("is-in");
-  li.classList.add("is-out");
+function hideToast(li) {
+  // Pin the height so the exit can collapse it and the toasts below slide up.
+  li.style.height = `${li.offsetHeight}px`;
+  li.getBoundingClientRect(); // commit the pinned height before the transition
+  li.classList.add("toast--leaving");
   setTimeout(() => li.remove(), EXIT_MS);
 }
 

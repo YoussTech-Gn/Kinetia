@@ -1,17 +1,15 @@
 # 03-toasts (baseline) final answer
 
-I added entrance and exit motion in `project/styles.css` and `project/toasts.js`. I haven't run it in a browser, so none of it has been tested.
+I added staggered entrance and exit motion to the Import toasts. I haven't opened it in a browser, so the timing and feel are untested.
 
-**Staggered arrival.** `showToast` now puts messages in a queue that releases one toast every 60ms. A batch of 12 is fully on screen in about 0.7s, with the last toast starting its slide-in at that point. A single toast still appears immediately. I kept the gap short so the sequence reads as a cascade and not as a wait.
+The changes are in `project/toasts.js` and `project/styles.css`. `index.html` is unchanged.
 
-**Entrance.** Each toast fades in and slides about 24px from the right over 220ms with an ease-out curve, so it starts fast and settles gently.
+- **Staggered arrival:** each toast starts 60 ms after the previous one, so a batch of 12 finishes arriving in about 0.7 s. That is enough to read as a sequence without making you wait. The stagger comes from a per-toast CSS `animation-delay`. A second click while a batch is still arriving queues behind it instead of overlapping.
+- **Entrance:** a 220 ms fade plus a 12 px slide up, which suits a stack anchored to the bottom. The slide is vertical rather than horizontal because the stack is anchored to the inline end, so it looks the same in RTL layouts.
+- **Lifetime:** the 4 s timer starts when each toast actually appears, not when you click. Because of that, toasts also leave in the same order they arrived.
+- **Exit:** a 120 ms fade while the height and spacing collapse over 200 ms, so the toasts below slide up instead of jumping when one is removed. I replaced the flex `gap` with a top margin on each toast so that spacing can collapse with it.
+- **Reduced motion:** under `prefers-reduced-motion`, the slide and the collapse are skipped and the toasts just appear and disappear.
 
-**Exit.** Each toast keeps its own 4s timer. That means toasts leave in the same order and rhythm they arrived, with no extra code. Exits are shorter (about 140–180ms) and use ease-in, because leaving should feel quicker than arriving.
+The values are in constants at the top of `toasts.js` (`STAGGER_MS`, `VISIBLE_MS`, `EXIT_MS`). `EXIT_MS` has to match the CSS exit transition.
 
-**No jumping.** Each toast sits inside a wrapper whose height animates from 0 to full height. When a toast arrives or leaves, the others slide to their new positions instead of snapping. I replaced the flex `gap` with padding inside the wrapper, because a gap can't be animated away.
-
-**Reduced motion.** With `prefers-reduced-motion`, the slide and height animation are dropped and toasts just fade in over 120ms. The stagger is also dropped, so they all appear together. Say if you'd rather keep the stagger for those users.
-
-**Cleanup.** Toasts are removed after a fixed timeout instead of waiting for a `transitionend` event. `transitionend` never fires if the tab is hidden or the user prefers reduced motion, which would leave stray elements in the DOM.
-
-The toast markup now has two extra wrapper layers (`li.toast-wrap > div.toast-clip > div.toast`), and `.toast` is now a `div`. The `aria-live` list is unchanged.
+At 12 toasts the stack is tall, since it stacks them all at once as before. If that bothers you, the next step would be capping the visible count. I left that out because you didn't ask for it.

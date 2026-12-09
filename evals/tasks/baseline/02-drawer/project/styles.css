@@ -12,36 +12,33 @@ header { display: flex; gap: 8px; padding: 12px; }
   background: #fff;
   box-shadow: 0 0 24px rgb(0 0 0 / 0.2);
 
-  /* Closed: pushed off the inline-end edge (right in LTR, left in RTL). */
-  --drawer-offset: 100%;
-  transform: translateX(var(--drawer-offset));
-  visibility: hidden; /* removes it from tab order / a11y tree once off-screen */
-  /* Close: quicker, accelerating away. Visibility flips only after the slide ends. */
-  transition:
-    transform 180ms cubic-bezier(0.4, 0, 1, 1),
-    visibility 0s linear 180ms;
+  /* Closed: parked off-screen on the side the drawer is anchored to. */
+  --drawer-offscreen: 100%;
+  transform: translateX(var(--drawer-offscreen));
+  visibility: hidden;
+  /* Visibility flips only after the slide-out ends, so the drawer stays
+     visible while leaving but is removed from tab order and screen readers. */
+  transition: transform 250ms ease, visibility 0s linear 250ms;
 }
-:root[dir="rtl"] .drawer { --drawer-offset: -100%; }
+/* inline-end is the left edge in RTL, so "off-screen" points the other way. */
+:root[dir="rtl"] .drawer { --drawer-offscreen: -100%; }
 
 .drawer.is-open {
   transform: none;
   visibility: visible;
-  /* Open: slightly longer, decelerating into place. Visible immediately. */
-  transition:
-    transform 250ms cubic-bezier(0, 0, 0.2, 1),
-    visibility 0s;
+  transition: transform 250ms ease, visibility 0s;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* No spatial movement: a brief cross-fade instead. */
+  /* No sliding: a short fade keeps the state change visible without movement. */
   .drawer,
-  .drawer.is-open { transform: none; }
-  .drawer {
+  .drawer.is-open {
+    transform: none;
     opacity: 0;
-    transition: opacity 100ms linear, visibility 0s linear 100ms;
+    transition: opacity 120ms linear, visibility 0s linear 120ms;
   }
   .drawer.is-open {
     opacity: 1;
-    transition: opacity 100ms linear, visibility 0s;
+    transition: opacity 120ms linear, visibility 0s;
   }
 }

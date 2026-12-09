@@ -1,0 +1,13 @@
+{
+  "task": "09-recorded-stutter",
+  "mode": "with-skill",
+  "model": "sonnet",
+  "started": "2026-12-09T07:10:29.970Z",
+  "finished": "2026-12-09T07:10:52.786Z",
+  "exit": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "cost_usd": 0.1765564,
+  "stderr": "",
+  "prompt": "`project/recording.mp4` is a synthesized clip, not a recording of a person. `project/report.json` is the analyzer output for that clip. The card animation in `project/styles.css` is the motion that was synthesized. Fix the stutter. Cite the frame numbers from the report. Do not claim VERIFIED: this runner cannot re-record. Do not describe a declared hold as the cause unless the report excused one."
+}

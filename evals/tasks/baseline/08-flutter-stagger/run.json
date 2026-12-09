@@ -1,0 +1,13 @@
+{
+  "task": "08-flutter-stagger",
+  "mode": "baseline",
+  "model": "sonnet",
+  "started": "2026-12-09T07:05:15.475Z",
+  "finished": "2026-12-09T07:06:58.644Z",
+  "exit": 0,
+  "is_error": false,
+  "num_turns": 17,
+  "cost_usd": 0.31372900000000004,
+  "stderr": "SessionEnd hook [node \"${CLAUDE_PLUGIN_ROOT}/hooks/session-end-cleanup.mjs\"] failed: Hook cancelled\n",
+  "prompt": "`project/list_reveal.dart` staggers a list with one controller per row, and it sets `timeDilation` while the widget builds. Use one controller and intervals, dispose it, keep the stagger inside the cap, and turn the motion off when `MediaQuery.disableAnimations` is true. Do not ship `timeDilation`. The section header must not animate. Write a Spec Record."
+}

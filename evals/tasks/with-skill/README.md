@@ -1,5 +1,7 @@
 # With Kinetia: the five tasks (plan day 11)
 
+The numbered task folders here were replaced on 2026-12-09. This page is the day 11 record. The new scores are in [../../results/day20/scores.md](../../results/day20/scores.md).
+
 Run on 2026-12-04 with `node evals/run_tasks.mjs --mode with-skill` (D-11: model `sonnet`, Claude Code headless, tools Read/Write/Edit/Glob/Grep only, projects copied outside this repo, Kinetia at commit `849f175` copied into `.claude/skills/kinetia`). All five runs ended normally (exit 0, 14 to 20 turns, about 1.57 USD in total; the baseline took 5 to 10 turns and about 0.82 USD).
 
 Like the baseline, no agent could run the lint or the probe (no shell). Every answer says so and marks its checks `NOT_TESTED`.

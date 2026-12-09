@@ -1,57 +1,42 @@
 const list = document.getElementById("toasts");
-const TOAST_LIFETIME = 4000;
+const VISIBLE_MS = 4000;
+const queued = [];
 
-// Read a motion token (in ms) from CSS so JS and CSS never disagree.
-function token(name) {
-  return parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) || 0;
+// Toasts requested in the same tick form one batch, so CSS can stagger them.
+function showToast(text) {
+  queued.push(text);
+  if (queued.length === 1) queueMicrotask(flushBatch);
 }
 
-function createToast(text) {
-  const li = document.createElement("li");
-  li.className = "toast";
+function flushBatch() {
+  const texts = queued.splice(0);
+  const slots = texts.map((text, i) => createSlot(text, i, Math.max(texts.length - 1, 1)));
+  list.append(...slots);
+  slots.forEach((slot) => setTimeout(() => dismiss(slot), VISIBLE_MS));
+}
+
+function createSlot(text, index, span) {
+  const slot = document.createElement("li");
+  slot.className = "toast-slot";
+  slot.style.setProperty("--i", index);
+  slot.style.setProperty("--span", span);
   const clip = document.createElement("div");
   clip.className = "toast-clip";
-  const body = document.createElement("div");
-  body.className = "toast-body";
-  body.textContent = text;
-  clip.append(body);
-  li.append(clip);
-  return li;
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  toast.textContent = text;
+  clip.append(toast);
+  slot.append(clip);
+  return slot;
 }
 
-function dismissToast(li) {
-  if (li.classList.contains("is-leaving")) return;
-  li.classList.add("is-leaving");
-  // Remove on a timer, not on transitionend (canceled transitions fire no end event).
-  setTimeout(() => li.remove(), token("--motion-duration-base") + 50);
-}
-
-// Insert a whole batch in one DOM write, so the stack reflows once,
-// and stagger only the visual entrance. The total stays within the stagger cap.
-function showToasts(texts) {
-  const n = texts.length;
-  const duration = token("--motion-duration-base");
-  const step = token("--motion-stagger-step");
-  const cap = token("--motion-stagger-cap");
-  const gap = n > 1 ? Math.min(step, Math.max(0, (cap - duration) / (n - 1))) : 0;
-
-  const fragment = document.createDocumentFragment();
-  texts.forEach((text, i) => {
-    const li = createToast(text);
-    const delay = Math.round(i * gap);
-    li.style.setProperty("--enter-delay", `${delay}ms`);
-    fragment.append(li);
-    // Offset the lifetime by the same delay so the batch also leaves in order.
-    setTimeout(() => dismissToast(li), TOAST_LIFETIME + delay);
-  });
-  list.append(fragment);
-}
-
-function showToast(text) {
-  showToasts([text]);
+// Remove once the exit animations finish. If none run (unsupported CSS), removal is immediate.
+function dismiss(slot) {
+  slot.dataset.state = "leaving";
+  const running = slot.getAnimations({ subtree: true }).map((a) => a.finished);
+  Promise.allSettled(running).then(() => slot.remove());
 }
 
 document.getElementById("import").addEventListener("click", () => {
-  const files = Array.from({ length: 12 }, (_, i) => `Imported file-${i + 1}.csv`);
-  showToasts(files);
+  for (let i = 1; i <= 12; i++) showToast(`Imported file-${i}.csv`);
 });

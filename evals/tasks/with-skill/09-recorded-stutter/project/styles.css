@@ -1,0 +1,17 @@
+:root {
+  --motion-duration-slow: 380ms;
+  --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-travel: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-travel: 0; }
+}
+
+.card {
+  animation: enter var(--motion-duration-slow) var(--motion-ease-out) both;
+}
+/* One continuous segment: no mid-animation plateau, so no frame can sit still. */
+@keyframes enter {
+  from { transform: translateY(calc(40px * var(--motion-travel))); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}

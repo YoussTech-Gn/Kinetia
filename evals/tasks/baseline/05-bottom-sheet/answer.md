@@ -1,16 +1,19 @@
 # 05-bottom-sheet (baseline) final answer
 
-The sheet in `App.tsx` now follows the finger and settles open or closed on release. I haven't run it. `node_modules` isn't installed, so it's untested on a device and not type-checked.
+The sheet is now draggable, but I haven't run it. `node_modules` isn't installed, so nothing was type-checked or tried on a device or simulator.
 
-I wrote it with `Gesture.Pan()` and `GestureDetector`, which I know from earlier gesture-handler versions. I couldn't check that `react-native-gesture-handler` 3.5 still accepts that API, so confirm it compiles when you first run it.
+**What changed**
+- **`BottomSheet.tsx` (new):** holds the drag and settle logic. `App.tsx` only passes `open` and `onOpenChange`, so the sheet doesn't know what it contains.
+- **`App.tsx`:** wrapped in `GestureHandlerRootView`, which gestures need to work. The sheet is now always mounted instead of `{open && …}`, so it can slide out.
 
-**What I did and why**
-- **Position:** One shared value holds the sheet's offset, where 0 is open and 420 is closed. The sheet is always rendered and moved with a transform. The old `open &&` condition would have removed it before a close animation could play.
-- **Dragging:** The offset is clamped between open and closed. The gesture runs on the UI thread through Reanimated, so it doesn't wait on React renders.
-- **Release:** The code projects where the sheet would coast to (position plus velocity × 0.15 s) and picks the nearer end. A fast flick therefore wins over a slow, short drag. The release velocity is passed into `withSpring`, so the motion doesn't jerk when the finger lifts.
-- **Grabbing while it moves:** On touch-down the animation is cancelled and the drag starts from the sheet's current position. Nothing blocks touches during the animation.
-- **Button:** It toggles with the same spring and also cancels any animation in progress. Its label is now a fixed "Toggle sheet", because showing "Open"/"Close" would need the JS thread to track the UI-thread position.
-- **RTL (Arabic):** The drag is vertical and the layout uses `left: 0; right: 0` with symmetric padding, so nothing needs mirroring. The title aligns to the start edge on its own. I added no horizontal logic, since a hardcoded left or right would break in RTL.
-- **Root view:** The screen is wrapped in `GestureHandlerRootView`, which gesture handlers need to work.
+**Choices**
+- **Follows the finger:** a Reanimated shared value, `translateY`, is driven by a gesture-handler `Pan`. It runs on the UI thread and is clamped between 0 (open) and the sheet height (closed).
+- **Release:** I project where the sheet would land about 0.2 s ahead, `position + velocityY * 0.2`. It settles open if that point is in the top half and closed otherwise. A fast flick therefore wins over position. The same velocity is passed into `withSpring`, so the motion carries on from the finger's speed.
+- **Grab while moving:** `onBegin` calls `cancelAnimation` and starts the drag from the current position. Settling happens in `onFinalize`, not `onEnd`. A tap that freezes the sheet mid-flight therefore still settles instead of leaving it stuck.
+- **Button and drag stay in sync:** the open state is controlled by the parent. A `target` shared value stops the prop-change effect from restarting a spring the gesture already started. Without it, the spring would restart with its velocity lost.
+- **Arabic (RTL):** the drag is vertical only, so nothing needs mirroring. The sheet is anchored with `left: 0; right: 0`, and the title and button text follow the writing direction on their own. I didn't add any RTL-specific code.
+- **Horizontal scrolling inside the sheet:** `activeOffsetY([-8, 8])` makes the pan activate only on vertical movement, so it won't steal horizontal swipes.
 
-I used only what's already in `package.json`. `react-native-worklets` is the dependency Reanimated 4 needs for its worklets, and the Babel preset in `babel.config.js` should handle that.
+**What to check first:** I wrote this against the Reanimated and gesture-handler APIs I know (`Gesture.Pan()`, `scheduleOnRN` from `react-native-worklets`). `package.json` pins newer major versions than I could check. If `Gesture.Pan()` or `scheduleOnRN` has been renamed, the build error will point at it.
+
+Not added: a backdrop, a sheet that opens over several heights, and a tap on the dimmed background to close.

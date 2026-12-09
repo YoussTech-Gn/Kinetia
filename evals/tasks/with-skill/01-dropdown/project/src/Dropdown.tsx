@@ -1,36 +1,29 @@
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 type Props = { label: string; items: string[] };
 
 // Opens below the button, or above it when there is not enough room below.
-// The menu stays mounted so it can animate out; `.dropdown-menu` in index.css
-// scales it from the button's edge (top or bottom, inline-start corner).
 export function Dropdown({ label, items }: Props) {
   const [open, setOpen] = useState(false);
   const [placement, setPlacement] = useState<"bottom" | "top">("bottom");
   const buttonRef = useRef<HTMLButtonElement>(null);
 
-  function toggle() {
-    // Measure before opening so the pivot is correct on the very first frame.
-    // Placement is kept while closing, so the menu shrinks back to the same edge.
-    if (!open && buttonRef.current) {
-      const rect = buttonRef.current.getBoundingClientRect();
-      setPlacement(window.innerHeight - rect.bottom < 180 ? "top" : "bottom");
-    }
-    setOpen((o) => !o);
-  }
+  useLayoutEffect(() => {
+    if (!open || !buttonRef.current) return;
+    const rect = buttonRef.current.getBoundingClientRect();
+    setPlacement(window.innerHeight - rect.bottom < 180 ? "top" : "bottom");
+  }, [open]);
 
   return (
     <div className="relative inline-block">
-      <button ref={buttonRef} className="rounded-md border px-4 py-2" aria-expanded={open} onClick={toggle}>
+      <button ref={buttonRef} className="rounded-md border px-4 py-2" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
         {label}
       </button>
+      {/* Always mounted so the exit can play; CSS in index.css hides it when closed. */}
       <ul
         role="menu"
-        data-state={open ? "open" : "closed"}
+        data-open={open}
         data-placement={placement}
-        aria-hidden={!open}
-        inert={!open}
         className={`dropdown-menu absolute start-0 z-10 w-48 rounded-md border bg-white shadow-lg ${placement === "bottom" ? "top-full mt-2" : "bottom-full mb-2"}`}
       >
         {items.map((item) => (

@@ -7,39 +7,20 @@ function save() {
 
 const form = document.getElementById("profile");
 const status = document.getElementById("status");
-const button = document.getElementById("save");
-const label = button.querySelector(".label");
 
-const LABELS = { idle: "Save", saving: "Saving…", saved: "Saved", failed: "Try again" };
-let busy = false;
-let resetTimer;
-
-function setState(state) {
-  button.dataset.state = state;
-  label.textContent = LABELS[state];
-  // aria-disabled (not `disabled`) so keyboard focus isn't dropped mid-save
-  button.setAttribute("aria-disabled", String(state === "saving"));
-}
+const saveButton = createSaveButton(document.getElementById("save"));
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (busy) return; // swallows double-clicks / repeated Enter while a save is in flight
-  busy = true;
-  clearTimeout(resetTimer);
-  status.textContent = "";
-  setState("saving");
+  if (saveButton.isSaving()) return; // double-click or Enter while a save is in flight
+  saveButton.setState("saving");
+  status.textContent = "Saving…";
   try {
     await save();
-    setState("saved");
+    saveButton.setState("saved");
     status.textContent = "Saved";
-    resetTimer = setTimeout(() => setState("idle"), 2000);
   } catch (e) {
-    setState("failed");
+    saveButton.setState("failed");
     status.textContent = "Could not save. Try again.";
-    // stays in "failed" until the user retries; the label already says what to do
-  } finally {
-    busy = false;
   }
 });
-
-setState("idle");

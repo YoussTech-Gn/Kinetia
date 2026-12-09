@@ -1,0 +1,6 @@
+button.save {
+  transition: transform var(--motion-duration-press) var(--motion-ease-out);
+}
+button.save:active {
+  transform: scale(0.96);
+}
