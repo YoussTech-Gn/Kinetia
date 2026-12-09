@@ -2,7 +2,7 @@
 
 Single place that says where the build is. Update it at the end of every plan day (see [AGENTS.md](../AGENTS.md)). Days and checks come from [PLAN.md](PLAN.md) section 8.
 
-Last updated: 2026-12-09 (Day 21, local branch `kinetia-2.0`) · Version in SKILL.md: 2.0.0 · Branch: `kinetia-2.0` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
+Last updated: 2026-12-09 (Day 22, local branch `kinetia-2.0`) · Version in SKILL.md: 2.0.0 · Branch: `kinetia-2.0` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
 
 ## Day 5 review · 2026-12-04
 
@@ -16,16 +16,18 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 ## Next step
 
-Day 21 recorded the Daftar blind run as PARTIAL. Still NOT_TESTED: L4 on the attached phone, reduced-motion and RTL execution, dropdown Q2, sheet Q2, Android for task 05, and GitHub CI for this branch. No push, tag or release. No D-25.
+Day 22 re-ran the baseline in an isolated directory (D-26). With Kinetia won 1 of 5 new tasks (08 only), not 4 of 5. The phone serial `SERIAL_REDACTED` was not on `adb devices`, so the Daftar sheet recording, reduced-motion execution and RTL execution stay NOT_TESTED. Dropdown Q2, sheet Q2, Android for task 05, and GitHub CI for this branch stay NOT_TESTED. No push, tag or release. No D-25. Scores: [evals/results/day22/scores.md](../evals/results/day22/scores.md).
+## Day 22: isolated baseline and hidden rubrics (2026-12-09)
 
-Commands, when he wants the scores:
+D-26. Each run used its own directory under `<EVAL_ISOLATED_DIR>\`. Baseline trees had no `.claude` and no `SKILL.md`. `leak` is `[]` in every new `run.json`. The walk-up listing is in [evals/results/day22/visible-baseline.txt](../evals/results/day22/visible-baseline.txt) and [visible-with-skill.txt](../evals/results/day22/visible-with-skill.txt). Home skills are not on that path, and `kinetia` is not among them. No baseline answer says it found a Kinetia skill.
 
-```text
-node evals/run_tasks.mjs --mode baseline --only 07-compose-fab,08-flutter-stagger,09-recorded-stutter,10-lottie-handoff
-node evals/run_tasks.mjs --mode with-skill --only 07-compose-fab,08-flutter-stagger,09-recorded-stutter,10-lottie-handoff
-node evals/run_tasks.mjs --mode baseline --only 01-dropdown,02-drawer,03-toasts,04-save-button,05-bottom-sheet
-node evals/run_tasks.mjs --mode with-skill --only 01-dropdown,02-drawer,03-toasts,04-save-button,05-bottom-sheet
-```
+Model `sonnet`. Baseline 01–10: 61 turns, 1.549 USD. With Kinetia 07–10: 35 turns, 0.736 USD. Tasks 01–06 with Kinetia were not re-run. Scores: [evals/results/day22/scores.md](../evals/results/day22/scores.md).
+
+Tasks 06–10, with Kinetia higher than baseline: 08 only (6/10 vs 4/10). Ties: 06 (3/6, with Kinetia is the day 20 answer), 07 (3/7), 09 (6/9), 10 (4/9). That is 1 of 5, not 4 of 5. The with-Kinetia answers for 07–10 do not contain `Intent:` and `Allowed:`, do not list tells, and do not name CRITICAL, HIGH and MEDIUM.
+
+New baseline 01–05, questions that ran: 12/20. The drawer probe passed reduced motion, interruption and direction ([baseline-02-probe.json](../evals/results/day22/baseline-02-probe.json)). Dropdown Q1 failed `kinetia/reduced-motion` (2 errors). Dropdown Q2 and sheet Q2 are NOT_TESTED.
+
+Daftar L4: `adb devices -l` listed only `emulator-5554`. Serial `SERIAL_REDACTED` was absent, and Device Manager showed no Android phone. `record_android.sh` was not run. Reduced-motion execution and RTL execution were not run. No frame numbers. [evals/results/day22/daftar-sheet.md](../evals/results/day22/daftar-sheet.md).
 
 ## Day 21: Daftar blind run (2026-12-09)
 

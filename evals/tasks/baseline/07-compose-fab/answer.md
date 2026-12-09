@@ -1,20 +1,11 @@
 # 07-compose-fab (baseline) final answer
 
-The FAB now leaves the composition after its exit fade, so it can't take taps while hidden. I haven't compiled or run any of this, because the folder has no Gradle project.
+I fixed `TaskFab` in `project/Fab.kt`. I haven't compiled it or run it on a device.
 
-**Fix in `project/Fab.kt`:** `TaskFab` now uses `AnimatedVisibility` with `fadeIn` and `fadeOut`. Once the exit finishes, the button is removed from the composition.
+**The problem:** the button was only drawn with `Modifier.alpha(0f)` when hidden. That left it in the layout and still tappable. The fade also had no animation, so it jumped between visible and invisible.
 
-**Why alpha was the wrong tool:** `Modifier.alpha(0f)` only changes how the button is drawn. The node stays in the layout with its click handler, so an invisible button still takes taps. TalkBack can also still focus it. Hiding something so it can't be used is a change to the composition, not to how it's drawn.
+**The fix:** `TaskFab` now wraps the button in `AnimatedVisibility` with `fadeIn()` and `fadeOut()`. The fade now animates. Once it finishes, the button is removed from composition, so it can't be tapped. I swapped the `alpha` and `Modifier` imports for the three animation imports.
 
-**Settings row:** `SettingsRow` was already a plain `Text` with no animation, so I changed no behavior. I added a comment that it must stay static.
+**Settings row:** I didn't change `SettingsRow`. It's a separate composable, so removing the button doesn't move it. If the screen puts the FAB and the row in one container, check that the container doesn't reserve space for the FAB. That layout isn't in this file, so I couldn't check it.
 
-**Reduced motion:** when the system animation scale is exactly 0, the FAB appears and disappears instantly and is still removed from the composition. Android has no dedicated reduce-motion flag, so I used the animator duration scale as the closest signal. The check lives in a new `project/ReducedMotion.kt`. It reads the setting once per composition, so a change in system settings applies on the next recomposition of the host screen.
-
-**Spec Records:** the project had no Spec Record format, so I made a plain one with status, decision, why and consequences. They are in `project/spec/`. If you have a template, I'll convert them.
-- `SR-001-fab-exit-removes-from-composition.md`
-- `SR-002-settings-row-no-animation.md`
-- `SR-003-reduced-motion.md`
-
-**Known limits:**
-- During the fade-out of about 300 ms the button is still tappable. I accepted that because it's still visible, and recorded it in SR-001.
-- I added no tests. The project has no test setup, so a Compose UI test for SR-001 and SR-003 is noted as a follow-up.
+During the fade-out the button is still tappable for a short moment. If that matters, I can disable the click while it fades.

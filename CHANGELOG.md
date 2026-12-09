@@ -14,6 +14,7 @@ Files for 2.0.0 prepared on 2026-12-09. Not tagged and not published. The citati
 ## [Unreleased]
 
 ### Changed
+- Day 22: baseline tasks run in an isolated directory (D-26) so a sibling eval folder cannot supply the skill. Tasks 07–10 prompts no longer list the rubric. With Kinetia won 1 of those 5 tasks (08), not 4. The Daftar phone recording stayed NOT_TESTED: `adb devices` showed only `emulator-5554`.
 - Day 21: Daftar blind run on `kinetia/blind-run-v2` commit `20763c5`. Result PARTIAL. Lint and typecheck passed. L4, reduced-motion execution and RTL execution are NOT_TESTED.
 - Day 20: tasks 01–10 were re-run. Scored questions on 01–05: baseline 12/20, with Kinetia 19/20. Task 06 on the harder rubric: 3/6 and 3/6. Tasks 07–10: 5/5 and 5/5. Dropdown Q2 and the sheet emulator check are NOT_TESTED.
 - Day 19: `references/record.md` records the measured Playwright video-clock offset (source K81). Task 05 was recorded in Chromium; the analyzer reported still frames 5–11 (200–440 ms), and the Filters sheet is on screen at frame 12 (480 ms).

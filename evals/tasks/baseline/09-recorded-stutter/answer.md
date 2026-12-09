@@ -1,20 +1,14 @@
 # 09-recorded-stutter (baseline) final answer
 
-I changed the animation in `project/styles.css`, but I haven't re-recorded it, so the fix is unverified.
+I fixed the stutter in `project/styles.css`. I haven't re-run the analyzer on a new render, so the fix is untested.
 
-**What the report shows**
-- The `still_runs` check fails. It found one run of unchanged frames, frames 18–19 (600 ms to 633 ms, 66.7 ms long). It is classed `stutter` and `partially_excused: false`.
-- Frame 18 has activity 0 and frame 19 has about 0.
-- Frames 10–17 decay smoothly (activity 0.05 down to 0.01625), and motion resumes at frame 20 (0.01375). So the motion stops dead and then restarts partway through.
-- There was no declared hold to excuse it. `holds` is empty and `excused` is empty. The stutter is not a hold, so I'm not treating it as one.
+**Cause:** `report.json` fails only `still_runs`. It finds a 67 ms freeze at frames 18–19 (600–633 ms), where the change between frames drops to zero and then resumes. That matches the keyframes, which had a plateau from 40% to 70% (about 180 ms) with the card parked at `translateY(24px)`. The animation moved 16px, stopped, then moved the last 24px, and it used `linear` timing on top of that.
 
-**Likely cause**
-The old keyframes had `40%`, `70%` and `100%`. Between 40% and 70% (240 ms to 420 ms of the 600 ms) `translateY` stays at `24px` and opacity stays at 1. The animation sits still there and then moves again to 0px. The `linear` easing makes the restart a hard step in speed.
+**Fix:**
+- I removed the middle keyframes, so the card now moves from `translateY(40px)`, opacity 0 to `translateY(0)`, opacity 1 in one continuous move.
+- I changed the easing to `cubic-bezier(0.22, 1, 0.36, 1)`, an ease-out. The report shows motion already tapering off before the stall, so this keeps that feel without a pause.
+- The duration is still 600 ms.
 
-The timing doesn't line up exactly. That plateau is 180 ms long, but the report's stall is only 66.7 ms. The report also doesn't say where in the recording the animation starts, so I can't map frame 18 to a keyframe percentage. The plateau is the only still segment in the CSS and the clip is synthesized from it, so it is the probable cause. I haven't proven it.
+**To verify:** re-render the clip and re-run the analyzer. `still_runs` should pass. The other checks (`capture_adequate`, `single_motion`, `artifact_integrity`) should stay as they are, because the motion window and frame rate are unchanged.
 
-**The fix**
-The keyframes now run from `translateY(40px)` and opacity 0 straight to `translateY(0)` and opacity 1. There is no mid-animation pause. The easing is `cubic-bezier(0.2, 0, 0, 1)` instead of `linear`. The duration is still 600 ms.
-
-**Next step**
-Re-record the clip and re-run the analyzer. The `still_runs` check should then have no runs, in particular none at frames 18–19. I haven't run anything, so I can't confirm that.
+The checks that were skipped (`duration`, `interrupt_jump`) need `--expect-ms` and `--interrupt-at`. Pass `--expect-ms 600` if you want the duration checked too.

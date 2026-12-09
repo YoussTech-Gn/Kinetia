@@ -2,53 +2,54 @@ body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; }
 form { display: grid; gap: 12px; max-inline-size: 320px; }
 
 #save {
-  --save-bg: #2563eb;
-  position: relative;
-  min-inline-size: 9.5rem; /* label changes must not resize the button */
+  --bg: #2563eb;
+  min-inline-size: 7.5em; /* fits the longest label so the button never resizes */
   padding: 10px 16px;
   border: 0;
   border-radius: 8px;
-  background: var(--save-bg);
+  background: var(--bg);
   color: #fff;
   cursor: pointer;
-  transition: background-color 200ms ease, transform 120ms ease;
+  transition: transform 120ms ease-out, background-color 200ms ease, box-shadow 120ms ease-out;
 }
 #save:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
 
-/* Pressed: quick physical dip. Skipped while saving, when the button is inert. */
-#save:active:not([aria-disabled="true"]) { transform: scale(0.96); }
+/* Pressed */
+#save:active { transform: scale(0.96); box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.25); }
 
-/* Saving: spinner before the label, no pointer affordance. */
-#save[data-state="saving"] { cursor: progress; }
+/* Saving: spinner before the label, clicks are ignored in JS */
+#save[data-state="saving"] { --bg: #1d4ed8; cursor: progress; }
 #save[data-state="saving"]::before {
   content: "";
   display: inline-block;
-  inline-size: 0.9em;
-  block-size: 0.9em;
+  inline-size: 0.8em;
+  block-size: 0.8em;
   margin-inline-end: 0.5em;
   vertical-align: -0.1em;
   border: 2px solid rgb(255 255 255 / 0.4);
-  border-block-start-color: #fff;
+  border-top-color: #fff;
   border-radius: 50%;
   animation: save-spin 700ms linear infinite;
 }
 
-/* Saved: color change plus a small pop. */
-#save[data-state="saved"] { --save-bg: #15803d; animation: save-pop 300ms ease-out; }
+/* Saved: green, with a small pop */
+#save[data-state="saved"] { --bg: #15803d; animation: save-pop 300ms ease-out; }
 
-/* Failed: color change plus a short horizontal shake. */
-#save[data-state="failed"] { --save-bg: #b91c1c; animation: save-shake 350ms ease-in-out; }
+/* Failed: red, with a shake */
+#save[data-state="failed"] { --bg: #b91c1c; animation: save-shake 350ms ease-out; }
 
 @keyframes save-spin { to { transform: rotate(360deg); } }
 @keyframes save-pop { 40% { transform: scale(1.06); } }
 @keyframes save-shake {
-  20%, 60% { transform: translateX(-5px); }
-  40%, 80% { transform: translateX(5px); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
 }
 
-/* Keep the state change visible, drop the movement. */
+/* Keep the colour and text changes; drop the movement */
 @media (prefers-reduced-motion: reduce) {
-  #save, #save[data-state] { animation: none; transition: background-color 200ms ease; }
-  #save:active:not([aria-disabled="true"]) { transform: none; }
-  #save[data-state="saving"]::before { animation: none; border-color: #fff; }
+  #save, #save[data-state] { transition: background-color 200ms ease; animation: none; }
+  #save:active { transform: none; }
+  #save[data-state="saving"]::before { display: none; } /* the "Saving…" label still says it */
 }

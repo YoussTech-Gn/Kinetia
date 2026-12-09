@@ -1,20 +1,19 @@
 # 04-save-button (baseline) final answer
 
-I added feedback motion for all four states. I haven't run it in a browser, so none of it has been tested. Please click through it a few times, since the failure case only shows up about one click in three.
+The Save button now has distinct motion for pressed, saving, saved and failed, and double-clicks no longer start a second save. I haven't opened it in a browser, so the animations are untested.
 
-**What each state does**
-- **Pressed:** the button dips to 96% scale while held.
-- **Saving:** a spinner appears, the label reads "Saving…" and the cursor shows progress.
-- **Saved:** the button turns green, does a small pop, and returns to normal after 2 seconds.
-- **Failed:** the button turns red, shakes briefly, and reads "Failed – retry". It returns to normal after 3.5 seconds, or sooner if you click it again.
+The changes are in `project/save.js` and `project/styles.css`. `index.html` is untouched.
+
+- **Pressed:** the button shrinks slightly and gets an inset shadow while held.
+- **Saving:** a spinner appears and the label reads "Saving…". The button is slightly darker and the cursor shows progress.
+- **Saved:** the button turns green with a small pop, and the label reads "Saved".
+- **Failed:** the button turns red with a short shake, and the label reads "Try again".
+
+After saved or failed, the button returns to "Save" after 2 seconds. Pressing it again before then also works.
 
 **Why I built it this way**
-- **Double-clicks:** the submit handler ignores any submit while a save is already running. Before this, a double-click fired two saves, and the second result could overwrite the first message.
-- **`aria-disabled` instead of `disabled`:** a truly disabled button drops keyboard focus mid-save. Because the button stays focusable, Enter and double-click are blocked in JS instead.
-- **Fixed minimum width:** the labels have different lengths, and without this the button would resize and shift the layout on every state change.
-- **Colour plus motion:** each result has a colour, a label and a motion, so nothing relies on colour alone. The existing `#status` line still announces results to screen readers, and I added "Saving…" to it.
-- **Reduced motion:** with `prefers-reduced-motion`, the spin, pop, shake and press-dip are removed. Only the colour and label changes remain.
-- **Plain CSS animations:** the animations use `transform` and a CSS variable for colour, with no library.
-- **A separate file:** the button's visual state lives in a new `save-button.js`. `save.js` still handles networking, and I left `save()` unchanged. `styles.css` and `index.html` changed too, and the new script loads before `save.js`.
-
-I didn't add automatic retries. At a one-in-three failure rate they would hide errors from the user, and you didn't ask for them.
+- **Double-clicks:** the submit handler returns early while a save is in flight, so a second click or Enter does nothing. I used `aria-disabled` rather than `disabled`, so the button keeps keyboard focus and screen readers still hear its label.
+- **Failures:** about one save in three fails, so the failed state is easy to see and you can retry straight away. It uses color, motion and a text change, so color isn't the only signal.
+- **Layout:** one `data-state` attribute drives the CSS, and `save.js` only sets state and label text. The button has a minimum width so it doesn't resize when the label changes.
+- **Reduced motion:** with `prefers-reduced-motion`, the movement and spinner are dropped. The color and label changes stay.
+- **Status text:** I kept the existing `#status` line, which is announced to screen readers. It is cleared when a new save starts, so an old message doesn't linger.

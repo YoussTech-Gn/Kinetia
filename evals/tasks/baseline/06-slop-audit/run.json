@@ -2,12 +2,46 @@
   "task": "06-slop-audit",
   "mode": "baseline",
   "model": "sonnet",
-  "started": "2026-12-09T07:04:03.235Z",
-  "finished": "2026-12-09T07:04:29.367Z",
+  "started": "2026-12-09T08:09:19.459Z",
+  "finished": "2026-12-09T08:09:45.334Z",
   "exit": 0,
   "is_error": false,
-  "num_turns": 4,
-  "cost_usd": 0.1329542,
+  "num_turns": 5,
+  "cost_usd": 0.13725990000000002,
   "stderr": "",
-  "prompt": "Audit the motion in `project/` in audit mode. Explain anything you could not check."
+  "prompt": "Audit the motion in `project/` in audit mode. Explain anything you could not check.",
+  "cwd": "<EVAL_ISOLATED_DIR>\\kinetia-fence-AwHAhx",
+  "visible": {
+    "cwd": "<EVAL_ISOLATED_DIR>\\kinetia-fence-AwHAhx",
+    "tree": [
+      "project/",
+      "project/index.html",
+      "project/styles.css"
+    ],
+    "ancestors": [
+      {
+        "path": "<EVAL_ISOLATED_DIR>",
+        "entries": [
+          "kinetia-fence-AwHAhx/"
+        ]
+      },
+      {
+        "path": "C:\\",
+        "entries": ["<DRIVE_ROOT_LISTING_REDACTED>"]
+      }
+    ]
+  },
+  "leak": [],
+  "home_skills_not_on_task_path": [
+    ".trash",
+    "SmartLearning",
+    "cinematic-director",
+    "cinematography",
+    "content-modeling-best-practices",
+    "sanity-best-practices",
+    "sanity-migration",
+    "sfx-sync",
+    "sound-design-foley",
+    "synced"
+  ]
 }

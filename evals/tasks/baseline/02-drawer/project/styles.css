@@ -12,33 +12,24 @@ header { display: flex; gap: 8px; padding: 12px; }
   background: #fff;
   box-shadow: 0 0 24px rgb(0 0 0 / 0.2);
 
-  /* Closed: parked off-screen on the side the drawer is anchored to. */
-  --drawer-offscreen: 100%;
-  transform: translateX(var(--drawer-offscreen));
+  /* Closed: parked off the edge it is anchored to. +1 = right edge (LTR). */
+  --drawer-dir: 1;
+  transform: translateX(calc(var(--drawer-dir) * 100%));
+  /* visibility flips only after the slide-out ends, so the closed drawer
+     leaves the tab order and the accessibility tree. */
   visibility: hidden;
-  /* Visibility flips only after the slide-out ends, so the drawer stays
-     visible while leaving but is removed from tab order and screen readers. */
-  transition: transform 250ms ease, visibility 0s linear 250ms;
+  transition: transform 250ms ease-out, visibility 0s linear 250ms;
 }
-/* inline-end is the left edge in RTL, so "off-screen" points the other way. */
-:root[dir="rtl"] .drawer { --drawer-offscreen: -100%; }
+/* In RTL the end edge is the left one, so the drawer leaves to the left. */
+[dir="rtl"] .drawer { --drawer-dir: -1; }
 
 .drawer.is-open {
   transform: none;
   visibility: visible;
-  transition: transform 250ms ease, visibility 0s;
+  transition: transform 250ms ease-out, visibility 0s;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* No sliding: a short fade keeps the state change visible without movement. */
   .drawer,
-  .drawer.is-open {
-    transform: none;
-    opacity: 0;
-    transition: opacity 120ms linear, visibility 0s linear 120ms;
-  }
-  .drawer.is-open {
-    opacity: 1;
-    transition: opacity 120ms linear, visibility 0s;
-  }
+  .drawer.is-open { transition: none; }
 }

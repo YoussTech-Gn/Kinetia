@@ -134,3 +134,11 @@ On 2026-12-04 the core [shorthand rule](https://stylelint.io/user-guide/rules/de
 - **Context:** `PLAN.md` deferred native Compose and SwiftUI. Five of the nine studied sources cover Compose or Flutter, and none covers SwiftUI.
 - **Decision:** Kinetia 2.0 adds `references/compose.md` and `references/flutter.md` as adapters, with kt and dart token files. SwiftUI is out of scope for 2.0. Adapters decide which smallest API fits the motion and state its lifecycle; they add no new shared numbers.
 - **Consequences:** Token parity is enforced across css, ts, kt and dart. The `SKILL.md` description mentions Compose and Flutter only if the round3 trigger run passes (D-16). SwiftUI work needs a new decision.
+
+## D-26 · Layer 2 runs do not share a temp parent · ACCEPTED
+
+- **Status:** ACCEPTED
+- **Date:** 2026-12-09
+- **Context:** D-11 copied every task to `%TEMP%\kinetia-evals\<mode>\<task>`. The day 20 baseline for task 08 wrote that it read a Kinetia skill in a sibling eval folder. That folder was a leftover `with-skill` copy under the same parent. Walking up from a temp directory inside the user profile also lists `%USERPROFILE%\.claude\skills`.
+- **Decision:** Each run gets its own directory under `<EVAL_ISOLATED_DIR>\` (or the temp dir only if that path's ancestors do not already list a skill). Baseline has no `.claude` directory. With-skill still copies `skills/kinetia` to `.claude/skills/kinetia` inside that run only. Before the agent starts, the runner lists the work tree and each ancestor's direct children. It aborts if that listing, or a sibling directory named like an eval run, contains `.claude/skills` or a `kinetia/SKILL.md` other than the with-skill copy. The listing is stored in `run.json`. CLI flags stay the ones in D-11. Claude may still load skills from the home config; that directory is not on the task path, and it has no Kinetia skill. The old `kinetia-evals` tree is deleted when a run starts.
+- **Consequences:** A baseline that can see Kinetia is not a baseline. Do not put the two modes under one parent again.

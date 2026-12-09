@@ -1,12 +1,8 @@
 # 02-drawer (baseline) final answer
 
-The drawer now slides in and out with CSS only. I didn't open it in a browser, so I haven't seen it run. I changed only `project/styles.css`, and the toggle script is untouched.
+I added the slide motion in `project/styles.css` only. I didn't open the page in a browser or test it, and `index.html` and its toggle script are unchanged.
 
-**Choices**
-- **Transition instead of `display`.** `display: none` can't animate, so the drawer is always rendered. When closed it sits off-screen with `visibility: hidden`. The visibility change is delayed until the slide-out ends, so the drawer stays visible while leaving. After that, its links drop out of tab order and screen readers.
-- **Quick open and close.** I used a `transition` rather than a keyframe animation. If you close the drawer mid-slide-in, the browser reverses from its current position. There's no jump to the start and no waiting for the first animation to finish. Visibility turns on immediately when opening, so the drawer is never invisible while sliding in.
-- **Arabic (RTL).** The drawer is anchored with `inset-inline-end`, so it moves to the left edge in RTL. The off-screen offset comes from one variable, `--drawer-offscreen`, set to `100%` by default and `-100%` under `:root[dir="rtl"]`. The existing "Toggle RTL" button therefore works at runtime with no JavaScript changes.
-- **Reduced motion.** With `prefers-reduced-motion: reduce`, nothing moves. The drawer fades in and out over 120ms, so the state change is still visible. The same delayed-visibility logic applies.
-- **Timing.** The slide takes 250ms with `ease`. The duration is written in two places per rule (transform and the delayed visibility), so change both together.
-
-I didn't add a test, which the code rules ask for on new rules. This is a visual-only CSS change, and the repo has no test setup for it.
+- **Transition, not keyframes.** The drawer is always rendered and parked off-screen with a `transform`. The `is-open` class slides it in and out over 250ms. If someone opens and closes it quickly, a transition reverses from wherever the drawer currently is. A keyframe animation would jump to the start of the other animation. The drawer also stays on the GPU-friendly `transform` rather than animating layout.
+- **`display: none` removed.** It can't be animated, so I replaced it with `visibility: hidden`. That keeps a closed drawer out of the tab order and the accessibility tree. The visibility flip is delayed by 250ms on close, so the slide-out stays visible. On open it flips immediately. A reopen mid-close therefore doesn't wait.
+- **RTL.** The drawer is anchored with `inset-inline-end`, so in Arabic it sits on the left. A `--drawer-dir` variable is `1` by default and `-1` under `[dir="rtl"]`, so it slides out toward its own edge. The existing "Toggle RTL" button changes `dir` while the page is open, and the drawer follows it.
+- **Reduced motion.** Under `prefers-reduced-motion: reduce`, transitions are off. The drawer still appears and disappears, but instantly, so nothing slides.

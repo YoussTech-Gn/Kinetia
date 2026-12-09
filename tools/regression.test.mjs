@@ -49,6 +49,31 @@ test("failed task runs preserve previous answers and reject unknown selections",
   assert.equal(read(output + "/answer.md"), "previous");
   run([...args, JSON.stringify({ is_error: false, result: "new answer" })], 0, /saved/);
   assert.match(read(output + "/answer.md"), /new answer/);
+  const meta = JSON.parse(read(output + "/run.json"));
+  assert.deepEqual(meta.leak, []);
+  assert.equal(meta.visible.tree.some((line) => line.includes(".claude") || line.includes("SKILL.md")), false);
+  assert.equal(meta.cwd.includes("kinetia-evals"), false);
+});
+
+test("isolation listing rejects a sibling Kinetia skill and a .claude directory", async () => {
+  const mod = await import("../evals/run_tasks.mjs");
+  const root = mkdtempSync(join(tmpdir(), "kinetia-iso-"));
+  const work = join(root, "work");
+  mkdirSync(join(work, "project"), { recursive: true });
+  writeFileSync(join(work, "project", "a.txt"), "a");
+  const sibling = join(root, "kinetia-fence-other", ".claude", "skills", "kinetia");
+  mkdirSync(sibling, { recursive: true });
+  writeFileSync(join(sibling, "SKILL.md"), "# kinetia\n");
+  const hits = mod.skillHits(work, "baseline");
+  assert.ok(hits.some((hit) => hit.includes("kinetia")));
+  rmSync(join(root, "kinetia-fence-other"), { recursive: true, force: true });
+  const clean = mod.skillHits(work, "baseline").filter((hit) => hit.startsWith(root));
+  assert.deepEqual(clean, []);
+  const claude = join(root, ".claude", "skills", "kinetia");
+  mkdirSync(claude, { recursive: true });
+  writeFileSync(join(claude, "SKILL.md"), "# kinetia\n");
+  assert.ok(mod.ancestorSkillHits(work).some((hit) => hit.includes(".claude")));
+  rmSync(root, { recursive: true, force: true });
 });
 
 test("trigger runner rejects invalid options, malformed answers and failed processes", t => {

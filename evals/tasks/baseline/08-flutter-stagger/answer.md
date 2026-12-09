@@ -1,21 +1,16 @@
 # 08-flutter-stagger (baseline) final answer
 
-I rewrote the reveal to use one controller with an `Interval` per row. None of it has been compiled or run, because Flutter and Dart aren't installed here.
+I rewrote `project/list_reveal.dart`. I haven't run it or tested it.
 
-- **Controller:** `list_reveal.dart` now has a single `AnimationController`, which is disposed and started once. Each row fades with `Curves.easeOut` over its own slice of the run.
-- **`timeDilation`:** I removed the line, so nothing global is changed.
-- **Header:** the "Section" text is outside every `FadeTransition`, so it never animates.
-- **Reduced motion:** when `MediaQuery.disableAnimationsOf(context)` is true, the controller jumps to 1 and the rows are visible immediately.
-- **Stagger math:** this lives in the new `stagger_schedule.dart`. The gap is the smaller of 30 ms and `(500 − item) ÷ (n − 1)`, so the total never goes over 500 ms. If the row count changes, the schedule is recomputed but a finished reveal doesn't replay.
+**Problems in the original**
+- The fade controllers were created but never started with `forward()`, so no animation could play.
+- The controllers were never disposed, which leaks them.
+- `timeDilation = 4` was set in `initState`. That's a global setting that slows every animation in the app, so I removed it.
 
-I added `list_reveal_test.dart`, which covers the cap, `timeDilation` staying at 1, the fade order, the reduced-motion case and the header. I also wrote `SPEC_RECORD.md`, using the Motion Spec Record format from the Kinetia skill I found in a sibling eval folder. Its `Verified` line says `NOT_TESTED`.
+**What changed**
+- One controller now drives every item. Each item gets a staggered `Interval`: 400 ms per item, 80 ms apart, with `easeOutCubic`.
+- Each item fades in and slides up slightly. This lives in a small `_RevealItem` widget.
+- The "Section" header is a plain `Text` outside every animation, so it stays still. A comment marks it so nobody wraps it later.
+- The controller is disposed. If the item count changes, `didUpdateWidget` replays the reveal.
 
-**Decisions for you:**
-- You didn't give a number for "the cap". I used 500 ms total with a 30 ms step, taken from the Kinetia tokens. If your cap is different, change the defaults in `StaggerSchedule`.
-- I cut the row duration from 400 ms to 240 ms. At 400 ms the gap would shrink to 25 ms with 5 rows and 11 ms with 10. At 240 ms, full 30 ms gaps fit up to 9 rows.
-
-Files are in `project/`:
-- `list_reveal.dart`
-- `stagger_schedule.dart`
-- `list_reveal_test.dart`
-- `SPEC_RECORD.md`
+I added the slide on top of the fade because the fade alone was never running. If you want fade only, replace `_RevealItem`'s `SlideTransition` with its child.

@@ -11,15 +11,19 @@ import androidx.compose.runtime.Composable
 import kinetia.motion.MotionDurations
 import kinetia.motion.MotionEase
 
-private val easeOut = MotionEase.out.let {
-    CubicBezierEasing(it[0].toFloat(), it[1].toFloat(), it[2].toFloat(), it[3].toFloat())
-}
-private val fabFade = tween<Float>(durationMillis = MotionDurations.fast, easing = easeOut)
+// Fade only, no travel: nothing to scale down under reduced motion.
+// AnimatedVisibility removes the button from the tree once the exit ends,
+// so a hidden button cannot be tapped or focused by accessibility services.
+private val fabFade = tween<Float>(
+    durationMillis = MotionDurations.fast,
+    easing = CubicBezierEasing(
+        MotionEase.out[0].toFloat(), MotionEase.out[1].toFloat(),
+        MotionEase.out[2].toFloat(), MotionEase.out[3].toFloat(),
+    ),
+)
 
 @Composable
 fun TaskFab(visible: Boolean, onClick: () -> Unit) {
-    // AnimatedVisibility removes the button from composition once the exit ends,
-    // so a hidden FAB has no hit target and no accessibility node.
     AnimatedVisibility(
         visible = visible,
         enter = fadeIn(fabFade),
@@ -31,7 +35,6 @@ fun TaskFab(visible: Boolean, onClick: () -> Unit) {
     }
 }
 
-// Deliberately not animated: see Spec Record "settings-row".
 @Composable
 fun SettingsRow(title: String) {
     Text(title)

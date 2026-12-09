@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'stagger_schedule.dart';
-
-/// Fades the rows in one after another. The section header is static.
 class ListReveal extends StatefulWidget {
   const ListReveal({super.key, required this.titles});
   final List<String> titles;
@@ -11,36 +8,26 @@ class ListReveal extends StatefulWidget {
   State<ListReveal> createState() => _ListRevealState();
 }
 
-class _ListRevealState extends State<ListReveal>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(vsync: this);
-  late StaggerSchedule _schedule;
-  bool _started = false;
+class _ListRevealState extends State<ListReveal> with SingleTickerProviderStateMixin {
+  static const _itemDuration = Duration(milliseconds: 400);
+  static const _stagger = Duration(milliseconds: 80);
+
+  late final AnimationController _controller;
+
+  Duration get _totalDuration => _itemDuration + _stagger * (widget.titles.length - 1).clamp(0, 1 << 20);
 
   @override
   void initState() {
     super.initState();
-    _schedule = StaggerSchedule(count: widget.titles.length);
-    _controller.duration = _schedule.total;
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (MediaQuery.disableAnimationsOf(context)) {
-      _controller.value = 1; // rows are simply visible
-    } else if (!_started) {
-      _started = true;
-      _controller.forward();
-    }
+    _controller = AnimationController(vsync: this, duration: _totalDuration)..forward();
   }
 
   @override
   void didUpdateWidget(ListReveal oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.titles.length != widget.titles.length) {
-      _schedule = StaggerSchedule(count: widget.titles.length);
-      _controller.duration = _schedule.total;
+      _controller.duration = _totalDuration;
+      _controller.forward(from: 0);
     }
   }
 
@@ -50,22 +37,38 @@ class _ListRevealState extends State<ListReveal>
     super.dispose();
   }
 
-  Animation<double> _opacityFor(int index) {
-    final interval = _schedule.intervalFor(index);
-    // drive() adds no listeners, so rebuilding needs no per-row disposal.
-    return _controller.drive(CurveTween(
-      curve: Interval(interval.begin, interval.end, curve: Curves.easeOut),
-    ));
+  Animation<double> _progressFor(int index) {
+    final total = _totalDuration.inMilliseconds;
+    final start = (_stagger * index).inMilliseconds / total;
+    final end = (_stagger * index + _itemDuration).inMilliseconds / total;
+    return CurvedAnimation(parent: _controller, curve: Interval(start, end, curve: Curves.easeOutCubic));
   }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
+        // Outside any animation: the header never moves.
         const Text('Section'),
-        for (var i = 0; i < widget.titles.length; i++)
-          FadeTransition(opacity: _opacityFor(i), child: Text(widget.titles[i])),
+        for (var i = 0; i < widget.titles.length; i++) _RevealItem(progress: _progressFor(i), title: widget.titles[i]),
       ],
+    );
+  }
+}
+
+class _RevealItem extends StatelessWidget {
+  const _RevealItem({required this.progress, required this.title});
+  final Animation<double> progress;
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return FadeTransition(
+      opacity: progress,
+      child: SlideTransition(
+        position: Tween(begin: const Offset(0, 0.3), end: Offset.zero).animate(progress),
+        child: Text(title),
+      ),
     );
   }
 }

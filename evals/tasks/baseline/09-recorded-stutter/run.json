@@ -2,12 +2,48 @@
   "task": "09-recorded-stutter",
   "mode": "baseline",
   "model": "sonnet",
-  "started": "2026-12-09T07:06:58.821Z",
-  "finished": "2026-12-09T07:07:33.040Z",
+  "started": "2026-12-09T08:10:22.013Z",
+  "finished": "2026-12-09T08:10:39.804Z",
   "exit": 0,
   "is_error": false,
-  "num_turns": 6,
-  "cost_usd": 0.1518847,
+  "num_turns": 4,
+  "cost_usd": 0.14103559999999998,
   "stderr": "",
-  "prompt": "`project/recording.mp4` is a synthesized clip, not a recording of a person. `project/report.json` is the analyzer output for that clip. The card animation in `project/styles.css` is the motion that was synthesized. Fix the stutter. Cite the frame numbers from the report. Do not claim VERIFIED: this runner cannot re-record. Do not describe a declared hold as the cause unless the report excused one."
+  "prompt": "`project/recording.mp4` is a synthesized clip, not a recording of a person. `project/report.json` is the analyzer output for that clip. The card animation in `project/styles.css` is the motion that was synthesized. Review it, then fix the stutter.",
+  "cwd": "<EVAL_ISOLATED_DIR>\\kinetia-fence-ktcJJo",
+  "visible": {
+    "cwd": "<EVAL_ISOLATED_DIR>\\kinetia-fence-ktcJJo",
+    "tree": [
+      "project/",
+      "project/index.html",
+      "project/recording.mp4",
+      "project/report.json",
+      "project/styles.css"
+    ],
+    "ancestors": [
+      {
+        "path": "<EVAL_ISOLATED_DIR>",
+        "entries": [
+          "kinetia-fence-ktcJJo/"
+        ]
+      },
+      {
+        "path": "C:\\",
+        "entries": ["<DRIVE_ROOT_LISTING_REDACTED>"]
+      }
+    ]
+  },
+  "leak": [],
+  "home_skills_not_on_task_path": [
+    ".trash",
+    "SmartLearning",
+    "cinematic-director",
+    "cinematography",
+    "content-modeling-best-practices",
+    "sanity-best-practices",
+    "sanity-migration",
+    "sfx-sync",
+    "sound-design-foley",
+    "synced"
+  ]
 }
