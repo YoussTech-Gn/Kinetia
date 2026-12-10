@@ -71,3 +71,50 @@ None of these settings were changed.
   - Close (`3.35–3.56 s`): `3458–3533 ms`, **`10` frames**, `capture_adequate: PASS`, `still_runs: PASS` (`runs: []`).
 
 The analyzer was **not** modified. Proposals for `maxFps` (120 Hz devices) and scale-check warnings go into [GEMINI_SUGGESTIONS.md](GEMINI_SUGGESTIONS.md).
+
+---
+
+# Task B: Denser capture — 5 takes of open + ~0.6 s hold + close
+
+Date: 2026-12-10 · Phone: `SERIAL_REDACTED` (`Pacman` / `A142`, `window_animation_scale=0.5`, `120 Hz`, Expo Go 58.0.6 dev mode loading untouched `<DAFTAR_DIR>\daftar-blind2`).
+
+## Exact commands (same sequence across all 5 takes)
+
+All 5 takes used the exact same sequence inside one `adb shell` session (open FAB `Nouvelle opération` at `976 2266` after `0.4 s`, hold `0.6 s`, close via dimmed backdrop at `540 200`, settle `0.8 s`), varying only `screenrecord` capture flags:
+
+1. **Take 1 (`default`):**
+   ```bash
+   adb -s SERIAL_REDACTED shell 'screenrecord --time-limit 4 /sdcard/kinetia-take1.mp4 >/dev/null 2>&1 & pid=$!; sleep 0.4; input tap 976 2266; sleep 0.6; input tap 540 200; sleep 0.8; wait $pid'
+   ```
+2. **Take 2 (`--bit-rate 12000000`):**
+   ```bash
+   adb -s SERIAL_REDACTED shell 'screenrecord --time-limit 4 --bit-rate 12000000 /sdcard/kinetia-take2.mp4 >/dev/null 2>&1 & pid=$!; sleep 0.4; input tap 976 2266; sleep 0.6; input tap 540 200; sleep 0.8; wait $pid'
+   ```
+3. **Take 3 (`--size 540x1206`):**
+   ```bash
+   adb -s SERIAL_REDACTED shell 'screenrecord --time-limit 4 --size 540x1206 /sdcard/kinetia-take3.mp4 >/dev/null 2>&1 & pid=$!; sleep 0.4; input tap 976 2266; sleep 0.6; input tap 540 200; sleep 0.8; wait $pid'
+   ```
+4. **Take 4 (`--size 540x1206 --bit-rate 12000000`, own choice #1):**
+   ```bash
+   adb -s SERIAL_REDACTED shell 'screenrecord --time-limit 4 --size 540x1206 --bit-rate 12000000 /sdcard/kinetia-take4.mp4 >/dev/null 2>&1 & pid=$!; sleep 0.4; input tap 976 2266; sleep 0.6; input tap 540 200; sleep 0.8; wait $pid'
+   ```
+5. **Take 5 (`--bit-rate 4000000`, own choice #2):**
+   ```bash
+   adb -s SERIAL_REDACTED shell 'screenrecord --time-limit 4 --bit-rate 4000000 /sdcard/kinetia-take5.mp4 >/dev/null 2>&1 & pid=$!; sleep 0.4; input tap 976 2266; sleep 0.6; input tap 540 200; sleep 0.8; wait $pid'
+   ```
+
+## Comparison table (default analyzer thresholds, no tuning)
+
+| Take | Capture flags (resolution) | `ffprobe` duration | Encoded frames (`nb_frames`) | Open `--window` | Open active / still / `capture_adequate` | Close `--window` | Close active / still / `capture_adequate` |
+|---|---|---:|---:|---|---|---|---|
+| Take 1 | `default` (`1084×2412`) | `1.031 s` | `35` | `0.19-0.43` | `5` active / `0` still / `SKIPPED` (`290–357 ms`) | `0.84-1.03` | `6` active / `0` still / `SKIPPED` (`923–1007 ms`) |
+| Take 2 | `--bit-rate 12000000` (`1084×2412`) | `1.070 s` | `37` | `0.24-0.48` | `6` active / `0` still / `SKIPPED` (`323–407 ms`) | `0.89-1.07` | `5` active / `0` still / `SKIPPED` (`973–1040 ms`) |
+| Take 3 | `--size 540x1206` (`540×1206`) | `0.798 s` | `36` | `0.04-0.26` | `5` active / `0` still / `SKIPPED` (`123–190 ms`) | `0.62-0.80` | `5` active / `0` still / `SKIPPED` (`703–770 ms`) |
+| Take 4 | `--size 540x1206 --bit-rate 12000000` (`540×1206`) | `1.009 s` | `36` | `0.24-0.48` | `6` active / `0` still / `SKIPPED` (`323–407 ms`) | `0.84-1.01` | `4` active / `0` still / `SKIPPED` (`923–973 ms`) |
+| **Take 5 (kept as v2)** | **`--bit-rate 4000000` (`1084×2412`)** | **`1.080 s`** | **`37`** | **`0.27-0.51`** | **`7` active / `0` still / `SKIPPED` (`353–453 ms`)** | **`0.87-1.08`** | **`6` active / `0` still / `SKIPPED` (`953–1037 ms`)** |
+
+## Outcome and kept artifacts
+
+- **No take reached 8 active frames per window** at default analyzer settings (`maxFps = 60`, `motionThreshold = 0.15`). Best count: **Take 5 (`--bit-rate 4000000`) with `7` active frames open and `6` active frames close** (`0` still frames inside each isolated window). Thresholds were **not** tuned to pass.
+- **Kept locally (never pushed):** Take 5 was saved as `evals/results/day24/daftar-sheet-v2.mp4` with `daftar-sheet-v2.events.json`, `report.json`, `sheet.png` (`42` tiles at `step=1`, `1,221,907` bytes), and `sheet.index.json`. Takes 1–4 `.mp4` files were deleted from disk immediately (privacy: clips show shop ledger names and balances).
+- **Note on full-clip `report.json` (`daftar-sheet-v2.mp4`):** Full-clip analyzer exited `1` with `POSSIBLE FREEZE OR STUTTER: still frames 28-56 (467-933 ms)` (`capture_adequate: PASS`, `sourceFps: 34.27`, `windowFrames: 42`, `single_motion: PASS` because the `517 ms` open-hold gap is below `maxGapMs = 600 ms`). Visually confirmed in `sheet.png`: tiles `0–6` are the open slide, tiles `7–35` (red-bordered `frames 28–56`) are the intentional ~0.5–0.6 s pause while the sheet waits open for the backdrop close tap, and tiles `36–41` are the close slide. Neither claims jank is real nor fake (Expo Go dev mode, `window_animation_scale=0.5`).

@@ -1,0 +1,11 @@
+{
+  "clock": "video_ms",
+  "offset": {
+    "status": "UNVERIFIED",
+    "note": "Scheduled from sleeps inside one adb shell session (screenrecord --time-limit 4 --bit-rate 4000000; open tap at 976,2266 after 0.4s; backdrop close tap at 540,200 after 0.6s hold), not measured against frame 0."
+  },
+  "events": [
+    { "name": "open", "t": 400, "x": 976, "y": 2266 },
+    { "name": "close", "t": 1000, "x": 540, "y": 200 }
+  ]
+}
