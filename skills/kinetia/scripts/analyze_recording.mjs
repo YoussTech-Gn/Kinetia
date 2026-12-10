@@ -12,6 +12,7 @@ import { pathToFileURL } from "node:url";
 
 export const DEFAULTS = {
   maxFps: 60,
+  highRefreshMaxFps: 120,
   minFps: 24,
   fallbackFps: 30,
   scaleWidth: 320,
@@ -102,12 +103,42 @@ function probe(video) {
   };
 }
 
-function chooseFps(info, requested) {
+function probeActiveFps(video, d = DEFAULTS) {
+  const r = spawnSync("ffprobe", [
+    "-v", "error", "-select_streams", "v:0",
+    "-show_entries", "packet=pts_time", "-of", "csv=p=0", video,
+  ], { encoding: "utf8" });
+  if (r.status !== 0) return null;
+  const pts = r.stdout
+    .split(/\r?\n/)
+    .map((line) => Number(line.trim()))
+    .filter((v) => Number.isFinite(v))
+    .sort((a, b) => a - b);
+  const deltas = [];
+  for (let i = 1; i < pts.length; i++) {
+    const dt = pts[i] - pts[i - 1];
+    if (dt > 0.002 && dt < 0.05) deltas.push(dt);
+  }
+  if (deltas.length < 6) return null;
+  const med = median(deltas);
+  if (med <= 0.010) return Math.min(d.highRefreshMaxFps, 120);
+  if (med <= 0.013) return Math.min(d.highRefreshMaxFps, 90);
+  return null;
+}
+
+function chooseFps(info, requested, video, d = DEFAULTS) {
   if (requested) return requested;
+  if (!info.variableFrameRate && info.nominal > d.maxFps && info.nominal <= d.highRefreshMaxFps + 5) {
+    return Math.min(d.highRefreshMaxFps, Math.round(info.nominal));
+  }
+  if (video && d.highRefreshMaxFps > d.maxFps && (info.variableFrameRate || info.nominal > d.maxFps)) {
+    const high = probeActiveFps(video, d);
+    if (high && high > d.maxFps) return high;
+  }
   const nominal = info.nominal >= 1 ? info.nominal : info.avg;
-  if (!(nominal > 0)) return DEFAULTS.fallbackFps;
-  if (nominal < DEFAULTS.minFps) return nominal;
-  return Math.min(DEFAULTS.maxFps, nominal);
+  if (!(nominal > 0)) return d.fallbackFps;
+  if (nominal < d.minFps) return nominal;
+  return Math.min(d.maxFps, nominal);
 }
 
 function readFrames(video, fps, scaleWidth, window) {
@@ -513,7 +544,7 @@ function summaryLine(findings, startMs, endMs) {
 
 function parameterSnapshot(d, fps) {
   return {
-    fps, motionThreshold: d.motionThreshold, stillFactor: d.stillFactor, minStillMs: d.minStillMs,
+    fps, maxFps: d.maxFps, highRefreshMaxFps: d.highRefreshMaxFps, motionThreshold: d.motionThreshold, stillFactor: d.stillFactor, minStillMs: d.minStillMs,
     freezeMs: d.freezeMs, jumpFactor: d.jumpFactor, jumpPartial: d.jumpPartial, maxGapMs: d.maxGapMs,
     pixelThreshold: d.pixelThreshold, scaleWidth: d.scaleWidth, padMs: d.padMs, minWindowFrames: d.minWindowFrames,
     holdCoverage: d.holdCoverage, maxHoldShare: d.maxHoldShare, holdTolFrames: d.holdTolFrames,
@@ -601,7 +632,7 @@ export async function analyzeFile(video, options) {
   }
   const info = probe(video);
   if (!info) return { exitCode: 3, error: "video has no duration or no video stream" };
-  const fps = chooseFps(info, options.fps);
+  const fps = chooseFps(info, options.fps, video, options.defaults);
   const decoded = await readFrames(video, fps, options.scaleWidth, options.window);
   if (decoded.error) return { exitCode: 3, error: decoded.error };
   const diffs = diffFrames(decoded.frames, options.defaults.pixelThreshold);
@@ -650,7 +681,7 @@ function defaultsFrom(flags) {
     "pixel-threshold": "pixelThreshold", "scale-width": "scaleWidth", "pad-ms": "padMs",
     "max-gap-ms": "maxGapMs", "min-window-frames": "minWindowFrames", "hold-coverage": "holdCoverage",
     "max-hold-share": "maxHoldShare", "hold-tol-frames": "holdTolFrames", "duration-high": "durationHigh",
-    "duration-low": "durationLow",
+    "duration-low": "durationLow", "high-refresh-max-fps": "highRefreshMaxFps",
   };
   for (const [flag, key] of Object.entries(map)) if (flags[flag] != null) d[key] = Number(flags[flag]);
   return d;
@@ -665,7 +696,7 @@ async function main() {
   const names = ["fps", "window", "holds", "hold-source", "expect-ms", "interrupt-at", "out", "out-dir",
     "motion-threshold", "still-factor", "min-still-ms", "freeze-ms", "jump-factor", "jump-partial",
     "pixel-threshold", "scale-width", "pad-ms", "max-gap-ms", "min-window-frames", "hold-coverage",
-    "max-hold-share", "hold-tol-frames", "duration-high", "duration-low"];
+    "max-hold-share", "hold-tol-frames", "duration-high", "duration-low", "high-refresh-max-fps"];
   let values;
   let positionals;
   try {

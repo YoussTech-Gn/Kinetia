@@ -330,3 +330,20 @@ test("the contact sheet and its index are written", () => {
   assert.ok(index.length >= 8);
   assert.ok(index[0].frame >= 0);
 });
+
+test("120 fps high-refresh motion auto-selects 120 fps and passes capture_adequate", () => {
+  // 13-frame (~108 ms) motion at 120 fps: would drop below 8 frames if clamped to 60 fps.
+  const xs = linear(13, 20, 260);
+  const video = encode("smooth120.mp4", framesFrom(sequence(120, xs)), 120);
+  const run = analyze(video);
+  assert.equal(run.status, 0, run.stderr + JSON.stringify(one(run.report, "still_runs")));
+  assert.equal(run.report.evidence.analysis.fps, 120);
+  assert.equal(one(run.report, "capture_adequate").status, "PASS");
+  assert.equal(one(run.report, "still_runs").status, "PASS");
+});
+
+test("60 fps motion stays at 60 fps and is never upsampled to 120 fps", () => {
+  const run = analyze(smooth60);
+  assert.equal(run.report.evidence.analysis.fps, 60);
+  assert.equal(one(run.report, "still_runs").status, "PASS");
+});
