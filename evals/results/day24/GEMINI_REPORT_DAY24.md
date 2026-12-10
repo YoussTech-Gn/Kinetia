@@ -150,3 +150,111 @@ note: SKILL.md body 1095 words, description 698 chars
 3. **لم أعدّل نص `skills/kinetia/SKILL.md` أو أي ملف في `skills/kinetia/references/*.md` (بما في ذلك `sources.md`)، ولم ألصق كتل `DESIGN_day24_improvements.md` (بما فيها `docs/BENCHMARK.md`):** هذه الملفات والكتل من اختصاص Claude/Cursor حسب القواعد الصارمة. لهذا أيضاً بقي G13 عند عدّ ما قبل S6 (`1095` كلمة).
 4. **لم أطبّق أي اقتراح من `GEMINI_SUGGESTIONS.md` (مثل إصلاح `1.0`/`0.0` في `motion-tokens.kt` أو تعديل منحنى `ease-in` أو عتبة الـ fling):** التزاماً بقاعدة "التفكير مسموح، تغيير الخطة غير مسموح".
 5. **لم أنفّذ `git push` أو `tag` أو `release` أو D-25، ولم أضف الملفين غير المتتبَّعين (`GEMINI_HANDOFF_DAY24.md`, `DESIGN_day24_improvements.md`) إلى git، ولم ألمس مستودعي Provenia أو Lumeni.**
+
+---
+
+# الجولة الثانية — Day 24 (بحث منحنيات الخروج + G14 + إتمام المتبقي، 2026-12-10)
+
+الفرع المحلي: `kinetia-2.0` (لا `push` ولا `tag` ولا `release` ولا D-25). لم يُعدَّل جسم `skills/kinetia/SKILL.md` ولا نص أي ملف داخل `skills/kinetia/references/*.md`، ولم تُغيَّر قيمة `--motion-ease-in` في أي ملف، ولم يُعدَّل fixture المهمة 09، ولم تُشغَّل جولات G5 المدفوعة، ولم يُلمَس مستودعا Provenia أو Lumeni.
+
+---
+
+## 1. جدول بحث منحنيات الخروج (Exit Easing) — المصادر الأولية السبعة (Task 1)
+
+التقرير الكامل (بما فيه السكربت وجدول التقدّم المفصّل و «ما تتفق عليه المصادر» و «ما لا تتفق عليه» والتوصية الموسومة بالرأي): [EXIT_CURVE_RESEARCH.md](EXIT_CURVE_RESEARCH.md).
+
+- **التحقق من `cubic-bezier(0.4, 0, 1, 1)` على صفحات Material:**
+  - على **Material Design 2** (`https://m2.material.io/design/motion/speed.html` و `mdc-animation/_animation.scss`): **VERIFIED** (`cubic-bezier(0.4, 0.0, 1, 1)`).
+  - على **Material Design 3** (`https://m3.material.io/styles/motion/easing-and-duration/tokens-specs` و `MotionTokens.kt`): **DIFFERS** — `(0.4, 0, 1, 1)` أصبحت `legacy-accelerate`، ومنحنيات الخروج النشطة هي `emphasized.accelerate` = `cubic-bezier(0.3, 0.0, 0.8, 0.15)` و `standard.accelerate` = `cubic-bezier(0.3, 0, 1, 1)` (مع انتقال M3 Expressive لنظام نوابض `MotionScheme`).
+
+| النظام | الرابط الأولي وتاريخ الفتح (`2026-12-10`) | المنحنى (Curve) | نطاق المدة (Duration) | المسافة عند 25% / 50% / 75% / 90% |
+|---|---|---|---|---|
+| **Apple** (HIG + SwiftUI + UIKit + Core Animation) | `developer.apple.com/.../motion`, `swiftui/animation/default`, `uikit/.../animationcurve`, `quartzcore/.../easein` | HIG بلا أرقام؛ SwiftUI `default` نابض (`response: 0.55, dampingFraction: 1.0`)؛ UIKit افتراضي `easeInOut`؛ CA `easeIn`: `(0.42, 0, 1, 1)` (بلا قاعدة صريحة للخروج) | لا يوجد نطاق مدة محدد للخروج | CA `easeIn`: `9.3% / 31.5% / 62.2% / 83.9%` |
+| **Material Design 3** | `m3.material.io/styles/motion/easing-and-duration/{tokens-specs,applying-easing-and-duration}`, `MotionTokens.kt`, `MotionScheme.kt` | خروج دائم: `emphasized.accelerate` `(0.3, 0, 0.8, 0.15)` و `standard.accelerate` `(0.3, 0, 1, 1)`؛ خروج مؤقت: `emphasized` (`0.2, 0, 0, 1` ويب)؛ M3 Expressive: نوابض | `200ms` (`short4`) للخروج (مقابل دخول `400ms` أو `250ms`) | `emphasized`: `3.5% / 15.4% / 40.6% / 68.3%`<br>`standard`: `12.9% / 37.2% / 66.8% / 86.3%` |
+| **Material Design 2** (K50) | `m2.material.io/design/motion/speed.html`, `mdc-animation/_animation.scss` | `accelerated` (`exit-permanent`): `(0.4, 0, 1, 1)`؛ `sharp` (`exit-temporary`): `(0.4, 0, 0.6, 1)` | `200–250ms` (أقصر بـ 50ms من الدخول) | `accelerate`: `9.9% / 32.5% / 63.0% / 84.4%` |
+| **Microsoft Fluent 2** (Fluent UI v9 + WinUI 3) | `fluent2.microsoft.design/motion`, `learn.microsoft.com/.../timing-and-easing`, `fluentui/.../{curves,durations,Slide,Fade}.ts` | `curveAccelerateMin` `(0.8, 0, 0.78, 1)`، `curveAccelerateMid` `(1, 0, 1, 1)` (WinUI exit)، `curveAccelerateMax` `(0.9, 0.1, 1, 0.2)` (`Fade` يستخدم `curveEasyEase`) | مقياس `50–500ms`؛ WinUI `83/167/250ms`؛ `Slide`/`Fade` افتراضي `200ms` | `Min`: `3.8% / 18.9% / 57.0% / 91.7%`<br>`Mid`: `2.4% / 11.0% / 30.9% / 55.4%`<br>`Max`: `3.1% / 7.7% / 17.0% / 31.8%` |
+| **IBM Carbon** | `carbon-website/.../motion/overview.mdx`, `@carbon/motion/tokens/{motion,surfaces}.tokens.json` | خروج دائم: Productive `(0.2, 0, 1, 0.9)`، Expressive `(0.4, 0.14, 1, 1)`؛ خروج مؤقت (side panel): `standard` | `70–700ms` (الـ surfaces تتشارك مدة الدخول والخروج: `110/150/240ms`) | Prod: `15.0% / 38.5% / 65.5% / 83.8%`<br>Expr: `15.2% / 38.6% / 67.2% / 86.3%` |
+| **Atlassian (ADS)** | `atlassian.design/foundations/motion`, `.../applying-motion` | خروج عام: `in.practical` `(0.6, 0, 0.8, 0.6)`؛ لوحات جانبية (`panel`/`sidenav` exit في CSS): `out-quart` `(0.25, 1, 0.5, 1)` | `100–200ms` (`xshort` 100ms للـ popup؛ `medium` 200ms للـ modal/flag، أقل 50–100ms من الدخول) | `in.practical`: `4.0% / 18.6% / 50.1% / 79.1%` |
+| **Shopify Polaris** | `polaris.shopify.com/tokens/motion` (تحويل عام)، `polaris-react-archive/.../base/motion.ts`, `design/motion/*.mdx` | `motion-ease-in` `(0.42, 0, 1, 1)` ("Use sparingly")؛ `motion-ease` `(0.25, 0.1, 0.25, 1)` (افتراضي؛ لا قاعدة صريحة للخروج) | مقياس `0–500ms, 5000ms` (لا نطاق محدد للخروج) | `motion-ease-in`: `9.3% / 31.5% / 62.2% / 83.9%` |
+| **Kinetia مرشّح 1 (الحالي، لم يُعدَّل)** | مشتق (`G6` / `DESIGN_day24_improvements.md`) | `cubic-bezier(0.68, 0, 0.77, 0)` | أقصر بـ token واحد (`150ms` / `240ms`) | **`0.3% / 3.4% / 22.5% / 60.2%`** |
+
+---
+
+## 2. بنود الجولة الثانية مع Commit Hash
+
+| البند | الحالة | ما تم تنفيذه | Commit Hash |
+|---|---|---|---|
+| **Task 1** (Exit curve research) | **done** | فُتحت المصادر الأولية السبعة مباشرةً (HTTP + DocC JSON + مستودعات رسمية + Playwright للصفحات المعتمدة على JS مثل `m2.material.io` و `m3.material.io` و `atlassian.design`)، وحُسب جدول التقدّم بسكربت Node، وتُحقق من `(0.4, 0, 1, 1)`، وكُتب [EXIT_CURVE_RESEARCH.md](EXIT_CURVE_RESEARCH.md) دون تعديل أي token. | `bc674cc` |
+| **G14** (`motion-tokens.kt` decimal literals + fixture check) | **done** | استُبدلت الأعداد الصحيحة `0`/`1` بـ `0.0`/`1.0` في كل دوال `doubleArrayOf(...)` الثلاث داخل `skills/kinetia/assets/motion-tokens.kt` (مع إبقاء قيم `easeIn` مطابقة رياضياً دون تغيير المنحنى)، وأُضيف فحص في `tools/check_repo.mjs` يرفض أي عدد صحيح داخل `doubleArrayOf(...)` مع اختبار سلبي في `tools/regression.test.mjs` (`12/12` نجحت). | `c67336e` |
+| **G8** (مواءمة Block M1 المصحّح) | **partly done** (الـ fixture والاختبار محدَّثان؛ الجهاز الفعلي `NOT_TESTED`) | حُدّث ترتيب `decideRelease` في `evals/fixtures/gesture-release.html` ليطابق Block M1 المصحّح حرفياً: (1) `touchSlop` (`< 8px` → `tap`) أولاً، (2) سرعة الـ fling (`±500 px/s`) ثانياً مهما كانت المسافة، (3) نصف المسافة ثالثاً. وأُضيف في `tools/gesture_release.test.mjs` اختبار يثبت أن flick سريع للخلف **بعد تجاوز النصف** (`150 → 110 px`) يرجع إلى `0` واختبار الـ tap تحت الـ slop (`500` و `0.55` بلا تعديل). أُعيد فحص `adb devices -l`: فارغ → اختبار الإصبع الفعلي لا يزال `NOT_TESTED`. | `3e6d60f` |
+| **G9** (مواءمة Block R1 المصحّح) | **done** | أُضيف حقل `r1Extras` وخيار `--strict-r1` الاختياري في `evals/check_review_format.mjs` للتحقق من ذكر مستويات الشدة الثلاثة (بما فيها `HIGH: none` إلخ) وسطر `Tells:` دون كسر السلوك الافتراضي لـ G9، مع اختبارات وحدة في `tools/review_format.test.mjs` (`6/6` نجحت). | `43cbf83` |
+| **G4** (تحديث `docs/STATUS.md`) | **done** | حُدّث `docs/STATUS.md` ليعكس اكتمال العمل الميكانيكي لـ G1–G14 وبحث `EXIT_CURVE_RESEARCH.md` والقائمة الكاملة لعناصر `NOT_TESTED`. | `482f20d` |
+
+---
+
+## 3. مخرجات `node tools/check_repo.mjs` حرفياً (Verbatim) — الجولة الثانية
+
+- بعد **Task 1** (`bc674cc`):
+```text
+ok: 73 markdown files, version 2.0.0
+note: SKILL.md body 1095 words, description 698 chars
+```
+
+- بعد **G14** (`c67336e`):
+```text
+ok: 73 markdown files, version 2.0.0
+note: SKILL.md body 1095 words, description 698 chars
+```
+
+- بعد **G8** (`3e6d60f`):
+```text
+ok: 73 markdown files, version 2.0.0
+note: SKILL.md body 1095 words, description 698 chars
+```
+
+- بعد **G9** (`43cbf83`):
+```text
+ok: 73 markdown files, version 2.0.0
+note: SKILL.md body 1095 words, description 698 chars
+```
+
+- بعد **G4** (`482f20d`):
+```text
+ok: 73 markdown files, version 2.0.0
+note: SKILL.md body 1095 words, description 698 chars
+```
+
+- الفحص النهائي بعد تحديث التقرير والاقتراحات (G13 قبل لصق S6):
+```text
+ok: 73 markdown files, version 2.0.0
+note: SKILL.md body 1095 words, description 698 chars
+```
+
+---
+
+## 4. التحليل (Analysis) — الجولة الثانية
+
+### ما الذي فاجأني؟
+1. **إجماع الأنظمة السبعة ضد الانعكاس النقطي الحاد:** لم يستخدم أي نظام تصميم كبير انعكاساً نقطياً لمنحنى ease-out حاد لخروج العناصر. حتى Microsoft Fluent الذي يصف منحنياته بـ «extreme» يقطع `11.0%` عند منتصف المدة في `curveAccelerateMid` و `7.7%` في `curveAccelerateMax`، بينما مرشّحنا الحالي `(0.68, 0, 0.77, 0)` يقطع `3.4%` فقط عند المنتصف و `0.3%` فقط عند الربع الأول.
+2. **تمييز «الخروج المؤقت» (Side panel / Drawer) في 4 من 5 أنظمة ذات منحنيات خروج:** لم تقتصر هذه القاعدة على Material 3 (`Exit temporarily` → `emphasized`) و Material 2 (`exit-temporary` → `sharp`) و IBM Carbon (استثناء side panel → `standard`)، بل ظهرت أيضاً عملياً في CSS tokens الخاصة بـ Atlassian (`--ds-panel-exit-*` و `--ds-sidenav-exit-*` تستخدم `cubic-bezier(0.25, 1, 0.5, 1)` أي `ease-out`، بينما `modal`/`popup`/`flag` تستخدم `in.practical`).
+3. **تعارض ترقيم `D-26` قبل اللصق:** `docs/DECISIONS.md` يحتوي بالفعل على `D-26` (2026-12-09، عزل مجلدات eval)، لذا يحتاج `BLOCK D26` في `DESIGN_day24_improvements.md` إلى الترقيم `D-27` عند لصقه (سُجّل في `GEMINI_SUGGESTIONS.md` رقم 8).
+
+### ما الذي فشل أو تعذّر؟
+- **لا يوجد هاتف متصل (`adb devices -l` أعاد قائمة فارغة):** بقيت تسجيلات الجهاز في G2 (`operation-sheet.tsx` ≥ 3 s) و G6 (خروج `ease-in`) و G8 (اختبار الإصبع) في حالة `NOT_TESTED`.
+- **صفحة `polaris.shopify.com/tokens/motion` تحوّلت إلى صفحة مراجع web components بلا أرقام:** تم الرجوع إلى المستودع الرسمي `Shopify/polaris-react-archive` (`polaris-tokens/src/themes/base/motion.ts` و `design/motion/*.mdx`) للحصول على الأرقام والاقتباسات الحرفية.
+- **صفحات `m2.material.io` و `m3.material.io` تتطلب JavaScript:** تم فتحها مباشرةً عبر Playwright Chromium المحلي وقراءة نصها الحرفي بالإضافة إلى التحقق من مستودعات Google الرسمية (`material-components-web`, `material-web`, `androidx/compose/material3`).
+
+### ماذا تُظهر الأرقام وماذا لا تُظهر؟
+- **تُظهر الأرقام:** (أ) `cubic-bezier(0.4, 0, 1, 1)` موثّق فعلاً في Material 2 (`VERIFIED`)، بينما استبدلته Material 3 بـ `(0.3, 0, 0.8, 0.15)` و `(0.3, 0, 1, 1)`؛ (ب) `cubic-bezier(0.68, 0, 0.77, 0)` هو الأكثر تسطحاً عند الانطلاق بين كل المنحنيات الـ 13 المحسوبة؛ (ج) كل الاختبارات الميكانيكية الجديدة والقديمة (`regression` 12/12، `review_format` 6/6، `taste` 4/4، `slop_check` 7/7، `interrupt_probe` 10/10، `gesture_release` 1/1 في Chromium، `--lint` PASS) تمرّ بالكامل.
+- **لا تُظهر الأرقام:** (أ) كيف يبدو `(0.68, 0, 0.77, 0)` مقابل `(0.4, 0, 1, 1)` أو `(0.3, 0, 0.8, 0.15)` على شاشة هاتف فعلية 60/120 Hz؛ (ب) نتائج المقارنة التنافسية المدفوعة (G5)؛ (ج) عدد كلمات `SKILL.md` الفعلي بعد لصق Block S6.
+
+---
+
+## 5. ما لم أفعله ولماذا (الجولة الثانية)
+
+1. **لم أغيّر قيمة `--motion-ease-in` في أي ملف token أو عقد:** التزاماً بالتعليمات الصريحة؛ يوسف يقرر بعد قراءة `EXIT_CURVE_RESEARCH.md` وتسجيل جهاز فعلي.
+2. **لم أبدأ تشغيل Benchmark المدفوع (G5):** بانتظار موافقة يوسف على التكلفة المقدّرة (~36 USD).
+3. **لم أعدّل fixture المهمة 09 (`09-recorded-stutter`):** التزاماً بالتعليمات لأن ذلك يبطل المقارنة مع baseline Day 22.
+4. **لم أعدّل جسم `skills/kinetia/SKILL.md` ولا نص أي ملف في `skills/kinetia/references/*.md` (بما فيها `sources.md`)، ولم ألصق كتل `DESIGN_day24_improvements.md` (بما فيها `D-27` / `S6`):** ملكية Claude/Cursor حسب القواعد الصارمة.
+5. **لم أسجّل أي لقطة هاتف (G2 / G6 / G8 hardware):** `adb devices -l` بلا أجهزة متصلة.
+6. **لم أطبّق الاقتراحات 7–9 في `GEMINI_SUGGESTIONS.md`، ولم أنفّذ `git push` أو `tag` أو `release` أو D-25، ولم ألمس Provenia أو Lumeni.**

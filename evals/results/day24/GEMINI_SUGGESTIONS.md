@@ -37,3 +37,27 @@ None of the suggestions below were applied. Every mechanical task in `GEMINI_HAN
 - **Why:** **Measured:** All 3 variance runs of task 09 independently discovered and flagged the mismatch between `styles.css` (180 ms linear hold) and `report.json` (2 frames = 67 ms hold with falling frame-diff area), spending extra turns (19–22 turns vs 11–14 on task 07) investigating whether the clip came from another file. **Opinion:** Aligning the fixture with its CSS removes an accidental red herring from the benchmark.
 - **Evidence:** `evals/results/day24/variance/run1/09-recorded-stutter/answer.md:22-30`, `run2/09-recorded-stutter/answer.md:5-13`, `run3/09-recorded-stutter/answer.md:18-22`.
 - **What could go wrong:** Changing task 09's fixture invalidates direct score comparisons against Day 22 baseline unless baseline task 09 is re-run on the updated fixture.
+
+---
+
+## Round 2 additions (2026-12-10, after exit-curve research and G14)
+
+Note: Suggestion 1 above has now been approved and landed as **G14** (`c67336e`); Suggestions 3, 4, and 5 were adopted by Claude in the updated blocks C1, M1, R1, and M2 of `DESIGN_day24_improvements.md`. None of the new suggestions below were applied.
+
+## 7. Replace mirror `--motion-ease-in` with Material 2 `accelerate` (or M3 `emphasized.accelerate`) and note the temporary-exit exception
+- **What to change:** After hardware comparison, replace the provisional point mirror `cubic-bezier(0.68, 0, 0.77, 0)` with `cubic-bezier(0.4, 0, 1, 1)` (verified Material 2 `accelerate`) or `cubic-bezier(0.3, 0, 0.8, 0.15)` (Material 3 `emphasized.accelerate`) — via Provenia first per `CONTRACT.md` section 5 — and add one line to Block T1 (`references/tokens.md`) noting that recallable off-screen panels (drawers/sidebars that stay parked just off-screen) may use `ease-in-out` or `ease-out` rather than `ease-in`.
+- **Why:** **Measured:** Across all 7 primary design systems verified on `2026-12-10`, no system point-mirrors a steep `ease-out` for exits; `cubic-bezier(0.68, 0, 0.77, 0)` covers only `0.3%` at 25% and `3.4%` at 50% (less than half of even Fluent's extreme `curveAccelerateMax` at `7.7%`). Additionally, 4 of the 5 systems with explicit exit curves (Material 3, Material 2 `mdc-animation`, IBM Carbon, and Atlassian's actual `--ds-panel-exit-*` / `--ds-sidenav-exit-*` tokens) distinguish permanent dismissals (`ease-in`) from recallable panels (`standard` / `sharp` / `out-quart`). **Opinion:** Adopting a real accelerate curve plus the recallable-panel exception aligns Kinetia with industry practice without adding any new token.
+- **Evidence:** `evals/results/day24/EXIT_CURVE_RESEARCH.md` (tables + Node progress script); `https://m2.material.io/design/motion/speed.html`; `https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration`; `https://github.com/carbon-design-system/carbon-website/blob/main/src/pages/elements/motion/overview.mdx`; `https://atlassian.design/foundations/motion`.
+- **What could go wrong:** Adding a temporary-exit exception adds one nuance to the easing table that agents must apply consistently; changing the curve before Provenia approves it violates `CONTRACT.md` section 5 if Provenia later picks another curve.
+
+## 8. Renumber `BLOCK D26` in `DESIGN_day24_improvements.md` to `D-27` before Cursor pastes it
+- **What to change:** Change heading `## D-26 · Easing is contextual: ease-in stays for exits · ACCEPTED` in `DESIGN_day24_improvements.md:44` to `## D-27 · ...` before appending to `docs/DECISIONS.md`.
+- **Why:** **Measured:** `docs/DECISIONS.md:138` already defines `## D-26 · Layer 2 runs do not share a temp parent · ACCEPTED` (2026-12-09). Pasting `BLOCK D26` verbatim as `D-26` would create a duplicate decision ID. (Claude's own note at `DESIGN_day24_improvements.md:41` already directs using the next free number.)
+- **Evidence:** `docs/DECISIONS.md:138` vs `DESIGN_day24_improvements.md:39-44`.
+- **What could go wrong:** None, as long as any reference to the easing decision in `CHANGELOG.md` or `STATUS.md` uses `D-27`.
+
+## 9. Wire the Day 24 unit tests into `.github/workflows/ci.yml`
+- **What to change:** Add `node --test tools/review_format.test.mjs tools/taste.test.mjs tools/slop_check.test.mjs` (before browser install) and `node --test tools/gesture_release.test.mjs` (after Chromium install) to `.github/workflows/ci.yml`.
+- **Why:** **Measured:** `.github/workflows/ci.yml:15-38` runs `check_repo.mjs`, `regression.test.mjs`, `analyze_recording.test.mjs`, `interrupt_probe.test.mjs`, and `run_fixture_checks.mjs`, but none of the four new Day 24 test suites (`review_format.test.mjs`, `taste.test.mjs`, `slop_check.test.mjs`, `gesture_release.test.mjs`). **Opinion:** Running them automatically in CI prevents silent regressions as blocks land.
+- **Evidence:** `.github/workflows/ci.yml:15-38`; local runs on 2026-12-10 passing all 4 suites.
+- **What could go wrong:** `gesture_release.test.mjs` launches Playwright Chromium, so placing it before the `npx playwright install --with-deps chromium` step would fail CI.
