@@ -1,0 +1,8 @@
+.card {
+  animation: enter var(--motion-duration-base) var(--motion-ease-out) both;
+}
+/* One segment on purpose: a middle keyframe that repeats a pose reads as a stall. */
+@keyframes enter {
+  from { transform: translateY(calc(40px * var(--motion-travel))); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}

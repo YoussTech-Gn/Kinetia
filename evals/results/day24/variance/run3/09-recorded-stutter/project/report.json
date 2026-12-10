@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0",
+  "tool": "kinetia analyze_recording",
+  "version": "2.0.0",
+  "generatedAt": "2026-12-09T05:29:51.415Z",
+  "target": "recording.mp4",
+  "limits": [
+    "changed-area measures change, not quality",
+    "changed-area saturates when most of the screen is already changing",
+    "the motion window ends when per-frame change falls under the threshold, so it is shorter than a token duration",
+    "curve family is not judged",
+    "check-level PARTIAL is reported as SKIPPED because the v1 probe vocabulary has no PARTIAL"
+  ],
+  "checks": [
+    {
+      "id": "capture_adequate",
+      "status": "PASS",
+      "evidence": {
+        "sourceFps": 30,
+        "analysisFps": 30,
+        "windowFrames": 13
+      }
+    },
+    {
+      "id": "single_motion",
+      "status": "PASS",
+      "evidence": {
+        "longestGapMs": 100
+      }
+    },
+    {
+      "id": "still_runs",
+      "status": "FAIL",
+      "evidence": {
+        "runs": [
+          {
+            "startFrame": 18,
+            "endFrame": 19,
+            "startMs": 600,
+            "endMs": 633.3333333333334,
+            "lengthMs": 66.66666666666667,
+            "class": "stutter",
+            "partially_excused": false
+          }
+        ],
+        "excused": [],
+        "isolatedStillFrames": 0,
+        "holdsDependent": false
+      }
+    },
+    {
+      "id": "hold_observed",
+      "status": "NOT_APPLICABLE",
+      "evidence": {}
+    },
+    {
+      "id": "hold_position",
+      "status": "NOT_APPLICABLE",
+      "evidence": {}
+    },
+    {
+      "id": "holds_budget",
+      "status": "NOT_APPLICABLE",
+      "evidence": {}
+    },
+    {
+      "id": "interrupt_jump",
+      "status": "SKIPPED",
+      "evidence": {
+        "reason": "no --interrupt-at"
+      }
+    },
+    {
+      "id": "duration",
+      "status": "SKIPPED",
+      "evidence": {
+        "reason": "no --expect-ms"
+      }
+    },
+    {
+      "id": "artifact_integrity",
+      "status": "PASS",
+      "evidence": {
+        "sheet": "sheet.png",
+        "bytes": 32477,
+        "frames": 13,
+        "drawbox": true
+      }
+    }
+  ],
+  "evidence": {
+    "video": {
+      "sourceFps": 30,
+      "variableFrameRate": false,
+      "durationMs": 1267,
+      "width": 320,
+      "height": 240
+    },
+    "analysis": {
+      "fps": 30,
+      "scaleWidth": 320,
+      "pixelThreshold": 8,
+      "noise": 0,
+      "peak": 0.04375,
+      "motionThreshold": 0.0065625,
+      "stillThreshold": 0.0013125
+    },
+    "window": {
+      "startMs": 333.3333333333333,
+      "endMs": 733.3333333333334,
+      "windowMs": 400.00000000000006,
+      "settleMs": 366.6666666666667
+    },
+    "frames": [
+      {
+        "i": 10,
+        "tMs": 333.3333333333333,
+        "activity": 0.05,
+        "meanAbsDiff": 12.75,
+        "class": "active"
+      },
+      {
+        "i": 11,
+        "tMs": 366.6666666666667,
+        "activity": 0.04375,
+        "meanAbsDiff": 11.153450520833333,
+        "class": "active"
+      },
+      {
+        "i": 12,
+        "tMs": 400,
+        "activity": 0.03875,
+        "meanAbsDiff": 9.881432291666666,
+        "class": "active"
+      },
+      {
+        "i": 13,
+        "tMs": 433.3333333333333,
+        "activity": 0.03375,
+        "meanAbsDiff": 8.606588541666667,
+        "class": "active"
+      },
+      {
+        "i": 14,
+        "tMs": 466.6666666666667,
+        "activity": 0.02875,
+        "meanAbsDiff": 7.333723958333334,
+        "class": "active"
+      },
+      {
+        "i": 15,
+        "tMs": 500,
+        "activity": 0.02375,
+        "meanAbsDiff": 6.055455729166667,
+        "class": "active"
+      },
+      {
+        "i": 16,
+        "tMs": 533.3333333333334,
+        "activity": 0.02,
+        "meanAbsDiff": 5.100872395833333,
+        "class": "active"
+      },
+      {
+        "i": 17,
+        "tMs": 566.6666666666666,
+        "activity": 0.01625,
+        "meanAbsDiff": 4.14375,
+        "class": "active"
+      },
+      {
+        "i": 18,
+        "tMs": 600,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "stutter"
+      },
+      {
+        "i": 19,
+        "tMs": 633.3333333333334,
+        "activity": 0,
+        "meanAbsDiff": 0.00005208333333333334,
+        "class": "stutter"
+      },
+      {
+        "i": 20,
+        "tMs": 666.6666666666666,
+        "activity": 0.01375,
+        "meanAbsDiff": 3.5062630208333334,
+        "class": "active"
+      },
+      {
+        "i": 21,
+        "tMs": 700,
+        "activity": 0.01,
+        "meanAbsDiff": 2.5500390625,
+        "class": "active"
+      },
+      {
+        "i": 22,
+        "tMs": 733.3333333333334,
+        "activity": 0.0075,
+        "meanAbsDiff": 1.9125390625,
+        "class": "active"
+      }
+    ],
+    "holds": [],
+    "files": {
+      "sheet": "sheet.png",
+      "sheetIndex": "sheet.index.json"
+    },
+    "parameters": {
+      "fps": 30,
+      "motionThreshold": 0.15,
+      "stillFactor": 0.2,
+      "minStillMs": 50,
+      "freezeMs": 100,
+      "jumpFactor": 3,
+      "jumpPartial": 2,
+      "maxGapMs": 600,
+      "pixelThreshold": 8,
+      "scaleWidth": 320,
+      "padMs": 250,
+      "minWindowFrames": 8,
+      "holdCoverage": 0.8,
+      "maxHoldShare": 0.5,
+      "holdTolFrames": 1
+    }
+  },
+  "summary": {
+    "pass": 3,
+    "partial": 0,
+    "fail": 1,
+    "skipped": 2,
+    "notApplicable": 3,
+    "freezeOrStutter": true
+  }
+}

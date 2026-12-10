@@ -1,0 +1,10 @@
+/* Kinetia motion tokens (web): only the ones this project uses. */
+:root {
+  --motion-duration-base: 240ms;
+  --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-travel: 1; /* 0 under reduced motion: no travel, the fade stays */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-travel: 0; }
+}

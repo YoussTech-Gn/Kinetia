@@ -1,0 +1,81 @@
+{
+  "task": "07-compose-fab",
+  "mode": "with-skill",
+  "model": "sonnet",
+  "started": "2026-12-10T21:04:10.468Z",
+  "finished": "2026-12-10T21:04:55.513Z",
+  "exit": 0,
+  "is_error": false,
+  "num_turns": 14,
+  "cost_usd": 0.2578314,
+  "stderr": "",
+  "prompt": "The floating button in `project/Fab.kt` fades out and can still be tapped. The settings row in the same file should not move. Review the motion, then fix the button.",
+  "cwd": "<EVAL_ISOLATED_DIR>\\kinetia-fence-X2wCoX",
+  "visible": {
+    "cwd": "<EVAL_ISOLATED_DIR>\\kinetia-fence-X2wCoX",
+    "tree": [
+      ".claude/",
+      ".claude/skills/",
+      ".claude/skills/kinetia/",
+      ".claude/skills/kinetia/SKILL.md",
+      ".claude/skills/kinetia/assets/",
+      ".claude/skills/kinetia/assets/motion-tokens.css",
+      ".claude/skills/kinetia/assets/motion-tokens.dart",
+      ".claude/skills/kinetia/assets/motion-tokens.kt",
+      ".claude/skills/kinetia/assets/motion-tokens.ts",
+      ".claude/skills/kinetia/assets/stylelint-kinetia.config.mjs",
+      ".claude/skills/kinetia/references/",
+      ".claude/skills/kinetia/references/assets.md",
+      ".claude/skills/kinetia/references/compose.md",
+      ".claude/skills/kinetia/references/diagnose.md",
+      ".claude/skills/kinetia/references/evidence.md",
+      ".claude/skills/kinetia/references/flutter.md",
+      ".claude/skills/kinetia/references/gaps.md",
+      ".claude/skills/kinetia/references/intent.md",
+      ".claude/skills/kinetia/references/interaction.md",
+      ".claude/skills/kinetia/references/mobile.md",
+      ".claude/skills/kinetia/references/physics.md",
+      ".claude/skills/kinetia/references/record.md",
+      ".claude/skills/kinetia/references/slop-audit.md",
+      ".claude/skills/kinetia/references/sources.md",
+      ".claude/skills/kinetia/references/spec-record.md",
+      ".claude/skills/kinetia/references/taste.md",
+      ".claude/skills/kinetia/references/tokens.md",
+      ".claude/skills/kinetia/references/web.md",
+      ".claude/skills/kinetia/scripts/",
+      ".claude/skills/kinetia/scripts/analyze_recording.mjs",
+      ".claude/skills/kinetia/scripts/interrupt_probe.mjs",
+      ".claude/skills/kinetia/scripts/package-lock.json",
+      ".claude/skills/kinetia/scripts/package.json",
+      ".claude/skills/kinetia/scripts/record_android.sh",
+      ".claude/skills/kinetia/scripts/record_web.mjs",
+      "project/",
+      "project/Fab.kt"
+    ],
+    "ancestors": [
+      {
+        "path": "<EVAL_ISOLATED_DIR>",
+        "entries": [
+          "kinetia-fence-X2wCoX/"
+        ]
+      },
+      {
+        "path": "C:\\",
+        "entries": ["<DRIVE_ROOT_LISTING_REDACTED>"]
+      }
+    ]
+  },
+  "leak": [],
+  "home_skills_not_on_task_path": [
+    ".trash",
+    "SmartLearning",
+    "cinematic-director",
+    "cinematography",
+    "content-modeling-best-practices",
+    "sanity-best-practices",
+    "sanity-migration",
+    "sfx-sync",
+    "sound-design-foley",
+    "synced"
+  ]
+}

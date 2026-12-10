@@ -1,0 +1,26 @@
+// Kinetia motion tokens (Jetpack Compose).
+package kinetia.motion
+
+object MotionDurations {
+    const val press = 90
+    const val fast = 150
+    const val base = 240
+    const val slow = 380
+    const val staggerStep = 30
+    const val staggerCap = 500
+}
+
+object MotionEase {
+    val out = doubleArrayOf(0.23, 1.0, 0.32, 1.0)
+    val inOut = doubleArrayOf(0.77, 0.0, 0.175, 1.0)
+}
+
+data class MotionSpring(val damping: Int, val stiffness: Int, val mass: Int)
+
+object MotionSprings {
+    val ui = MotionSpring(damping = 32, stiffness = 400, mass = 1)
+    val snappy = MotionSpring(damping = 40, stiffness = 400, mass = 1)
+    val expressive = MotionSpring(damping = 28, stiffness = 400, mass = 1)
+}
+
+fun motionDir(isRtl: Boolean): Int = if (isRtl) -1 else 1

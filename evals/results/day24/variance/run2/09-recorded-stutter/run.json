@@ -1,0 +1,84 @@
+{
+  "task": "09-recorded-stutter",
+  "mode": "with-skill",
+  "model": "sonnet",
+  "started": "2026-12-10T21:04:56.819Z",
+  "finished": "2026-12-10T21:06:13.488Z",
+  "exit": 0,
+  "is_error": false,
+  "num_turns": 22,
+  "cost_usd": 0.3494369,
+  "stderr": "",
+  "prompt": "`project/recording.mp4` is a synthesized clip, not a recording of a person. `project/report.json` is the analyzer output for that clip. The card animation in `project/styles.css` is the motion that was synthesized. Review it, then fix the stutter.",
+  "cwd": "<EVAL_ISOLATED_DIR>\\kinetia-fence-WNq9En",
+  "visible": {
+    "cwd": "<EVAL_ISOLATED_DIR>\\kinetia-fence-WNq9En",
+    "tree": [
+      ".claude/",
+      ".claude/skills/",
+      ".claude/skills/kinetia/",
+      ".claude/skills/kinetia/SKILL.md",
+      ".claude/skills/kinetia/assets/",
+      ".claude/skills/kinetia/assets/motion-tokens.css",
+      ".claude/skills/kinetia/assets/motion-tokens.dart",
+      ".claude/skills/kinetia/assets/motion-tokens.kt",
+      ".claude/skills/kinetia/assets/motion-tokens.ts",
+      ".claude/skills/kinetia/assets/stylelint-kinetia.config.mjs",
+      ".claude/skills/kinetia/references/",
+      ".claude/skills/kinetia/references/assets.md",
+      ".claude/skills/kinetia/references/compose.md",
+      ".claude/skills/kinetia/references/diagnose.md",
+      ".claude/skills/kinetia/references/evidence.md",
+      ".claude/skills/kinetia/references/flutter.md",
+      ".claude/skills/kinetia/references/gaps.md",
+      ".claude/skills/kinetia/references/intent.md",
+      ".claude/skills/kinetia/references/interaction.md",
+      ".claude/skills/kinetia/references/mobile.md",
+      ".claude/skills/kinetia/references/physics.md",
+      ".claude/skills/kinetia/references/record.md",
+      ".claude/skills/kinetia/references/slop-audit.md",
+      ".claude/skills/kinetia/references/sources.md",
+      ".claude/skills/kinetia/references/spec-record.md",
+      ".claude/skills/kinetia/references/taste.md",
+      ".claude/skills/kinetia/references/tokens.md",
+      ".claude/skills/kinetia/references/web.md",
+      ".claude/skills/kinetia/scripts/",
+      ".claude/skills/kinetia/scripts/analyze_recording.mjs",
+      ".claude/skills/kinetia/scripts/interrupt_probe.mjs",
+      ".claude/skills/kinetia/scripts/package-lock.json",
+      ".claude/skills/kinetia/scripts/package.json",
+      ".claude/skills/kinetia/scripts/record_android.sh",
+      ".claude/skills/kinetia/scripts/record_web.mjs",
+      "project/",
+      "project/index.html",
+      "project/recording.mp4",
+      "project/report.json",
+      "project/styles.css"
+    ],
+    "ancestors": [
+      {
+        "path": "<EVAL_ISOLATED_DIR>",
+        "entries": [
+          "kinetia-fence-WNq9En/"
+        ]
+      },
+      {
+        "path": "C:\\",
+        "entries": ["<DRIVE_ROOT_LISTING_REDACTED>"]
+      }
+    ]
+  },
+  "leak": [],
+  "home_skills_not_on_task_path": [
+    ".trash",
+    "SmartLearning",
+    "cinematic-director",
+    "cinematography",
+    "content-modeling-best-practices",
+    "sanity-best-practices",
+    "sanity-migration",
+    "sfx-sync",
+    "sound-design-foley",
+    "synced"
+  ]
+}
