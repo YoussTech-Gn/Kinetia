@@ -135,6 +135,19 @@ test("token parity fails when the dart preset changes", t => {
   run(["tools/check_repo.mjs"], 1, /token parity: duration press ts=90 dart=91/);
 });
 
+test("token parity fails when easeIn changes in any one language", t => {
+  for (const [path, from, to, pattern] of [
+    ["skills/kinetia/assets/motion-tokens.css", "0.68, 0, 0.77, 0", "0.69, 0, 0.77, 0", /token parity: ease ease-in/],
+    ["skills/kinetia/assets/motion-tokens.ts", "cubicBezier(0.68, 0, 0.77, 0)", "cubicBezier(0.69, 0, 0.77, 0)", /token parity: ease ease-in/],
+    ["skills/kinetia/assets/motion-tokens.kt", "doubleArrayOf(0.68, 0, 0.77, 0)", "doubleArrayOf(0.69, 0, 0.77, 0)", /token parity: ease easeIn/],
+    ["skills/kinetia/assets/motion-tokens.dart", "[0.68, 0, 0.77, 0]", "[0.69, 0, 0.77, 0]", /token parity: ease easeIn/],
+  ]) {
+    const { read, write, run } = fixture(t);
+    write(path, read(path).replace(from, to));
+    run(["tools/check_repo.mjs"], 1, pattern);
+  }
+});
+
 test("repository check rejects invalid dates and partial version matches", t => {
   const { read, write, run } = fixture(t);
   const args = ["tools/check_repo.mjs"];

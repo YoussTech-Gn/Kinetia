@@ -16,6 +16,7 @@ class MotionDurations {
 class MotionEase {
   static const out = [0.23, 1, 0.32, 1];
   static const inOut = [0.77, 0, 0.175, 1];
+  static const easeIn = [0.68, 0, 0.77, 0];
 }
 
 class MotionSpring {

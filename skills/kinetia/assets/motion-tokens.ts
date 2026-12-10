@@ -19,6 +19,7 @@ export const motionDurations = {
 
 export const motionEase = {
   out: cubicBezier(0.23, 1, 0.32, 1),       // CSS transition descriptor. Use Easing.bezier for withTiming.
+  easeIn: cubicBezier(0.68, 0, 0.77, 0),    // Exits only; derived point mirror of out.
   inOut: cubicBezier(0.77, 0, 0.175, 1),
 };
 

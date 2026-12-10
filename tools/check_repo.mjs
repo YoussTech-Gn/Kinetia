@@ -101,7 +101,7 @@ if (existsSync(cssPath) && existsSync(tsPath)) {
     if (!a || a !== b) errors.push(`token parity: ${c} css=${a} ts=${b}`);
   }
   const nums = (s) => s?.split(",").map((x) => Number(x.trim()));
-  for (const [c, t] of [["ease-out", "out"], ["ease-in-out", "inOut"]]) {
+  for (const [c, t] of [["ease-out", "out"], ["ease-in", "easeIn"], ["ease-in-out", "inOut"]]) {
     const a = nums(css.match(new RegExp(`--motion-${c}:\\s*cubic-bezier\\(([^)]*)\\)`))?.[1]);
     const b = nums(ts.match(new RegExp(`\\b${t}:\\s*cubicBezier\\(([^)]*)\\)`))?.[1]);
     if (!a || !b || a.join() !== b.join()) errors.push(`token parity: ease ${c} css=${a} ts=${b}`);
@@ -121,7 +121,7 @@ if (existsSync(cssPath) && existsSync(tsPath)) {
       if (ktVal !== tsVal) errors.push(`token parity: duration ${key} ts=${tsVal} kt=${ktVal}`);
       if (dartVal !== tsVal) errors.push(`token parity: duration ${key} ts=${tsVal} dart=${dartVal}`);
     }
-    for (const name of ["out", "inOut"]) {
+    for (const name of ["out", "inOut", "easeIn"]) {
       const tsEase = nums(grab(ts, new RegExp(`\\b${name}:\\s*cubicBezier\\(([^)]*)\\)`)));
       const ktEase = nums(grab(kt, new RegExp(`\\b${name}\\s*=\\s*doubleArrayOf\\(([^)]*)\\)`)));
       const dartEase = nums(grab(dart, new RegExp(`\\b${name}\\s*=\\s*\\[([^\\]]*)\\]`)));
