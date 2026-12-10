@@ -37,6 +37,15 @@
 
     /* motion on mount for static text */
     h1 { animation: fadein 400ms both; }
+
+    /* craft scale(0) growth */
+    .pop-badge { transform: scale(0); }
+
+    /* bare ease keyword */
+    .hint { transition: opacity 150ms ease; }
+
+    /* closed element hidden by transform alone */
+    .drawer-hidden { transform: translateX(100%); }
   }
 </style>
 <body>
@@ -50,7 +59,10 @@
   <a class="card-c" href="#c">Three</a>
   <ul class="list-a"><li>A</li><li>B</li></ul>
   <ul class="list-b"><li>C</li><li>D</li></ul>
-  <button class="save" type="button">Save</button>
+  <button class="save transition-all" type="button">Save</button>
+  <span class="pop-badge">New</span>
+  <p class="hint">Hint</p>
+  <aside class="drawer-hidden">Hidden drawer</aside>
   <section class="block-a">Block</section>
   <section class="block-b">Block</section>
   <section class="block-c">Block</section>
