@@ -76,6 +76,38 @@ test("isolation listing rejects a sibling Kinetia skill and a .claude directory"
   rmSync(root, { recursive: true, force: true });
 });
 
+test("installArmSkills supports single-skill and multi-skill directories with zero leaks", async () => {
+  const mod = await import("../evals/run_tasks.mjs");
+  const root = mkdtempSync(join(tmpdir(), "kinetia-arm-"));
+  try {
+    const singleSrc = join(root, "single-comp");
+    mkdirSync(singleSrc, { recursive: true });
+    writeFileSync(join(singleSrc, "SKILL.md"), "# comp\n");
+    const work1 = join(root, "w1");
+    mkdirSync(join(work1, "project"), { recursive: true });
+    const installed1 = mod.installArmSkills("comp", singleSrc, work1);
+    assert.deepEqual(installed1, ["comp"]);
+    assert.deepEqual(mod.skillHits(work1, "arm", installed1).filter((h) => h.startsWith(root)), []);
+
+    const multiSrc = join(root, "multi-comp");
+    mkdirSync(join(multiSrc, "sub-a"), { recursive: true });
+    mkdirSync(join(multiSrc, "sub-b"), { recursive: true });
+    writeFileSync(join(multiSrc, "sub-a", "SKILL.md"), "# a\n");
+    writeFileSync(join(multiSrc, "sub-b", "SKILL.md"), "# b\n");
+    const work2 = join(root, "w2");
+    mkdirSync(join(work2, "project"), { recursive: true });
+    const installed2 = mod.installArmSkills("multi", multiSrc, work2);
+    assert.deepEqual(installed2, ["sub-a", "sub-b"]);
+    assert.deepEqual(mod.skillHits(work2, "arm", installed2).filter((h) => h.startsWith(root)), []);
+
+    const emptySrc = join(root, "empty-comp");
+    mkdirSync(emptySrc, { recursive: true });
+    assert.throws(() => mod.installArmSkills("empty", emptySrc, work2), /No SKILL\.md/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("trigger runner rejects invalid options, malformed answers and failed processes", t => {
   const { write, run, read } = fixture(t);
   // Substitute a local process for Claude. No model calls or credentials required.

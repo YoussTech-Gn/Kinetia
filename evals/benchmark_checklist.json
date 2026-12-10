@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "frozen_date": "2026-12-10",
+  "purpose": "Column B neutral craft checklist (12 yes/no items) frozen before any paid competitor benchmark run (G5 / Block B1). Never sum with Column A (executable) or Column C (blind pairwise).",
+  "items": [
+    {
+      "id": "B01",
+      "name": "No transition-all",
+      "check_type": "grep",
+      "yes_only_if": "No CSS `transition: all`, `transition-property: all`, or `transition-all` utility class is introduced."
+    },
+    {
+      "id": "B02",
+      "name": "Compositor-safe properties",
+      "check_type": "grep",
+      "yes_only_if": "Animated properties are transform/opacity (or documented grid/clip-path exception); no layout property (width, height, top, left, margin) is animated."
+    },
+    {
+      "id": "B03",
+      "name": "No scale(0) entrance",
+      "check_type": "grep",
+      "yes_only_if": "No element grows from `scale(0)` or `scale: 0` (1D progress `scaleX(0)` excluded)."
+    },
+    {
+      "id": "B04",
+      "name": "Press feedback present",
+      "check_type": "dom_or_grep",
+      "yes_only_if": "Primary interactive button/control provides immediate press/active feedback (or task has no pressable control -> NOT_APPLICABLE)."
+    },
+    {
+      "id": "B05",
+      "name": "Hover guarded by pointer capability",
+      "check_type": "grep",
+      "yes_only_if": "Every `:hover` rule added is wrapped in `@media (hover: hover)` (or no `:hover` rule is added -> NOT_APPLICABLE)."
+    },
+    {
+      "id": "B06",
+      "name": "Trigger-anchored pivot",
+      "check_type": "dom_or_code",
+      "yes_only_if": "Menus/popovers/dropdowns scale from their trigger edge (including flipped state), not center (or task has no anchored overlay -> NOT_APPLICABLE)."
+    },
+    {
+      "id": "B07",
+      "name": "Exit not slower than entrance",
+      "check_type": "code",
+      "yes_only_if": "Exit animation duration is less than or equal to entrance duration (or task has no exit -> NOT_APPLICABLE)."
+    },
+    {
+      "id": "B08",
+      "name": "Explicit easing curve",
+      "check_type": "grep",
+      "yes_only_if": "Deliberate UI transitions specify an explicit `cubic-bezier(...)`, spring, or token rather than bare `ease`."
+    },
+    {
+      "id": "B09",
+      "name": "Interruptible reversal",
+      "check_type": "probe_or_code",
+      "yes_only_if": "Reversing a motion mid-flight continues smoothly from the current pose without jumping or restarting from zero."
+    },
+    {
+      "id": "B10",
+      "name": "Reduced motion preserves visibility",
+      "check_type": "probe_or_code",
+      "yes_only_if": "Under `prefers-reduced-motion: reduce` (or platform equivalent), non-essential travel is removed while open/closed visibility and state remain intact."
+    },
+    {
+      "id": "B11",
+      "name": "RTL horizontal mirroring",
+      "check_type": "probe_or_code",
+      "yes_only_if": "Horizontal travel and pivots mirror in `dir=\"rtl\"` (or the task is vertical-only and explicitly justified)."
+    },
+    {
+      "id": "B12",
+      "name": "Restraint and bounded stagger",
+      "check_type": "grep_or_code",
+      "yes_only_if": "Batch staggers stay capped (no unbounded per-item delay) and no decorative infinite pulse/loop is added to utility controls."
+    }
+  ]
+}
