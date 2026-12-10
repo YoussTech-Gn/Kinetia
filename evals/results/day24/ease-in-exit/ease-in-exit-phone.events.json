@@ -1,0 +1,18 @@
+{
+  "clock": "video_ms",
+  "offset": {
+    "status": "UNVERIFIED",
+    "note": "Scheduled from sleeps inside one adb shell session (screenrecord --time-limit 4 --bit-rate 12000000; open tap at 243,656 after 0.4s; close tap at 243,656 after 0.9s hold), not measured against frame 0."
+  },
+  "device": {
+    "window_animation_scale": "0.5",
+    "transition_animation_scale": "0.5",
+    "animator_duration_scale": "0.5",
+    "display_fps": "120.00001",
+    "browser": "Android Chrome (CSS transitions unaffected by Android window_animation_scale)"
+  },
+  "events": [
+    { "name": "open", "t": 400, "x": 243, "y": 656, "token": "--motion-duration-base (240ms) + --motion-ease-out" },
+    { "name": "close", "t": 1300, "x": 243, "y": 656, "token": "--motion-duration-fast (150ms) + --motion-ease-in (0.42, 0, 1, 1)" }
+  ]
+}

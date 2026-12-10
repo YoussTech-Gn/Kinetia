@@ -372,3 +372,21 @@ note: SKILL.md body 1095 words, description 698 chars
 ok: 74 markdown files, version 2.0.0
 note: SKILL.md body 1095 words, description 698 chars
 ```
+
+---
+
+# تسجيل وتحليل `ease-in-exit.html` على الهاتف الفعلي (`2026-12-10`)
+
+- **الجهاز والبيئة:** الهاتف الفعلي `SERIAL_REDACTED` (`Pacman` / `A142`, `1084×2412`, `120.00001 Hz`) عبر Android Chrome مفتوحاً على `http://127.0.0.1:8088/evals/fixtures/ease-in-exit.html` (عبر `adb reverse tcp:8088 tcp:8088` وخادم محلي مؤقت أُوقف بعد التسجيل؛ انتقالات CSS في Chrome لا تتأثر بـ `window_animation_scale=0.5`؛ الصفحة بلا أي بيانات خاصة).
+- **الملفات المحفوظة في `evals/results/day24/ease-in-exit/`:** `ease-in-exit-phone.mp4` (`1.432 s`، `63` إطاراً، `675,983` بايت)، `ease-in-exit-phone.events.json`، `report.json`، `enter-report.json`، `exit-report.json`، `sheet.png`، و `sheet.index.json`.
+- **نتائج المحلّل (`analyze_recording.mjs` — كشف `120 fps` تلقائياً دون تعديل أي عتبة):**
+  - **الخروج (`--window 1.10-1.40 --expect-ms 150`، `--motion-duration-fast 150ms` + `--motion-ease-in` `0.42, 0, 1, 1`):**
+    - مخرج المحلّل (`exit 0`): `no freeze or stutter in window 1158-1283 ms`
+    - `capture_adequate`: **`PASS`** (`analysisFps: 120`, **`windowFrames: 16`** إطاراً متتالياً بلا أي انقطاع)
+    - `single_motion`: **`PASS`** (`longestGapMs: 8.33 ms` — خطوة إطار واحد فقط على 120 Hz)
+    - `still_runs`: **`PASS`** (`runs: []`, `isolatedStillFrames: 0`)
+    - `duration`: **`PASS`** (`settleMs: 108.3 ms` مقابل `expectMs: 150 ms`, `windowMs: 125 ms`)
+    - منحنى النشاط المقاس في الإطارات (`1158→1217 ms`): `0.0166 → 0.0204 → 0.0257 → 0.0300 → 0.0348 → 0.0364 → 0.0389 → 0.0404` — تسارع واضح وسلس منذ الإطار الأول دون أي تجمّد ابتدائي، مؤكد بصرياً في الصفّين الأخيرين من `sheet.png`.
+  - **الدخول (`--window 0.20-0.55 --expect-ms 240`، `--motion-duration-base 240ms` + `--motion-ease-out` `0.23, 1, 0.32, 1`):**
+    - `capture_adequate`: **`PASS`** (`29` إطاراً على `120 fps`)، `single_motion`: **`PASS`**، `duration`: **`PASS`** (`settleMs: 141.7 ms` مقابل `expectMs: 240 ms`)، `still_runs`: **`FAIL`** (`frames 31-34`, `458-483 ms`, `33.3 ms` في الذيل التقاربي البطيء لـ `ease-out` قبل آخر إطار استقرار `492 ms`).
+- **ما يبقى `NOT_TESTED`:** خروج Reanimated أصلي (native) على الهاتف، `reduced-motion` على الهاتف، والمقاطعة منتصف الحركة على الهاتف.

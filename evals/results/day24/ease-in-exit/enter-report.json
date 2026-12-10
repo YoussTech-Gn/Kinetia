@@ -1,0 +1,347 @@
+{
+  "schema_version": "1.0",
+  "tool": "kinetia analyze_recording",
+  "version": "2.0.0",
+  "generatedAt": "2026-12-10T23:46:20.579Z",
+  "target": "ease-in-exit-phone.mp4",
+  "limits": [
+    "changed-area measures change, not quality",
+    "changed-area saturates when most of the screen is already changing",
+    "the motion window ends when per-frame change falls under the threshold, so it is shorter than a token duration",
+    "curve family is not judged",
+    "check-level PARTIAL is reported as SKIPPED because the v1 probe vocabulary has no PARTIAL"
+  ],
+  "checks": [
+    {
+      "id": "capture_adequate",
+      "status": "PASS",
+      "evidence": {
+        "sourceFps": 44,
+        "analysisFps": 120,
+        "windowFrames": 29
+      }
+    },
+    {
+      "id": "single_motion",
+      "status": "PASS",
+      "evidence": {
+        "longestGapMs": 58.333333333333336
+      }
+    },
+    {
+      "id": "still_runs",
+      "status": "FAIL",
+      "evidence": {
+        "runs": [
+          {
+            "startFrame": 31,
+            "endFrame": 34,
+            "startMs": 458.3333333333333,
+            "endMs": 483.3333333333333,
+            "lengthMs": 33.333333333333336,
+            "class": "stutter",
+            "partially_excused": false
+          }
+        ],
+        "excused": [],
+        "isolatedStillFrames": 3,
+        "holdsDependent": false
+      }
+    },
+    {
+      "id": "hold_observed",
+      "status": "NOT_APPLICABLE",
+      "evidence": {}
+    },
+    {
+      "id": "hold_position",
+      "status": "NOT_APPLICABLE",
+      "evidence": {}
+    },
+    {
+      "id": "holds_budget",
+      "status": "NOT_APPLICABLE",
+      "evidence": {}
+    },
+    {
+      "id": "interrupt_jump",
+      "status": "SKIPPED",
+      "evidence": {
+        "reason": "no --interrupt-at"
+      }
+    },
+    {
+      "id": "duration",
+      "status": "PASS",
+      "evidence": {
+        "settleMs": 141.66666666666669,
+        "expectMs": 240
+      }
+    },
+    {
+      "id": "artifact_integrity",
+      "status": "NOT_APPLICABLE",
+      "evidence": {
+        "reason": "no --sheet"
+      }
+    }
+  ],
+  "evidence": {
+    "video": {
+      "sourceFps": 44,
+      "variableFrameRate": true,
+      "durationMs": 1432,
+      "width": 1084,
+      "height": 2412
+    },
+    "analysis": {
+      "fps": 120,
+      "scaleWidth": 320,
+      "pixelThreshold": 8,
+      "noise": 0,
+      "peak": 0.039216116573033706,
+      "motionThreshold": 0.005882417485955056,
+      "stillThreshold": 0.0011764834971910113
+    },
+    "window": {
+      "startMs": 258.3333333333333,
+      "endMs": 491.6666666666667,
+      "windowMs": 233.33333333333337,
+      "settleMs": 141.66666666666669
+    },
+    "frames": [
+      {
+        "i": 7,
+        "tMs": 258.3333333333333,
+        "activity": 0.01660814606741573,
+        "meanAbsDiff": 0.6991046348314607,
+        "class": "active"
+      },
+      {
+        "i": 8,
+        "tMs": 266.6666666666667,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "still"
+      },
+      {
+        "i": 9,
+        "tMs": 275,
+        "activity": 0.003669241573033708,
+        "meanAbsDiff": 0.9027870435393258,
+        "class": "still"
+      },
+      {
+        "i": 10,
+        "tMs": 283.3333333333333,
+        "activity": 0.02932320926966292,
+        "meanAbsDiff": 0.9688948384831461,
+        "class": "active"
+      },
+      {
+        "i": 11,
+        "tMs": 291.6666666666667,
+        "activity": 0.030012289325842698,
+        "meanAbsDiff": 1.7178853581460674,
+        "class": "active"
+      },
+      {
+        "i": 12,
+        "tMs": 300,
+        "activity": 0.10037745786516854,
+        "meanAbsDiff": 3.892771242977528,
+        "class": "active"
+      },
+      {
+        "i": 13,
+        "tMs": 308.3333333333333,
+        "activity": 0.04824438202247191,
+        "meanAbsDiff": 3.380683813202247,
+        "class": "active"
+      },
+      {
+        "i": 14,
+        "tMs": 316.6666666666667,
+        "activity": 0.037921348314606744,
+        "meanAbsDiff": 2.5094627808988763,
+        "class": "active"
+      },
+      {
+        "i": 15,
+        "tMs": 325,
+        "activity": 0.034085323033707864,
+        "meanAbsDiff": 2.488228581460674,
+        "class": "active"
+      },
+      {
+        "i": 16,
+        "tMs": 333.33333333333337,
+        "activity": 0.030306355337078653,
+        "meanAbsDiff": 2.1331460674157303,
+        "class": "active"
+      },
+      {
+        "i": 17,
+        "tMs": 341.66666666666663,
+        "activity": 0.027260358146067417,
+        "meanAbsDiff": 1.8506495786516854,
+        "class": "active"
+      },
+      {
+        "i": 18,
+        "tMs": 350,
+        "activity": 0.026141151685393257,
+        "meanAbsDiff": 1.6885665379213484,
+        "class": "active"
+      },
+      {
+        "i": 19,
+        "tMs": 358.33333333333337,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "still"
+      },
+      {
+        "i": 20,
+        "tMs": 366.66666666666663,
+        "activity": 0.039216116573033706,
+        "meanAbsDiff": 1.9003994030898876,
+        "class": "active"
+      },
+      {
+        "i": 21,
+        "tMs": 375,
+        "activity": 0.018701720505617976,
+        "meanAbsDiff": 1.0602571980337079,
+        "class": "active"
+      },
+      {
+        "i": 22,
+        "tMs": 383.33333333333337,
+        "activity": 0.018407654494382024,
+        "meanAbsDiff": 0.8653441011235955,
+        "class": "active"
+      },
+      {
+        "i": 23,
+        "tMs": 391.66666666666663,
+        "activity": 0.017880969101123596,
+        "meanAbsDiff": 0.7239773525280899,
+        "class": "active"
+      },
+      {
+        "i": 24,
+        "tMs": 400,
+        "activity": 0.015862008426966293,
+        "meanAbsDiff": 0.6287965238764045,
+        "class": "active"
+      },
+      {
+        "i": 25,
+        "tMs": 408.33333333333337,
+        "activity": 0,
+        "meanAbsDiff": 0,
+        "class": "still"
+      },
+      {
+        "i": 26,
+        "tMs": 416.66666666666663,
+        "activity": 0.01737622893258427,
+        "meanAbsDiff": 0.6885489817415731,
+        "class": "active"
+      },
+      {
+        "i": 27,
+        "tMs": 425,
+        "activity": 0.009133602528089887,
+        "meanAbsDiff": 0.22772559691011235,
+        "class": "active"
+      },
+      {
+        "i": 28,
+        "tMs": 433.33333333333337,
+        "activity": 0.007461376404494382,
+        "meanAbsDiff": 0.16986042837078652,
+        "class": "active"
+      },
+      {
+        "i": 29,
+        "tMs": 441.66666666666663,
+        "activity": 0.004279318820224719,
+        "meanAbsDiff": 0.11018258426966292,
+        "class": "still"
+      },
+      {
+        "i": 30,
+        "tMs": 450,
+        "activity": 0.0019311797752808988,
+        "meanAbsDiff": 0.08286516853932584,
+        "class": "still"
+      },
+      {
+        "i": 31,
+        "tMs": 458.3333333333333,
+        "activity": 0,
+        "meanAbsDiff": 0.03265010533707865,
+        "class": "stutter"
+      },
+      {
+        "i": 32,
+        "tMs": 466.6666666666667,
+        "activity": 0,
+        "meanAbsDiff": 0.020751404494382023,
+        "class": "stutter"
+      },
+      {
+        "i": 33,
+        "tMs": 475,
+        "activity": 0,
+        "meanAbsDiff": 0.008830758426966291,
+        "class": "stutter"
+      },
+      {
+        "i": 34,
+        "tMs": 483.3333333333333,
+        "activity": 0.0002589536516853933,
+        "meanAbsDiff": 0.1688158356741573,
+        "class": "stutter"
+      },
+      {
+        "i": 35,
+        "tMs": 491.6666666666667,
+        "activity": 0.006530898876404494,
+        "meanAbsDiff": 0.13957162921348315,
+        "class": "active"
+      }
+    ],
+    "holds": [],
+    "files": {},
+    "parameters": {
+      "fps": 120,
+      "maxFps": 60,
+      "highRefreshMaxFps": 120,
+      "motionThreshold": 0.15,
+      "stillFactor": 0.2,
+      "minStillMs": 50,
+      "freezeMs": 100,
+      "jumpFactor": 3,
+      "jumpPartial": 2,
+      "maxGapMs": 600,
+      "pixelThreshold": 8,
+      "scaleWidth": 320,
+      "padMs": 250,
+      "minWindowFrames": 8,
+      "holdCoverage": 0.8,
+      "maxHoldShare": 0.5,
+      "holdTolFrames": 1
+    }
+  },
+  "summary": {
+    "pass": 3,
+    "partial": 0,
+    "fail": 1,
+    "skipped": 1,
+    "notApplicable": 4,
+    "freezeOrStutter": true
+  }
+}
