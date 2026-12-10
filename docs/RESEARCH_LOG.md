@@ -108,7 +108,7 @@ Re-read on 2026-12-09. https://rive.app/docs/cli/getting-started says the CLI ru
 
 ---
 
-## Day 24 sources (opened 2026-12-10; next free source IDs K82–K84)
+## Day 24 sources (opened 2026-12-10; next free source IDs K82–K85)
 
 Nothing from these trees or pages was copied into this repository (D-22).
 
@@ -119,7 +119,7 @@ Nothing from these trees or pages was copied into this repository (D-22).
 - Read date: 2026-12-10
 - License quote: "Copyright (c) 2026 Emil Kowalski" (MIT)
 - Adopted: craft defaults studied as starting values (subtle press scale near 0.97, non-zero entrance scale near 0.95 + opacity, tooltip delay only on the first open, hover gated by `@media (hover: hover) and (pointer: fine)`, crossfade blur ceiling under 20 px, rubber-band boundary resistance constant 0.55, gesture velocity handoff and distance-or-velocity release), choreography roles, and structured before/after/why review framing.
-- Rejected: the blanket "never use ease-in in UI" ban (maintainer decision 2026-12-10: ease-in stays for exits with a contextual rule and derived token `--motion-ease-in`), per-skill custom press durations (100–160 ms; Kinetia stays on Provenia's 90 ms press token), and copying any skill text, recipes, or code.
+- Rejected: the blanket "never use ease-in in UI" ban (maintainer decision 2026-12-10: ease-in stays for exits with a contextual rule and token `--motion-ease-in` using Apple Core Animation `easeIn` K85), per-skill custom press durations (100–160 ms; Kinetia stays on Provenia's 90 ms press token), and copying any skill text, recipes, or code.
 - Notes: LICENSE begins "MIT License". No NOTICE file. Repo ships 20 sub-skills under `skills/`.
 
 ## S11 (K83): Paul Bakaus Impeccable
@@ -141,6 +141,16 @@ Nothing from these trees or pages was copied into this repository (D-22).
 - Adopted: motion must be optional and never the sole way to communicate important information (supplement with alternatives such as haptics and audio); haptics complement visual feedback, stay optional, and favor short transient patterns for discrete events.
 - Rejected: copying documentation text; visionOS/watchOS-specific platform rules outside Kinetia 2.0 scope.
 - Notes: Opened directly via Apple's primary DocC JSON endpoints (`motion.json` and `playing-haptics.json`) on 2026-12-10.
+
+## S13 (K85): Apple Core Animation `CAMediaTimingFunctionName.easeIn`
+- Credit name: Apple Core Animation
+- URL: https://developer.apple.com/documentation/quartzcore/camediatimingfunctionname/easein
+- Commit read: none (hosted Apple developer documentation; DocC JSON endpoint `https://developer.apple.com/tutorials/data/documentation/quartzcore/camediatimingfunctionname/easein.json`)
+- Read date: 2026-12-10
+- License quote: "Copyright © 2026 Apple Inc. All rights reserved." (Apple site terms of use)
+- Adopted: `cubic-bezier(0.42, 0, 1, 1)` — control points `(0.42, 0.0)` and `(1.0, 1.0)` — as `--motion-ease-in` / `motionEase.easeIn` for elements leaving the screen permanently (maintainer decision 2026-12-10, G15; identical curve to Shopify Polaris `motion-ease-in`).
+- Rejected: copying documentation text or sample code; adopting Core Animation's API directly in web/Expo/Compose/Flutter templates.
+- Notes: Verified directly from Apple's DocC JSON on 2026-12-10 ("This is a Bézier timing function with the control points (0.42,0.0) and (1.0,1.0)."). Full 7-system comparison in `evals/results/day24/EXIT_CURVE_RESEARCH.md`.
 
 ### Day 24 primary-source number verification (G12, checked 2026-12-10)
 

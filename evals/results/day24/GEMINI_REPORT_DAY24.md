@@ -258,3 +258,21 @@ note: SKILL.md body 1095 words, description 698 chars
 4. **لم أعدّل جسم `skills/kinetia/SKILL.md` ولا نص أي ملف في `skills/kinetia/references/*.md` (بما فيها `sources.md`)، ولم ألصق كتل `DESIGN_day24_improvements.md` (بما فيها `D-27` / `S6`):** ملكية Claude/Cursor حسب القواعد الصارمة.
 5. **لم أسجّل أي لقطة هاتف (G2 / G6 / G8 hardware):** `adb devices -l` بلا أجهزة متصلة.
 6. **لم أطبّق الاقتراحات 7–9 في `GEMINI_SUGGESTIONS.md`، ولم أنفّذ `git push` أو `tag` أو `release` أو D-25، ولم ألمس Provenia أو Lumeni.**
+
+---
+
+# G15 — تحديث `--motion-ease-in` إلى منحنى Apple Core Animation `easeIn` (`2026-12-10`)
+
+بناءً على قرار يوسف (G15)، تم استبدال منحنى الانعكاس المشتق `cubic-bezier(0.68, 0, 0.77, 0)` بمنحنى Apple Core Animation `CAMediaTimingFunctionName.easeIn` **`cubic-bezier(0.42, 0, 1, 1)`** (دون أي تعديل أو tuning للمنحنى، ودون لمس `SKILL.md` أو `references/*.md` أو Provenia/Lumeni):
+
+- **ملفات الـ tokens الأربع:** حُدّثت القيمة في `skills/kinetia/assets/motion-tokens.css` (`--motion-ease-in`)، و `motion-tokens.ts` (`easeIn`)، و `motion-tokens.kt` (`doubleArrayOf(0.42, 0.0, 1.0, 1.0)` بأعداد عشرية كما في G14)، و `motion-tokens.dart` (`[0.42, 0, 1, 1]`).
+- **اختبارات التطابق:** حُدّثت اختبارات `easeIn` و الأعداد العشرية في `tools/regression.test.mjs`؛ اجتازت الحزمة كاملة **`12/12`** (`node --test tools/regression.test.mjs`) بما في ذلك فشل التطابق عند تغيير أي لغة وفشل الأعداد الصحيحة في `.kt`، واجتاز `node tools/run_fixture_checks.mjs --lint`.
+- **العقد والمقترح:** حُدّث `docs/CONTRACT.md` للإشارة إلى Apple Core Animation `easeIn` (`K85` في `docs/RESEARCH_LOG.md`، مطابق لـ Shopify Polaris `motion-ease-in`)، وحُدّث `docs/upstream/provenia-ease-in-token.md` لاقتراح `cubic-bezier(0.42, 0, 1, 1)` مع الاستشهاد بـ `EXIT_CURVE_RESEARCH.md` و `ease-in-curve-proof.md`.
+- **جدول التقدّم:** استُبدل `evals/results/day24/ease-in-curve-proof.md` بجدول التقدّم للمنحنى الجديد مقابل `--motion-ease-out` (`25%: 9.3%`, `50%: 31.5%`, `75%: 62.2%`, `90%: 83.9%`؛ أُزيل ادّعاء الانعكاس النقطي).
+- **المصادر والاعتمادات (D-22):** أُضيف المصدر **`S13 (K85): Apple Core Animation CAMediaTimingFunctionName.easeIn`** إلى `docs/RESEARCH_LOG.md` وأُضيف `Apple Core Animation` إلى `CREDITS.md` (مع تحديث سطر `Emil Kowalski`). لم يُعدَّل `skills/kinetia/references/sources.md` (يلصق Cursor الكتل لاحقاً).
+- **تسجيل الخروج على جهاز فعلي:** **`NOT_TESTED`** (`adb devices -l` أعاد قائمة فارغة).
+- **مخرجات `node tools/check_repo.mjs` حرفياً:**
+```text
+ok: 73 markdown files, version 2.0.0
+note: SKILL.md body 1095 words, description 698 chars
+```

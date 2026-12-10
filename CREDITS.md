@@ -32,12 +32,14 @@ Craft, gestures and benchmark references (Day 24, D-22)
 - Emil Kowalski - skills (MIT, (c) 2026 Emil Kowalski): craft defaults studied as starting values
   (press scale, non-zero enter scale, blur cap, tooltip delay, hover media guard, rubber-band
   resistance, velocity-aware gesture release) and review table framing. Kinetia keeps contextual
-  `ease-in` for exits (derived as the point mirror of Provenia's ease-out curve, not from any
-  external source) instead of adopting a blanket ease-in ban.
+  `ease-in` for exits (Apple Core Animation `easeIn`, `cubic-bezier(0.42, 0, 1, 1)`) instead of
+  adopting a blanket ease-in ban.
 - Paul Bakaus - impeccable (Apache-2.0, Copyright 2025 Paul Bakaus): studied as a benchmark
   reference and for motion review comparisons. Nothing is copied.
 - Apple Human Interface Guidelines (Motion and Playing haptics): primary platform guidance on
   optional motion and complementary haptic feedback. Nothing is copied.
+- Apple Core Animation (`CAMediaTimingFunctionName.easeIn`): primary timing-function control points
+  `cubic-bezier(0.42, 0, 1, 1)` adopted for `--motion-ease-in` (G15). Nothing is copied.
 
 Unless THIRD_PARTY_NOTICES.md lists a file, no text or code from these projects is copied: Kinetia
 re-expresses their ideas, and every number is traced to a primary source in

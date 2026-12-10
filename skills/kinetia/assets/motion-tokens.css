@@ -12,7 +12,7 @@
   --motion-stagger-step: 30ms;     /* Provenia sibling offsets 30–60 */
   --motion-stagger-cap: 500ms;     /* budget, not a ban */
   --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --motion-ease-in: cubic-bezier(0.68, 0, 0.77, 0);
+  --motion-ease-in: cubic-bezier(0.42, 0, 1, 1);
   --motion-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --motion-travel: 1;              /* 0 under reduced motion: no travel, the fade stays */
   --motion-dir: 1;

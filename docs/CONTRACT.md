@@ -26,7 +26,7 @@ Rule: **Kinetia follows Provenia's published numbers.** Curves are copied verbat
 | CSS token | TS key | Value | Provenia C2 source (verbatim) |
 |---|---|---|---|
 | `--motion-ease-out` | `motionEase.out` | `cubic-bezier(0.23, 1, 0.32, 1)` | "candidate curves from the brief are `cubic-bezier(0.23, 1, 0.32, 1)` and `cubic-bezier(0.77, 0, 0.175, 1)`" |
-| `--motion-ease-in` | `motionEase.easeIn` | `cubic-bezier(0.68, 0, 0.77, 0)` | derived: point mirror of ease-out, K-none (Provenia has no equivalent; proposed in [upstream/provenia-ease-in-token.md](upstream/provenia-ease-in-token.md)) |
+| `--motion-ease-in` | `motionEase.easeIn` | `cubic-bezier(0.42, 0, 1, 1)` | Apple Core Animation `easeIn` (K85 in [RESEARCH_LOG.md](RESEARCH_LOG.md); same curve as Shopify Polaris `motion-ease-in`; Provenia has no equivalent; proposed in [upstream/provenia-ease-in-token.md](upstream/provenia-ease-in-token.md)) |
 | `--motion-ease-in-out` | `motionEase.inOut` | `cubic-bezier(0.77, 0, 0.175, 1)` | same line |
 | `--motion-duration-press` | `motionDurations.press` | `90ms` | "micro-feedback 80–150 ms" (**pending confirmation, see [DECISIONS.md](DECISIONS.md) D-01**) |
 | `--motion-duration-fast` | `motionDurations.fast` | `150ms` | "micro-feedback 80–150 ms" (upper edge) |

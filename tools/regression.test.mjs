@@ -169,10 +169,10 @@ test("token parity fails when the dart preset changes", t => {
 
 test("token parity fails when easeIn changes in any one language", t => {
   for (const [path, from, to, pattern] of [
-    ["skills/kinetia/assets/motion-tokens.css", "0.68, 0, 0.77, 0", "0.69, 0, 0.77, 0", /token parity: ease ease-in/],
-    ["skills/kinetia/assets/motion-tokens.ts", "cubicBezier(0.68, 0, 0.77, 0)", "cubicBezier(0.69, 0, 0.77, 0)", /token parity: ease ease-in/],
-    ["skills/kinetia/assets/motion-tokens.kt", "doubleArrayOf(0.68, 0.0, 0.77, 0.0)", "doubleArrayOf(0.69, 0.0, 0.77, 0.0)", /token parity: ease easeIn/],
-    ["skills/kinetia/assets/motion-tokens.dart", "[0.68, 0, 0.77, 0]", "[0.69, 0, 0.77, 0]", /token parity: ease easeIn/],
+    ["skills/kinetia/assets/motion-tokens.css", "0.42, 0, 1, 1", "0.43, 0, 1, 1", /token parity: ease ease-in/],
+    ["skills/kinetia/assets/motion-tokens.ts", "cubicBezier(0.42, 0, 1, 1)", "cubicBezier(0.43, 0, 1, 1)", /token parity: ease ease-in/],
+    ["skills/kinetia/assets/motion-tokens.kt", "doubleArrayOf(0.42, 0.0, 1.0, 1.0)", "doubleArrayOf(0.43, 0.0, 1.0, 1.0)", /token parity: ease easeIn/],
+    ["skills/kinetia/assets/motion-tokens.dart", "[0.42, 0, 1, 1]", "[0.43, 0, 1, 1]", /token parity: ease easeIn/],
   ]) {
     const { read, write, run } = fixture(t);
     write(path, read(path).replace(from, to));
@@ -183,7 +183,7 @@ test("token parity fails when easeIn changes in any one language", t => {
 test("motion-tokens.kt rejects integer literals inside doubleArrayOf", t => {
   for (const [from, to, pattern] of [
     ["doubleArrayOf(0.23, 1.0, 0.32, 1.0)", "doubleArrayOf(0.23, 1, 0.32, 1.0)", /motion-tokens\.kt: ease out doubleArrayOf\(\) must use decimal literals/],
-    ["doubleArrayOf(0.68, 0.0, 0.77, 0.0)", "doubleArrayOf(0.68, 0, 0.77, 0.0)", /motion-tokens\.kt: ease easeIn doubleArrayOf\(\) must use decimal literals/],
+    ["doubleArrayOf(0.42, 0.0, 1.0, 1.0)", "doubleArrayOf(0.42, 0, 1.0, 1.0)", /motion-tokens\.kt: ease easeIn doubleArrayOf\(\) must use decimal literals/],
   ]) {
     const { read, write, run } = fixture(t);
     const path = "skills/kinetia/assets/motion-tokens.kt";
