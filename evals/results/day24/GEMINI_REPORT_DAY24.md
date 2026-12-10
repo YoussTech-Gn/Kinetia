@@ -292,3 +292,65 @@ note: SKILL.md body 1095 words, description 698 chars
   - **تنبيه Expo Go dev mode:** هذا تسجيل dev mode وليس release build (يمكن أن يفسّر أي تقطّع، ولا يثبت وحده وجود jank حقيقي أو غيابه).
   - **`NOT_TESTED` صراحةً:** نسخة release APK، تشغيل `reduced-motion`، تشغيل `RTL`، ورقة الكمية (`quantity bottom sheet`)، المقاطعة منتصف الحركة (`--interrupt-at`)، وتسجيل خروج `--motion-ease-in` (G6/G15) وإصبع G8.
   - **ملاحظة خصوصية قبل أي push مستقبلي:** `daftar-sheet.mp4` و `sheet.png` يُظهران بيانات الدفتر على الشاشة (محفوظة محلياً فقط، لا push).
+
+---
+
+# الجولة الثالثة — Day 24: تحقيق قِصَر نافذة الحركة (Task A + Task B + Task C، 2026-12-10)
+
+الفرع المحلي: `kinetia-2.0` (لا `push` ولا `tag` ولا `release` ولا D-25). مستودع Daftar (`<DAFTAR_DIR>\daftar-blind2`) بقي للقراءة فقط (`git status` نظيف تماماً)، لم تُعدَّل إعدادات الهاتف ولا جسم `SKILL.md` ولا نصوص `references/*.md` ولا `analyze_recording.mjs`، ولم يُلمَس Provenia أو Lumeni. التوثيق المفصّل: [daftar-sheet-investigation.md](daftar-sheet-investigation.md).
+
+## 1. نتائج Task A — لماذا كانت نافذة الحركة 5 إطارات (~67 ms) فقط؟
+
+1. **كود الفتح والإغلاق الفعلي في Daftar (قراءة فقط):**
+   - `<DAFTAR_DIR>\daftar-blind2\src\components\v4\operation-sheet.tsx:34`: يستدعي `<Sheet visible={operation !== null} onClose={closeOperation} title={t('newOperation')}>`.
+   - `<DAFTAR_DIR>\daftar-blind2\src\components\v4\primitives.tsx:109`: يبني `<Sheet>` عبر مكوّن React Native المدمج **`<Modal visible={visible} transparent animationType="slide" statusBarTranslucent onRequestClose={onClose}>`** مع خلفية معتمة تُغلقه عند النقر (`line 111`).
+   - **هل يستخدم Kinetia tokens (`380 ms` أو `motionEase` أو `motionSprings`)؟** **لا.** لا توجد أي مدة أو easing أو spring في JS (ولا أي تطابق لـ `motion-ease-in`/`easeIn`/`motion-tokens`/`kinetia` في كل `src/`)، بل يعتمد كلياً على حركة `Modal` الأصلية في Android.
+2. **معاملات سرعة الحركة على الهاتف `SERIAL_REDACTED` (لم تُعدَّل):**
+   - `window_animation_scale` = **`0.5`** (ليست `1.0`!)
+   - `transition_animation_scale` = **`0.5`** (ليست `1.0`!)
+   - `animator_duration_scale` = **`0.5`** (ليست `1.0`!)
+   - جميعها مضبوطة على **`0.5`**، مما يختصر مدة حركة الـ Modal الأصلية إلى النصف (~`108 ms` فتح / ~`114 ms` إغلاق).
+3. **معدل تحديث الشاشة (`adb shell dumpsys display`) وإطارات التسجيل:**
+   - الوضع النشط `mActiveModeId=2`: دقة `1084×2412`، معدل التحديث **`120.00001 Hz`** (`vsync=120.00001`, `renderFrameRate=120.00001`).
+   - فحص `ffprobe -show_frames` على `daftar-sheet.mp4` أثبت أن الهاتف **لم يُسقط إطارات**: شُفِّر **`14` إطاراً متتالياً (~8.3 ms)** خلال الفتح (`0.4332–0.5409 s`) و **`15` إطاراً متتالياً (~8.3 ms)** خلال الإغلاق (`3.4388–3.5532 s`).
+4. **كيف يحدّد `analyze_recording.mjs` نهاية نافذة الحركة وتأثير خفض العتبة:**
+   - يقيّد `chooseFps()` (`analyze_recording.mjs:14,105-111`) معدل إعادة أخذ العينات بـ **`DEFAULTS.maxFps = 60`**، ما ينصّف إطارات شاشة 120 Hz إلى ~6 إطارات.
+   - تُحدَّد النافذة (`lines 244-258`) حيث `activity[i] > 0.15 * percentile(above, 0.9)` (`DEFAULTS.motionThreshold = 0.15`)، ويشترط `capture_adequate` (`line 280`) أن يكون `windowFrames >= 8` (`DEFAULTS.minWindowFrames = 8`).
+   - **القياس الفعلي لخفض `--motion-threshold` (قراءة فقط على `daftar-sheet.mp4` عند `60 fps`):** `0.15` → `5/5` إطارات (`SKIPPED`)؛ `0.05` → `6/5` (`SKIPPED`)؛ `0.01` → `6/6` (`SKIPPED`)؛ `0.001` → `6/6` (`SKIPPED`). خفض العتبة 150× يضيف إطاراً واحداً فقط ولا يبلغ `8`.
+   - **قياس مرجعي عند `120 fps` (`--fps 120` بالعتبة الافتراضية `0.15`، قراءة فقط دون تعديل المحلّل):** الفتح `11` إطاراً (`442–525 ms`, `capture_adequate: PASS`, `still_runs: PASS`) والإغلاق `10` إطارات (`3458–3533 ms`, `PASS`).
+
+## 2. جدول Task B — 5 محاولات تسجيل أكثف (فتح + ثبات ~0.6 s + إغلاق)
+
+نفس الهاتف (`SERIAL_REDACTED`، `window_animation_scale=0.5`، `120 Hz`، Expo Go 58.0.6 dev mode) ونفس التسلسل (`sleep 0.4; tap 976 2266; sleep 0.6; tap 540 200; sleep 0.8`) مع تغيير معاملات `screenrecord` فقط، وبإعدادات المحلّل الافتراضية دون أي تعديل للعتبات:
+
+| المحاولة | إعداد الالتقاط (`screenrecord --time-limit 4 ...`) | مدة `ffprobe` | الإطارات المشفّرة | نافذة الفتح (`--window`) | فتح: نشط / جامد / `capture_adequate` | نافذة الإغلاق (`--window`) | إغلاق: نشط / جامد / `capture_adequate` |
+|---|---|---:|---:|---|---|---|---|
+| **Take 1** | `default` (`1084×2412`) | `1.031 s` | `35` | `0.19-0.43` | `5` / `0` / `SKIPPED` (`290–357 ms`) | `0.84-1.03` | `6` / `0` / `SKIPPED` (`923–1007 ms`) |
+| **Take 2** | `--bit-rate 12000000` (`1084×2412`) | `1.070 s` | `37` | `0.24-0.48` | `6` / `0` / `SKIPPED` (`323–407 ms`) | `0.89-1.07` | `5` / `0` / `SKIPPED` (`973–1040 ms`) |
+| **Take 3** | `--size 540x1206` (`540×1206`) | `0.798 s` | `36` | `0.04-0.26` | `5` / `0` / `SKIPPED` (`123–190 ms`) | `0.62-0.80` | `5` / `0` / `SKIPPED` (`703–770 ms`) |
+| **Take 4** | `--size 540x1206 --bit-rate 12000000` | `1.009 s` | `36` | `0.24-0.48` | `6` / `0` / `SKIPPED` (`323–407 ms`) | `0.84-1.01` | `4` / `0` / `SKIPPED` (`923–973 ms`) |
+| **Take 5 (الأفضل → v2)** | **`--bit-rate 4000000` (`1084×2412`)** | **`1.080 s`** | **`37`** | **`0.27-0.51`** | **`7` / `0` / `SKIPPED` (`353–453 ms`)** | **`0.87-1.08`** | **`6` / `0` / `SKIPPED` (`953–1037 ms`)** |
+
+- **لم تصل أي محاولة إلى 8 إطارات نشطة للنافذة الواحدة** عند إعدادات المحلّل الافتراضية (`maxFps = 60`, `motionThreshold = 0.15`). أفضل نتيجة هي **Take 5 (`7` فتح / `6` إغلاق، `0` إطارات جامدة داخل كل نافذة منفصلة)**.
+- حُفظت Take 5 محلياً باسم `evals/results/day24/daftar-sheet-v2.mp4` مع `daftar-sheet-v2.events.json` و `report.json` و `sheet.png` (`42` إطاراً بـ `step=1`، تُظهر صعود الورقة ثم الثبات القصير المقصود ~0.5 s ثم النزول) و `sheet.index.json`. حُذفت فيديوهات Takes 1–4 من القرص مباشرةً (للخصوصية).
+- تنبيه على `report.json` لكامل المقطع `v2`: خرج المحلّل بـ `1` (`still frames 28-56 (467-933 ms)`) لأن وقفة الثبات المقصودة بين الفتح والإغلاق (`517 ms`) أقل من `maxGapMs = 600 ms` فعدّها المحلّل توقفاً داخل حركة واحدة؛ في حين أن نافذتي الفتح والإغلاق منفصلتين تحتويان `0` إطارات جامدة. لا نزعم أن الـ jank حقيقي أو زائف.
+
+## 3. Task C — خروج بمنحنى `--motion-ease-in` الجديد (`cubic-bezier(0.42, 0, 1, 1)`)
+
+- الحالة: **`NOT_TESTED`**. السبب المتحقق منه: لا توجد أي شاشة في `<DAFTAR_DIR>\daftar-blind2\src` تستخدم `--motion-ease-in` أو `easeIn` أو Kinetia tokens (`0` نتائج بحث)، ومستودع Daftar للقراءة فقط ولا يجوز تعديله.
+- أُضيف في [GEMINI_SUGGESTIONS.md](GEMINI_SUGGESTIONS.md) المقترح **#11** لبناء صفحة fixture مستقلة مصغّرة داخل مستودع Kinetia (`evals/fixtures/ease-in-exit.html`) بلا بيانات خاصة لتسجيل ومقارنة `--motion-ease-in` على الهاتف لاحقاً، إلى جانب المقترحين **#12** (`120 fps` في `analyze_recording.mjs` عند تسجيل شاشات 120 Hz) و **#13** (تسجيل معاملات سرعة Android ومعدل الشاشة في `record_android.sh`).
+
+## 4. Commit Hashes ومخرجات `node tools/check_repo.mjs` حرفياً
+
+| المهمة | Commit Hash | مخرجات `node tools/check_repo.mjs` حرفياً |
+|---|---|---|
+| **Task A** (`daftar-sheet-investigation.md`) | `13c71d9` | `ok: 74 markdown files, version 2.0.0` / `note: SKILL.md body 1095 words, description 698 chars` |
+| **Task B** (5 takes + `daftar-sheet-v2.*`) | `9952eff` | `ok: 74 markdown files, version 2.0.0` / `note: SKILL.md body 1095 words, description 698 chars` |
+| **Task C + Suggestions + Report** | *(commit هذه الجولة)* | `ok: 74 markdown files, version 2.0.0` / `note: SKILL.md body 1095 words, description 698 chars` |
+
+## 5. ما لم أفعله ولماذا (الجولة الثالثة)
+
+1. **لم أغيّر `window_animation_scale` أو `transition_animation_scale` أو `animator_duration_scale` على الهاتف (بقيت `0.5` كما هي):** التزاماً بتعليمات Task A.
+2. **لم أعدّل `skills/kinetia/scripts/analyze_recording.mjs` ولم أضبط أي عتبة لتمرير `capture_adequate`:** اقترحت تحسين 120 Hz فقط في `GEMINI_SUGGESTIONS.md` (#12).
+3. **لم أعدّل أو ألمس `<DAFTAR_DIR>\daftar-blind2` (`git status` نظيف)، ولم أختبر `--motion-ease-in` عليه (Task C = `NOT_TESTED`):** اقترحت fixture مستقلاً في Kinetia (#11).
+4. **لم أحتفظ بفيديوهات Takes 1–4 على القرص (للخصوصية)، ولم أعدّل `SKILL.md` أو `references/*.md`، ولم أنفّذ `git push` أو `tag` أو `release` أو D-25، ولم ألمس Provenia أو Lumeni.**

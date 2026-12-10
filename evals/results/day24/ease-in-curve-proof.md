@@ -22,4 +22,4 @@ Final 10% of exit duration (`90% -> 100%`): `16.1%` of total travel (vs `39.8%` 
 
 ## Device exit recording
 
-Status: **NOT_TESTED** (missing: physical Android/iOS device; `adb devices -l` listed no attached devices on 2026-12-10). Do not tune the curve without a real-device recording.
+Status: **NOT_TESTED** (reason verified 2026-12-10, Task C: phone `SERIAL_REDACTED` is attached, but no screen in `<DAFTAR_DIR>\daftar-blind2\src` uses `--motion-ease-in` / `easeIn` / Kinetia tokens — `0` grep matches — and Daftar is strictly read-only; proposed a standalone fixture page in Kinetia in [GEMINI_SUGGESTIONS.md](GEMINI_SUGGESTIONS.md) #11 to record exits without touching Daftar). Do not tune the curve without a real-device recording.
