@@ -72,7 +72,7 @@ Note: Suggestion 1 above has now been approved and landed as **G14** (`c67336e`)
 
 ## Round 3 additions (2026-12-10, after Task A/B/C investigation on phone `SERIAL_REDACTED`)
 
-None of the suggestions below were applied.
+Status update (2026-12-10): Suggestions **11** (`ded869c`), **12** (`d7dd17b`), and **13** (`2962372`) below were approved by Youssef and implemented on local branch `kinetia-2.0`.
 
 ## 11. Add a minimal standalone exit-curve fixture page in Kinetia (Task C)
 - **What to change:** Create a tiny self-contained HTML fixture page inside the Kinetia repo (e.g. `evals/fixtures/ease-in-exit.html`) that loads `skills/kinetia/assets/motion-tokens.css` and renders a clean modal/bottom-sheet card with zero private data: opens with `--motion-duration-base` (`240 ms`) and `--motion-ease-out`, closes with `--motion-duration-fast` (`150 ms`) and `--motion-ease-in` (`cubic-bezier(0.42, 0, 1, 1)`), plus an optional toggle to compare `cubic-bezier(0.42, 0, 1, 1)` against `cubic-bezier(0.4, 0, 1, 1)` and `cubic-bezier(0.3, 0, 0.8, 0.15)`. Serve locally on port 8088 and open on the phone via `adb reverse tcp:8088 tcp:8088` in Chrome (or record via `record_web.mjs`).

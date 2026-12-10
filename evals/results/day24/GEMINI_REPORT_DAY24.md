@@ -354,3 +354,21 @@ note: SKILL.md body 1095 words, description 698 chars
 2. **لم أعدّل `skills/kinetia/scripts/analyze_recording.mjs` ولم أضبط أي عتبة لتمرير `capture_adequate`:** اقترحت تحسين 120 Hz فقط في `GEMINI_SUGGESTIONS.md` (#12).
 3. **لم أعدّل أو ألمس `<DAFTAR_DIR>\daftar-blind2` (`git status` نظيف)، ولم أختبر `--motion-ease-in` عليه (Task C = `NOT_TESTED`):** اقترحت fixture مستقلاً في Kinetia (#11).
 4. **لم أحتفظ بفيديوهات Takes 1–4 على القرص (للخصوصية)، ولم أعدّل `SKILL.md` أو `references/*.md`، ولم أنفّذ `git push` أو `tag` أو `release` أو D-25، ولم ألمس Provenia أو Lumeni.**
+
+---
+
+# تنفيذ الاقتراحات 11 و 12 و 13 (`2026-12-10`)
+
+الفرع المحلي: `kinetia-2.0` (لا `push` ولا `tag` ولا `release` ولا D-25). لم يُعدَّل جسم `skills/kinetia/SKILL.md` ولا نصوص `skills/kinetia/references/*.md` ولا Daftar أو Provenia أو Lumeni.
+
+| البند | الحالة | ما تم تنفيذه ونتائج الاختبار | Commit Hash |
+|---|---|---|---|
+| **#11** (`evals/fixtures/ease-in-exit.html`) | **done** | أُنشئت صفحة fixture مستقلة خالية من البيانات الخاصة تربط `skills/kinetia/assets/motion-tokens.css` مباشرةً: دخول `--motion-duration-base` (`240 ms`) بـ `--motion-ease-out`، وخروج `--motion-duration-fast` (`150 ms`) بـ `--motion-ease-in` (`0.42, 0, 1, 1`) مع قائمة مقارنة M2 `(0.4, 0, 1, 1)` و M3 `(0.3, 0, 0.8, 0.15)`. أُضيفت إلى `tools/run_fixture_checks.mjs --lint` (`PASS`، 0 أخطاء/تحذيرات)، واجتازت `interrupt_probe.mjs` (`reduced-motion: PASS`, `interruption: PASS`, 3/3 جولات). التسجيل على الهاتف الفعلي لهذه الصفحة يبقى `NOT_TESTED` حتى يُطلب تشغيله. | `ded869c` |
+| **#12** (`analyze_recording.mjs` — كشف 90/120 Hz) | **done** | أُضيف `highRefreshMaxFps: 120` (مع `--high-refresh-max-fps` و `parameterSnapshot`) ودالة `probeActiveFps()` التي تقرأ فواصل الحزم النشطة (`packet=pts_time`، `2–50 ms`) وتختار `120` أو `90 fps` تلقائياً فقط عندما تثبت الفواصل الوسيطة ذلك (`≤ 10 ms` / `≤ 13 ms`)، دون رفع تردد مقاطع 60 Hz أبداً. اجتازت `tools/analyze_recording.test.mjs` **`22/22`** (بما فيه اختبارا 120 fps و 60 fps). وعلى المقاطع الحقيقية بدون `--fps`: أعطى `daftar-sheet.mp4` تلقائياً `120 fps` (`11` فتح / `10` إغلاق، `capture_adequate: PASS`, `still_runs: PASS`) وأعطى `daftar-sheet-v2.mp4` تلقائياً `120 fps` (`12` فتح / `10` إغلاق، `PASS`). | `d7dd17b` |
+| **#13** (`record_android.sh` — تسجيل scales و fps) | **done** | حُدّث `skills/kinetia/scripts/record_android.sh` لقراءة `window_animation_scale` و `transition_animation_scale` و `animator_duration_scale` و `display_fps` (`dumpsys display` مع fallback إلى `"unknown"`), وإصدار تحذير على `stderr` عند اختلاف أي scale عن `1.0`، وحفظ كائن `device` في `*.events.json` دون كسر الاستدعاء القديم ذي الـ 3 معاملات. أُضيفت اختبارات `tools/record_android.test.mjs` مع `adb` وهمي واجتازت **`3/3`**. | `2962372` |
+
+- **مخرجات `node tools/check_repo.mjs` حرفياً بعد كل بند:**
+```text
+ok: 74 markdown files, version 2.0.0
+note: SKILL.md body 1095 words, description 698 chars
+```
