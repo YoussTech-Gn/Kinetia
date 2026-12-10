@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gesture release fixture | Kinetia</title>
+<link rel="stylesheet" href="layout.css">
+<style>
+  .sheet-track {
+    position: relative;
+    inline-size: 320px;
+    block-size: 72px;
+    background: #8799b522;
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+  #card {
+    position: absolute;
+    inset-block: 8px;
+    inset-inline-start: 8px;
+    inline-size: 104px;
+    display: grid;
+    place-items: center;
+    border-radius: 0.5rem;
+    background: #174668;
+    color: #fff;
+    user-select: none;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+  #card.settling {
+    transition: transform var(--motion-duration-base, 240ms) var(--motion-ease-out);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #card.settling { transition-duration: 0ms; }
+  }
+</style>
+<body>
+  <h1>Gesture release fixture (G8)</h1>
+  <p>Drag the card toward the target edge (200 px travel). Real-device finger check: <code>NOT_TESTED</code> until recorded on hardware.</p>
+  <div class="sheet-track" id="track">
+    <div id="card" data-state="rest" data-decision="none" data-velocity="0">Drag me</div>
+  </div>
+  <pre id="log">ready</pre>
+  <script>
+    // Starting values from DESIGN_day24_improvements.md (M1/W1). Do not tune here; report measurements.
+    const CONFIG = {
+      travel: 200,
+      touchSlop: 8,
+      commitFraction: 0.5,
+      flingVelocity: 500,   // px/s (starting value; unverified on device)
+      rubberBand: 0.55,     // boundary resistance constant
+      velocityWindowMs: 100,
+    };
+
+    function rubberBand(overshoot, size, c = CONFIG.rubberBand) {
+      const sign = Math.sign(overshoot);
+      const abs = Math.abs(overshoot);
+      if (abs === 0) return 0;
+      return sign * (1 - 1 / (abs * c / size + 1)) * size;
+    }
+
+    function decideRelease(offset, velocity, cfg = CONFIG) {
+      if (Math.abs(offset) < cfg.touchSlop && Math.abs(velocity) < cfg.flingVelocity) {
+        return { decision: "tap", target: 0 };
+      }
+      if (velocity < -cfg.flingVelocity) {
+        return { decision: "return", target: 0 };
+      }
+      if (offset >= cfg.travel * cfg.commitFraction) {
+        return { decision: "commit", target: cfg.travel };
+      }
+      if (velocity > cfg.flingVelocity) {
+        return { decision: "commit", target: cfg.travel };
+      }
+      return { decision: "return", target: 0 };
+    }
+
+    const card = document.getElementById("card");
+    const log = document.getElementById("log");
+    let dragging = false;
+    let startX = 0;
+    let currentOffset = 0;
+    let samples = [];
+
+    function render(x) {
+      let shown = x;
+      if (x < 0) shown = rubberBand(x, CONFIG.travel);
+      else if (x > CONFIG.travel) shown = CONFIG.travel + rubberBand(x - CONFIG.travel, CONFIG.travel);
+      card.style.transform = `translateX(${shown.toFixed(2)}px)`;
+      card.dataset.shown = shown.toFixed(2);
+    }
+
+    function computeVelocity(now) {
+      const cutoff = now - CONFIG.velocityWindowMs;
+      const recent = samples.filter((s) => s.t >= cutoff);
+      if (recent.length < 2) return 0;
+      const first = recent[0];
+      const last = recent[recent.length - 1];
+      const dt = (last.t - first.t) / 1000;
+      return dt > 0 ? (last.x - first.x) / dt : 0;
+    }
+
+    function finish(e) {
+      if (!dragging) return;
+      dragging = false;
+      const now = e.timeStamp || performance.now();
+      const velocity = computeVelocity(now);
+      const result = decideRelease(currentOffset, velocity);
+      card.classList.add("settling");
+      currentOffset = result.target;
+      render(currentOffset);
+      card.dataset.state = result.decision === "commit" ? "committed" : "rest";
+      card.dataset.decision = result.decision;
+      card.dataset.velocity = velocity.toFixed(1);
+      log.textContent = JSON.stringify({ ...result, velocity: Number(velocity.toFixed(1)) });
+    }
+
+    card.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      card.classList.remove("settling");
+      try { card.setPointerCapture(e.pointerId); } catch {}
+      startX = e.clientX - currentOffset;
+      samples = [{ x: currentOffset, t: e.timeStamp || performance.now() }];
+    });
+
+    card.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      currentOffset = e.clientX - startX;
+      const now = e.timeStamp || performance.now();
+      samples.push({ x: currentOffset, t: now });
+      if (samples.length > 30) samples.shift();
+      render(currentOffset);
+    });
+
+    card.addEventListener("pointerup", finish);
+    card.addEventListener("pointercancel", finish);
+
+    // Expose deterministic hooks for automated fixture checks (not a substitute for device testing).
+    window.__kinetiaGesture = {
+      CONFIG,
+      rubberBand,
+      decideRelease,
+      reset() {
+        dragging = false;
+        currentOffset = 0;
+        samples = [];
+        card.classList.remove("settling");
+        render(0);
+        card.dataset.state = "rest";
+        card.dataset.decision = "none";
+        card.dataset.velocity = "0";
+      },
+      simulateRelease(points) {
+        this.reset();
+        samples = points.slice();
+        currentOffset = points[points.length - 1].x;
+        const velocity = computeVelocity(points[points.length - 1].t);
+        const result = decideRelease(currentOffset, velocity);
+        currentOffset = result.target;
+        render(currentOffset);
+        card.dataset.state = result.decision === "commit" ? "committed" : "rest";
+        card.dataset.decision = result.decision;
+        card.dataset.velocity = velocity.toFixed(1);
+        return { ...result, velocity };
+      },
+    };
+  </script>
+</body>
+</html>
