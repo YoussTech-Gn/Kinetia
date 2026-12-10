@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ease-in exit fixture | Kinetia</title>
+<link rel="stylesheet" href="../../skills/kinetia/assets/motion-tokens.css">
+<style>
+  :root {
+    color-scheme: light dark;
+    font: 100%/1.5 system-ui, sans-serif;
+    --exit-curve: var(--motion-ease-in);
+  }
+  body {
+    margin: auto;
+    max-inline-size: 32rem;
+    padding: 1.25rem;
+    min-block-size: 100svh;
+    box-sizing: border-box;
+  }
+  h1 { font-size: 1.2rem; margin-block: 0 0.5rem; }
+  p { margin-block: 0 1rem; opacity: 0.85; }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-block-end: 1rem;
+  }
+  button, select {
+    font: inherit;
+    min-block-size: 48px;
+    padding-inline: 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  #toggle {
+    background: #174668;
+    border-color: #174668;
+    color: #fff;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    button {
+      transition: transform var(--motion-duration-press) var(--motion-ease-out),
+                  opacity var(--motion-duration-press) var(--motion-ease-out);
+    }
+    button:active { transform: scale(0.97); }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    button:hover { opacity: 0.9; }
+  }
+
+  .stage {
+    position: relative;
+    block-size: 24rem;
+    border-radius: 1rem;
+    border: 1px solid #8799b555;
+    overflow: hidden;
+    background: #8799b518;
+  }
+  #backdrop {
+    position: absolute;
+    inset: 0;
+    background: #00000066;
+    opacity: 0;
+    visibility: hidden;
+  }
+  #backdrop.open {
+    opacity: 1;
+    visibility: visible;
+  }
+  #sheet {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    padding: 1.25rem;
+    border-start-start-radius: 1.25rem;
+    border-start-end-radius: 1.25rem;
+    background: #174668;
+    color: #fff;
+    transform: translateY(calc(100% * var(--motion-travel)));
+    opacity: 0;
+    visibility: hidden;
+  }
+  #sheet.open {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Exit: one duration token shorter (fast 150ms) with --motion-ease-in. */
+  @media (prefers-reduced-motion: no-preference) {
+    #backdrop {
+      transition: opacity var(--motion-duration-fast) var(--exit-curve),
+                  visibility 0s linear var(--motion-duration-fast);
+    }
+    #backdrop.open {
+      transition: opacity var(--motion-duration-base) var(--motion-ease-out),
+                  visibility 0s linear 0s;
+    }
+    #sheet {
+      transition: transform var(--motion-duration-fast) var(--exit-curve),
+                  opacity var(--motion-duration-fast) var(--exit-curve),
+                  visibility 0s linear var(--motion-duration-fast);
+    }
+    /* Enter: base 240ms with --motion-ease-out. */
+    #sheet.open {
+      transition: transform var(--motion-duration-base) var(--motion-ease-out),
+                  opacity var(--motion-duration-fast) var(--motion-ease-out),
+                  visibility 0s linear 0s;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #backdrop, #sheet {
+      transition: opacity var(--motion-duration-fast) linear,
+                  visibility 0s linear var(--motion-duration-fast);
+    }
+    #backdrop.open, #sheet.open {
+      transition: opacity var(--motion-duration-fast) linear,
+                  visibility 0s linear 0s;
+    }
+  }
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-block-end: 0.75rem;
+  }
+  .sheet-title { font-weight: 700; margin: 0; }
+  .handle {
+    inline-size: 2.5rem;
+    block-size: 0.25rem;
+    border-radius: 999px;
+    background: #ffffff55;
+    margin-inline: auto;
+    margin-block-end: 0.75rem;
+  }
+  #close {
+    border-color: #ffffff88;
+    color: #fff;
+  }
+</style>
+<body>
+  <h1>Ease-in exit fixture (G15 / Suggestion 11)</h1>
+  <p>Standalone fixture with zero private data. Enters on <code>--motion-duration-base</code> (240 ms) + <code>--motion-ease-out</code>; exits on <code>--motion-duration-fast</code> (150 ms) + <code>--motion-ease-in</code>.</p>
+
+  <div class="controls">
+    <button id="toggle" type="button" aria-controls="sheet" aria-expanded="false">Open / close sheet</button>
+    <label>
+      Exit curve
+      <select id="curve">
+        <option value="var(--motion-ease-in)" selected>Token --motion-ease-in (0.42, 0, 1, 1)</option>
+        <option value="cubic-bezier(0.4, 0, 1, 1)">Material 2 accelerate (0.4, 0, 1, 1)</option>
+        <option value="cubic-bezier(0.3, 0, 0.8, 0.15)">Material 3 emphasized.accelerate (0.3, 0, 0.8, 0.15)</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="stage">
+    <div id="backdrop" aria-hidden="true"></div>
+    <section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <p class="sheet-title" id="sheet-title">Sample bottom sheet</p>
+        <button id="close" type="button">Close</button>
+      </div>
+      <p>Exit runs one token shorter (150 ms) with <code>--motion-ease-in</code> so dismissal accelerates off-screen without lingering.</p>
+    </section>
+  </div>
+
+  <script>
+    const toggle = document.getElementById("toggle");
+    const closeBtn = document.getElementById("close");
+    const backdrop = document.getElementById("backdrop");
+    const sheet = document.getElementById("sheet");
+    const curve = document.getElementById("curve");
+
+    function setOpen(open) {
+      toggle.setAttribute("aria-expanded", String(open));
+      sheet.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
+    }
+
+    toggle.addEventListener("click", () => {
+      setOpen(!sheet.classList.contains("open"));
+    });
+    closeBtn.addEventListener("click", () => setOpen(false));
+    backdrop.addEventListener("click", () => setOpen(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && sheet.classList.contains("open")) setOpen(false);
+    });
+    curve.addEventListener("change", () => {
+      document.documentElement.style.setProperty("--exit-curve", curve.value);
+    });
+  </script>
+</body>
+</html>

@@ -63,7 +63,9 @@ for (const file of ["evals/fixtures/layout.css", "skills/kinetia/assets/motion-t
 }
 const good = stylesheet("good-motion.html");
 assert.deepEqual(await lint(good, "good"), [], "good-motion.html must be clean");
-console.log("PASS good-motion.html, layout and motion tokens");
+const easeInExit = stylesheet("ease-in-exit.html");
+assert.deepEqual(await lint(easeInExit, "ease-in-exit"), [], "ease-in-exit.html must be clean");
+console.log("PASS good-motion.html, ease-in-exit.html, layout and motion tokens");
 
 const bad = stylesheet("bad-motion.html");
 const warnings = await lint(bad, "bad");
