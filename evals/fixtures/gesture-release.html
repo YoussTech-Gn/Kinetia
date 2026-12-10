@@ -60,16 +60,18 @@
     }
 
     function decideRelease(offset, velocity, cfg = CONFIG) {
-      if (Math.abs(offset) < cfg.touchSlop && Math.abs(velocity) < cfg.flingVelocity) {
+      // Order from corrected Block M1: (1) touch slop -> tap, (2) fling velocity -> direction decides
+      // regardless of distance, (3) half-travel -> commit, otherwise return.
+      if (Math.abs(offset) < cfg.touchSlop) {
         return { decision: "tap", target: 0 };
+      }
+      if (velocity > cfg.flingVelocity) {
+        return { decision: "commit", target: cfg.travel };
       }
       if (velocity < -cfg.flingVelocity) {
         return { decision: "return", target: 0 };
       }
       if (offset >= cfg.travel * cfg.commitFraction) {
-        return { decision: "commit", target: cfg.travel };
-      }
-      if (velocity > cfg.flingVelocity) {
         return { decision: "commit", target: cfg.travel };
       }
       return { decision: "return", target: 0 };

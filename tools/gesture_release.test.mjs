@@ -29,12 +29,17 @@ test("gesture-release.html handles all four release cases and 0.55 rubber-band i
         { x: 45, t: 300 },
         { x: 60, t: 400 },
       ]);
-      // 4. Fast flick backwards returns (pulled to 120 px then flicked back 40 px in 50 ms -> -800 px/s)
+      // 4. Fast flick backwards past half returns (pulled to 150 px then flicked back 40 px in 50 ms -> -800 px/s, offset 110 > 100)
       const fastFlickBack = api.simulateRelease([
-        { x: 120, t: 100 },
-        { x: 80, t: 150 },
+        { x: 150, t: 100 },
+        { x: 110, t: 150 },
       ]);
-      // 5. Rubber-band resistance at constant 0.55 (not tuned)
+      // 5. Below touch slop (8 px) is a tap even with fast jitter
+      const tapBelowSlop = api.simulateRelease([
+        { x: 0, t: 0 },
+        { x: 5, t: 5 },
+      ]);
+      // 6. Rubber-band resistance at constant 0.55 (not tuned)
       const rb50 = api.rubberBand(50, 200, 0.55);
       const rb200 = api.rubberBand(200, 200, 0.55);
       const rbNeg = api.rubberBand(-50, 200, 0.55);
@@ -44,6 +49,7 @@ test("gesture-release.html handles all four release cases and 0.55 rubber-band i
         fastFlickForward,
         slowUnderHalf,
         fastFlickBack,
+        tapBelowSlop,
         rb50,
         rb200,
         rbNeg,
@@ -66,6 +72,9 @@ test("gesture-release.html handles all four release cases and 0.55 rubber-band i
     assert.equal(out.fastFlickBack.decision, "return");
     assert.equal(out.fastFlickBack.target, 0);
     assert.ok(out.fastFlickBack.velocity < -500);
+
+    assert.equal(out.tapBelowSlop.decision, "tap");
+    assert.equal(out.tapBelowSlop.target, 0);
 
     // Check rubber-band math: (1 - 1 / (50*0.55/200 + 1)) * 200 = 24.1758...
     assert.ok(Math.abs(out.rb50 - (1 - 1 / (50 * 0.55 / 200 + 1)) * 200) < 1e-9);
