@@ -2,7 +2,7 @@
 
 Single place that says where the build is. Update it at the end of every plan day (see [AGENTS.md](../AGENTS.md)). Days and checks come from [PLAN.md](PLAN.md) section 8.
 
-Last updated: 2026-12-09 (Day 23, local branch `kinetia-2.0`) · Version in SKILL.md: 2.0.0 · Branch: `kinetia-2.0` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
+Last updated: 2026-12-10 (Day 24, local branch `kinetia-2.0`) · Version in SKILL.md: 2.0.0 · Branch: `kinetia-2.0` · [GitHub repository](https://github.com/YoussTech-Gn/Kinetia)
 
 ## Day 5 review · 2026-12-04
 
@@ -16,7 +16,14 @@ Local commit `291cf28` fixed issues found after the Day 5 references were added.
 
 ## Next step
 
-Day 23 pasted the Specify template into `SKILL.md` and re-ran with-skill for tasks 06–10 only. With Kinetia won 3 of 5 (06, 08, 10), not 4 of 5. The trigger re-run wrote no result: the agent exited with a weekly limit. The phone was on `adb devices`. The home operation sheet was recorded and the analyzer reported still frames 27–29 and 31–34. Reduced-motion execution, RTL execution, the quantity bottom sheet, dropdown Q2, sheet Q2, Android for task 05, and GitHub CI stay NOT_TESTED. No push, tag or release. No D-25. Scores: [evals/results/day23/scores.md](../evals/results/day23/scores.md).
+Day 24 mechanical pass (G1–G4 complete; G12 and G5–G13 in progress on local branch `kinetia-2.0`). Fresh trigger eval `triggers-day24.json` passed 32/32 prompts (`train: 1`, `validation: 1`), with one single-run sibling leak on `n12` (`kinetia,provenia,provenia`). Three-run variance on tasks 07 and 09 scored 4/7 (3/3) and 7/9 (3/3) with `leak: []`; K2 (tells) and K3 (empty tiers) failed 6/6. Explicitly `NOT_TESTED`: Day 24 ≥ 3 s Android recording of `operation-sheet.tsx` (no `adb` device attached), reduced-motion execution, RTL execution, the quantity bottom sheet, dropdown Q2, sheet Q2, Android for task 05, and GitHub CI. No push, tag or release. No D-25.
+
+## Day 24: triggers, variance runs, and release housekeeping (2026-12-10)
+
+- **G1 triggers (`evals/results/day24/triggers-day24.json`):** fresh run on the 698-char description (`model: sonnet`, 3 runs × 32 prompts). `train: 1`, `validation: 1` (32/32 prompts passed). One sibling leak occurred in 1 of 3 runs on `n12` (`kinetia,provenia,provenia`).
+- **G2 Android recording (`evals/results/day24/daftar-sheet.md`):** `NOT_TESTED`. `adb devices -l` listed no attached device (`SERIAL_REDACTED` absent).
+- **G3 variance (`evals/results/day24/scores.md`):** tasks 07 and 09 run 3× each with-skill in isolated directories (`leak: []`, 97 turns, 1.955 USD). Task 07: 4/7, 4/7, 4/7 (vs baseline 3/7). Task 09: 7/9, 7/9, 7/9 (vs baseline 6/9). Systematic misses: K2 (0/6), K3 (0/6), K5 on task 07 (0/3). Every run of task 07 also reported that `skills/kinetia/assets/motion-tokens.kt` uses integer literals `1` and `0` in `doubleArrayOf(...)`.
+- **Explicitly `NOT_TESTED`:** reduced-motion execution, RTL execution, quantity bottom sheet, ≥ 3 s Android `operation-sheet.tsx` clip, dropdown Q2, sheet Q2, Android for task 05, and GitHub CI.
 
 ## Day 23: specify template and with-skill re-score (2026-12-09)
 
