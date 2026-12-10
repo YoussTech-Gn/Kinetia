@@ -270,9 +270,25 @@ note: SKILL.md body 1095 words, description 698 chars
 - **العقد والمقترح:** حُدّث `docs/CONTRACT.md` للإشارة إلى Apple Core Animation `easeIn` (`K85` في `docs/RESEARCH_LOG.md`، مطابق لـ Shopify Polaris `motion-ease-in`)، وحُدّث `docs/upstream/provenia-ease-in-token.md` لاقتراح `cubic-bezier(0.42, 0, 1, 1)` مع الاستشهاد بـ `EXIT_CURVE_RESEARCH.md` و `ease-in-curve-proof.md`.
 - **جدول التقدّم:** استُبدل `evals/results/day24/ease-in-curve-proof.md` بجدول التقدّم للمنحنى الجديد مقابل `--motion-ease-out` (`25%: 9.3%`, `50%: 31.5%`, `75%: 62.2%`, `90%: 83.9%`؛ أُزيل ادّعاء الانعكاس النقطي).
 - **المصادر والاعتمادات (D-22):** أُضيف المصدر **`S13 (K85): Apple Core Animation CAMediaTimingFunctionName.easeIn`** إلى `docs/RESEARCH_LOG.md` وأُضيف `Apple Core Animation` إلى `CREDITS.md` (مع تحديث سطر `Emil Kowalski`). لم يُعدَّل `skills/kinetia/references/sources.md` (يلصق Cursor الكتل لاحقاً).
-- **تسجيل الخروج على جهاز فعلي:** **`NOT_TESTED`** (`adb devices -l` أعاد قائمة فارغة).
+- **تسجيل الخروج على جهاز فعلي:** **`NOT_TESTED`** (`adb devices -l` أعاد قائمة فارغة وقت تنفيذ G15).
 - **مخرجات `node tools/check_repo.mjs` حرفياً:**
 ```text
 ok: 73 markdown files, version 2.0.0
 note: SKILL.md body 1095 words, description 698 chars
 ```
+
+---
+
+# G2 (تحديث بعد توصيل الهاتف) — تسجيل ورقة العملية ≥ 3 ثوانٍ (`2026-12-10`)
+
+- **الهاتف (`adb devices -l`):** `SERIAL_REDACTED` (`product:Pacman`, `model:A142`, `1084×2412`)، على **Expo Go 58.0.6 dev mode** يحمّل `<DAFTAR_DIR>\daftar-blind2` من Metro محلياً (port `8081`، مستودع Daftar نظيف ولم يُعدَّل).
+- **اختبار `record_android.sh` كما هو:** تشغيل `skills/kinetia/scripts/record_android.sh <out> 976 2266` أعطى `SH_EXIT=0` ومدة `ffprobe = 0.521256 s` (أقل من 3 ثوانٍ ولا يُحتسب لأن السكربت ينقر النقطة `(976, 2266)` مرتين بفاصل 80 ms فقط ولا يغلق الورقة).
+- **التسجيل الكامل لفتح وإغلاق `operation-sheet.tsx` (≥ 3 ثوانٍ):**
+  - نُفّذ في جلسة `adb shell` واحدة (`screenrecord --time-limit 7`، فتح عند `(976, 2266)` بعد `0.5s`، إبقاء مفتوحاً `3.0s`، إغلاق بنقر الخلفية المعتمة `(540, 200)` عند `3.5s`).
+  - الملفات المحفوظة في `evals/results/day24/`: `daftar-sheet.mp4` (`1,032,617` بايت)، `daftar-sheet.events.json` (`offset: UNVERIFIED`)، `report.json`، `sheet.png` (`1,265,085` بايت، 93 إطاراً)، `sheet.index.json`، و [daftar-sheet.md](daftar-sheet.md).
+  - **مدة `ffprobe`:** **`3.561689 s`** (≥ 3 s).
+  - **التحقق البصري في `sheet.png`:** الإطار 0 (الشاشة الرئيسية) ← الإطار 1 (صعود ورقة `Nouvelle opération`) ← الإطارات 2–90 (الورقة ظاهرة بالكامل في الإطار) ← الإطار 91 (نزول الورقة) ← الإطار 92 (عودة الشاشة الرئيسية).
+  - **نتيجة المحلّل (`analyze_recording.mjs --sheet`، exit `0`):** `no freeze or stutter in window 450-3533 ms` (`capture_adequate: PASS`, `single_motion: SKIPPED` لفترة الثبات `2950 ms` بين الفتح والإغلاق، `still_runs: PASS`, `artifact_integrity: PASS`). في نافذتي الفتح (`450–517 ms`) والإغلاق (`3467–3533 ms`) منفصلتين: 5 إطارات نشطة و0 إطارات جامدة في كل منهما (`capture_adequate: SKIPPED` لقلة الإطارات < 8).
+  - **تنبيه Expo Go dev mode:** هذا تسجيل dev mode وليس release build (يمكن أن يفسّر أي تقطّع، ولا يثبت وحده وجود jank حقيقي أو غيابه).
+  - **`NOT_TESTED` صراحةً:** نسخة release APK، تشغيل `reduced-motion`، تشغيل `RTL`، ورقة الكمية (`quantity bottom sheet`)، المقاطعة منتصف الحركة (`--interrupt-at`)، وتسجيل خروج `--motion-ease-in` (G6/G15) وإصبع G8.
+  - **ملاحظة خصوصية قبل أي push مستقبلي:** `daftar-sheet.mp4` و `sheet.png` يُظهران بيانات الدفتر على الشاشة (محفوظة محلياً فقط، لا push).

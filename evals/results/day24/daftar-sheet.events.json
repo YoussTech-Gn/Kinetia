@@ -1,0 +1,11 @@
+{
+  "clock": "video_ms",
+  "offset": {
+    "status": "UNVERIFIED",
+    "note": "Scheduled from sleeps inside one adb shell session (open tap at 976,2266 after 0.5s; backdrop close tap at 540,200 after 3.0s hold), not measured against frame 0."
+  },
+  "events": [
+    { "name": "open", "t": 500, "x": 976, "y": 2266 },
+    { "name": "close", "t": 3500, "x": 540, "y": 200 }
+  ]
+}
