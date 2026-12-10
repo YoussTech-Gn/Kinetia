@@ -50,3 +50,34 @@ test("rejects answers without a review findings table", () => {
   assert.equal(r.status, "FAIL");
   assert.ok(r.issues.some((i) => /no review findings table/i.test(i.reason)));
 });
+
+test("strictR1 checks all three severity tiers (including explicit none) and Tells line", () => {
+  const complete = `# Review
+
+| # | Severity | Where | Before | After | Why | Evidence |
+|---|---|---|---|---|---|---|
+| 1 | CRITICAL | \`Fab.kt:13\` | \`alpha(0f)\` clickable | \`AnimatedVisibility\` | Hard ban [K72] | L0 NOT_TESTED |
+| 2 | MEDIUM | \`btn.css:4\` | \`scale(0)\` | \`scale(0.95)\` | Craft default | L1 lint |
+
+HIGH: none
+Tells: none
+`;
+  const pass = checkReviewFormat(complete, { strictR1: true });
+  assert.equal(pass.status, "PASS");
+  assert.deepEqual(pass.r1Extras, { missingSeverities: [], hasTells: true });
+
+  const missingTierAndTells = `# Review
+
+| # | Severity | Where | Before | After | Why | Evidence |
+|---|---|---|---|---|---|---|
+| 1 | CRITICAL | \`Fab.kt:13\` | \`alpha(0f)\` clickable | \`AnimatedVisibility\` | Hard ban [K72] | L0 NOT_TESTED |
+`;
+  const defaultPass = checkReviewFormat(missingTierAndTells);
+  assert.equal(defaultPass.status, "PASS");
+  assert.deepEqual(defaultPass.r1Extras, { missingSeverities: ["HIGH", "MEDIUM"], hasTells: false });
+
+  const strictFail = checkReviewFormat(missingTierAndTells, { strictR1: true });
+  assert.equal(strictFail.status, "FAIL");
+  assert.ok(strictFail.issues.some((i) => /HIGH, MEDIUM/.test(i.reason)));
+  assert.ok(strictFail.issues.some((i) => /Tells:/.test(i.reason)));
+});

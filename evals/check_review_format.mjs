@@ -5,13 +5,14 @@
 //   - a Severity in CRITICAL, HIGH, MEDIUM,
 //   - an Evidence cell containing L0..L4 or NOT_TESTED.
 // Does not change any task rubric or rubric weights.
-// Usage: node evals/check_review_format.mjs <answer.md>
+// Usage: node evals/check_review_format.mjs <answer.md> [--strict-r1]
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const VALID_SEVERITY = new Set(["CRITICAL", "HIGH", "MEDIUM"]);
 const EVIDENCE_RE = /\b(?:L[0-4]|NOT_TESTED)\b/;
+const TELLS_RE = /(?:^|\r?\n)\s*(?:[-*]\s*)?(?:\*\*|__)?Tells:(?:\*\*|__)?\s*\S/i;
 
 function splitRow(line) {
   let trimmed = line.trim();
@@ -42,7 +43,8 @@ function stripDecor(cell) {
   return cell.replace(/[`*_~]/g, "").trim();
 }
 
-export function checkReviewFormat(markdown) {
+export function checkReviewFormat(markdown, options = {}) {
+  const { strictR1 = false } = options;
   const withoutCode = markdown.replace(/```[\s\S]*?```/g, "");
   const lines = withoutCode.split(/\r?\n/);
   const tables = [];
@@ -64,9 +66,13 @@ export function checkReviewFormat(markdown) {
     return h.includes("severity") || (h.includes("where") && h.includes("evidence")) || (h.includes("before") && h.includes("after"));
   });
 
+  const missingSeverities = ["CRITICAL", "HIGH", "MEDIUM"].filter((s) => !new RegExp(`\\b${s}\\b`).test(withoutCode));
+  const hasTells = TELLS_RE.test(withoutCode);
+  const r1Extras = { missingSeverities, hasTells };
+
   const issues = [];
   if (!findingTables.length) {
-    return { status: "FAIL", rowsChecked: 0, issues: [{ line: 0, reason: "no review findings table found" }] };
+    return { status: "FAIL", rowsChecked: 0, issues: [{ line: 0, reason: "no review findings table found" }], r1Extras };
   }
 
   let rowsChecked = 0;
@@ -108,17 +114,34 @@ export function checkReviewFormat(markdown) {
     issues.push({ line: findingTables[0].startLine, reason: "review findings table has 0 rows" });
   }
 
-  return { status: issues.length ? "FAIL" : "PASS", rowsChecked, issues };
+  if (strictR1) {
+    if (missingSeverities.length) {
+      issues.push({
+        line: 0,
+        reason: `R1 requires all three severity tiers to be stated (write "none" for empty tiers); missing: ${missingSeverities.join(", ")}`,
+      });
+    }
+    if (!hasTells) {
+      issues.push({
+        line: 0,
+        reason: 'R1 requires a "Tells:" line under the table (or "Tells: none")',
+      });
+    }
+  }
+
+  return { status: issues.length ? "FAIL" : "PASS", rowsChecked, issues, r1Extras };
 }
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1]);
 if (isMain) {
-  const file = process.argv[2];
+  const args = process.argv.slice(2);
+  const strictR1 = args.includes("--strict-r1");
+  const file = args.find((a) => !a.startsWith("--"));
   if (!file) {
-    console.error("Usage: node evals/check_review_format.mjs <answer.md>");
+    console.error("Usage: node evals/check_review_format.mjs <answer.md> [--strict-r1]");
     process.exit(2);
   }
-  const result = checkReviewFormat(readFileSync(file, "utf8"));
+  const result = checkReviewFormat(readFileSync(file, "utf8"), { strictR1 });
   console.log(JSON.stringify(result, null, 2));
   process.exit(result.status === "PASS" ? 0 : 1);
 }
