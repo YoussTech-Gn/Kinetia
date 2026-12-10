@@ -115,3 +115,34 @@ assert.equal((await lint(".a:hover { transform: scale(1.02); }", "one hover")).f
 const allowed = await lint(".save { /* kinetia-allowed: overshoot */ transition: transform 200ms cubic-bezier(.34, 1.56, .64, 1); }", "allowed");
 assert.equal(allowed.filter(w => w.rule === "kinetia/bouncy-utility").length, 0, "allow comment should silence overshoot");
 console.log("PASS slop-motion.html flagged 7 categories; good-motion.html has 0 slop warnings");
+
+// Craft warning rules (G7: kinetia/no-scale-zero, kinetia/hover-needs-media).
+for (const css of [
+  ".pop { transform: scale(0); }",
+  ".pop { transform: scale(0, 0); }",
+  ".pop { scale: 0; }",
+  "@keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }",
+]) {
+  const w = (await lint(css, "scale-zero fail")).filter(x => x.rule === "kinetia/no-scale-zero");
+  assert.equal(w.length, 1, "Expected kinetia/no-scale-zero warning for " + css);
+  assert.equal(w[0].severity, "warning");
+  assert.match(w[0].text, /references\/craft\.md/);
+}
+for (const css of [
+  ".pop { transform: scale(0.95); opacity: 0; }",
+  ".bar { transform: scaleX(0); }",
+  ".pop { scale: 0.97; }",
+]) {
+  const w = (await lint(css, "scale-zero pass")).filter(x => x.rule === "kinetia/no-scale-zero");
+  assert.equal(w.length, 0, "Unexpected kinetia/no-scale-zero warning for " + css);
+}
+{
+  const failHover = (await lint(".btn:hover { opacity: 0.85; }", "hover-media fail")).filter(x => x.rule === "kinetia/hover-needs-media");
+  assert.equal(failHover.length, 1, "Expected kinetia/hover-needs-media warning for unguarded :hover");
+  assert.equal(failHover[0].severity, "warning");
+  assert.match(failHover[0].text, /references\/craft\.md/);
+  const passHover = (await lint("@media (hover: hover) and (pointer: fine) { .btn:hover { opacity: 0.85; } }", "hover-media pass"))
+    .filter(x => x.rule === "kinetia/hover-needs-media");
+  assert.equal(passHover.length, 0, "Unexpected kinetia/hover-needs-media warning inside @media (hover: hover)");
+}
+console.log("PASS craft rules kinetia/no-scale-zero and kinetia/hover-needs-media (fail and pass controls)");

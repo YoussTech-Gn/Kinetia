@@ -184,6 +184,43 @@ const checkBounce = enabled => (root, result) => {
 checkBounce.ruleName = bounceName;
 checkBounce.messages = bounceMessage;
 
+// Craft warnings (references/craft.md).
+const scaleZeroName = "kinetia/no-scale-zero";
+const scaleZeroMessage = stylelint.utils.ruleMessages(scaleZeroName, {
+  rejected: "Avoid growing from scale(0); start near scale(0.95) with opacity: 0 (see references/craft.md)",
+});
+const checkScaleZero = enabled => (root, result) => {
+  if (!stylelint.utils.validateOptions(result, scaleZeroName, { actual: enabled, possible: [true] })) return;
+  root.walkDecls(/^(?:transform|scale)$/i, decl => {
+    const prop = decl.prop.toLowerCase();
+    const hit = prop === "scale"
+      ? /^0(?:\.0+)?(?:\s+0(?:\.0+)?)*$/i.test(decl.value.trim())
+      : /\bscale\(\s*0(?:\.0+)?(?:\s*,\s*0(?:\.0+)?)?\s*\)|\bscale3d\(\s*0(?:\.0+)?\s*,\s*0(?:\.0+)?\s*,/i.test(decl.value);
+    if (hit) stylelint.utils.report({ ruleName: scaleZeroName, result, node: decl, message: scaleZeroMessage.rejected });
+  });
+};
+checkScaleZero.ruleName = scaleZeroName;
+checkScaleZero.messages = scaleZeroMessage;
+
+const hoverMediaName = "kinetia/hover-needs-media";
+const hoverMediaMessage = stylelint.utils.ruleMessages(hoverMediaName, {
+  rejected: selector => `Wrap ${selector} in @media (hover: hover) to avoid sticky hover on touch screens (see references/craft.md)`,
+});
+const inHoverMedia = node => {
+  for (let p = node.parent; p; p = p.parent)
+    if (p.type === "atrule" && /^media$/i.test(p.name) && /\(\s*hover\s*:\s*hover\s*\)/i.test(p.params)) return true;
+  return false;
+};
+const checkHoverMedia = enabled => (root, result) => {
+  if (!stylelint.utils.validateOptions(result, hoverMediaName, { actual: enabled, possible: [true] })) return;
+  root.walkRules(rule => {
+    if (!/:hover\b/i.test(rule.selector) || inHoverMedia(rule)) return;
+    stylelint.utils.report({ ruleName: hoverMediaName, result, node: rule, message: hoverMediaMessage.rejected(rule.selector) });
+  });
+};
+checkHoverMedia.ruleName = hoverMediaName;
+checkHoverMedia.messages = hoverMediaMessage;
+
 export default {
   plugins: [
     resolve("stylelint-high-performance-animation"),
@@ -194,6 +231,8 @@ export default {
     stylelint.createPlugin(pulseName, checkPulse),
     stylelint.createPlugin(hoverName, checkHover),
     stylelint.createPlugin(bounceName, checkBounce),
+    stylelint.createPlugin(scaleZeroName, checkScaleZero),
+    stylelint.createPlugin(hoverMediaName, checkHoverMedia),
   ],
   rules: {
     "declaration-property-value-disallowed-list": {
@@ -207,5 +246,7 @@ export default {
     [pulseName]: [true, { severity: "warning" }],
     [hoverName]: [true, { severity: "warning" }],
     [bounceName]: [true, { severity: "warning" }],
+    [scaleZeroName]: [true, { severity: "warning" }],
+    [hoverMediaName]: [true, { severity: "warning" }],
   },
 };
