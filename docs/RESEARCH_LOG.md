@@ -105,3 +105,49 @@ Compared on 2026-12-09. The opening paragraph of flutter-animations/references/i
 
 ### 9. Rive CLI platforms and the advance caveat
 Re-read on 2026-12-09. https://rive.app/docs/cli/getting-started says the CLI runs on macOS with Apple Silicon, on Linux x86_64, and on Windows. The fetched page showed no separate last-updated stamp. https://rive.app/docs/cli/examples says a screenshot with no advance flag is the authored rest pose, not the animation's opening frame, because the state machine has not run. https://rive.app/docs/editor/ai/mcp says MCP integration is currently available only in the desktop Editor for Windows and macOS, and that the desktop app must be open. The local server URL on that page is http://127.0.0.1:9791/mcp.
+
+---
+
+## Day 24 sources (opened 2026-12-10; next free source IDs K82–K84)
+
+Nothing from these trees or pages was copied into this repository (D-22).
+
+## S10 (K82): Emil Kowalski skills
+- Credit name: Emil Kowalski
+- URL: https://github.com/emilkowalski/skills
+- Commit read: 8191efe
+- Read date: 2026-12-10
+- License quote: "Copyright (c) 2026 Emil Kowalski" (MIT)
+- Adopted: craft defaults studied as starting values (subtle press scale near 0.97, non-zero entrance scale near 0.95 + opacity, tooltip delay only on the first open, hover gated by `@media (hover: hover) and (pointer: fine)`, crossfade blur ceiling under 20 px, rubber-band boundary resistance constant 0.55, gesture velocity handoff and distance-or-velocity release), choreography roles, and structured before/after/why review framing.
+- Rejected: the blanket "never use ease-in in UI" ban (maintainer decision 2026-12-10: ease-in stays for exits with a contextual rule and derived token `--motion-ease-in`), per-skill custom press durations (100–160 ms; Kinetia stays on Provenia's 90 ms press token), and copying any skill text, recipes, or code.
+- Notes: LICENSE begins "MIT License". No NOTICE file. Repo ships 20 sub-skills under `skills/`.
+
+## S11 (K83): Paul Bakaus Impeccable
+- Credit name: Paul Bakaus
+- URL: https://github.com/pbakaus/impeccable
+- Commit read: bd7958f
+- Read date: 2026-12-10
+- License quote: "Copyright 2025 Paul Bakaus" (Apache-2.0)
+- Adopted: studied as a competitor benchmark arm (`.claude/skills/impeccable/` exists in the repo and includes a documented no-shell fallback) and for comparison of motion review criteria (exits faster than entrances, bounded blur/paint work, reduced-motion alternatives).
+- Rejected: copying any text, prompts, scripts, or reference files; its duration brackets (e.g. 500–800 ms focal entrances) and its `cubic-bezier(0.16, 1, 0.3, 1)` curve.
+- Notes: LICENSE is Apache-2.0 with copyright line "Copyright 2025 Paul Bakaus". Repo includes `NOTICE.md` crediting ehmo's `platform-design-skills` (MIT) and two SIL OFL fonts.
+
+## S12 (K84): Apple Human Interface Guidelines: Motion (and Playing haptics)
+- Credit name: Apple Human Interface Guidelines
+- URL: https://developer.apple.com/design/human-interface-guidelines/motion (companion: https://developer.apple.com/design/human-interface-guidelines/playing-haptics)
+- Commit read: none (hosted docs; Motion change log latest entry 2025-09-09; Playing haptics change log latest entry 2024-05-07)
+- Read date: 2026-12-10
+- License quote: "Copyright © 2026 Apple Inc. All rights reserved." (Apple site terms of use)
+- Adopted: motion must be optional and never the sole way to communicate important information (supplement with alternatives such as haptics and audio); haptics complement visual feedback, stay optional, and favor short transient patterns for discrete events.
+- Rejected: copying documentation text; visionOS/watchOS-specific platform rules outside Kinetia 2.0 scope.
+- Notes: Opened directly via Apple's primary DocC JSON endpoints (`motion.json` and `playing-haptics.json`) on 2026-12-10.
+
+### Day 24 primary-source number verification (G12, checked 2026-12-10)
+
+| Claim | Status | Verified value & exact primary location |
+|---|---|---|
+| Press scale `0.97` | **VERIFIED** | `transform: scale(0.97)` on `:active` (subtle range `0.95–0.98`) in `emilkowalski/skills` @ `8191efe`: `skills/emil-design-eng/SKILL.md:193,201,205`, `skills/review-animations/STANDARDS.md:59`, `skills/animate-expo/SKILL.md:166`, `ui-cheatsheet.md:9`. |
+| Enter start scale `0.95` | **VERIFIED** | Rule states range `scale(0.9–0.97)` + `opacity: 0`, and examples/tables use `scale(0.95)` + `opacity: 0` in `emilkowalski/skills` @ `8191efe`: `skills/animate/SKILL.md:86,184`, `skills/emil-design-eng/SKILL.md:45,211,221,665`, `skills/review-animations/STANDARDS.md:53`. |
+| Blur up to `20 px` | **DIFFERS (nuance)** | Performance cap is strictly **under 20 px** (`< 20px`), while recommended crossfade blur is **`2px`** (or **`2–5px`**). `emilkowalski/skills` @ `8191efe`: `skills/animation-performance/SKILL.md:51,158,205` ("Keep animated blur under 20px; 2–5px is enough to soften a crossfade"), `performance-cheatsheet.md:7`, `skills/emil-design-eng/SKILL.md:284,304,309`. Static `backdrop-filter: blur(20px)` appears only for translucent glass in `skills/apple-design/SKILL.md:192`. |
+| Fling threshold & units (`500` vs `0.11 px/ms`) | **DIFFERS (real conflict in K82)** | Both appear in `emilkowalski/skills` @ `8191efe` with different units and are ~4.5× apart: `skills/gestures/SKILL.md:68` uses `info.velocity.y > 500` (**`500 px/s` = `0.50 px/ms`**, Motion `onDragEnd`), whereas `skills/emil-design-eng/SKILL.md:435-441`, `skills/animate/RECIPES.md:264-266`, `skills/review-animations/STANDARDS.md:139` use `Math.abs(swipeAmount) / timeTaken > 0.11` (**`0.11 px/ms` = `110 px/s`**). Meanwhile `skills/animate-expo/RECIPES.md:73-75,145` and `skills/apple-design/SKILL.md:130-134` use momentum projection `project(velocity, 0.998)` rather than a fixed threshold. |
+| `0.55` rubber-band constant | **VERIFIED** | Explicitly present in `emilkowalski/skills` @ `8191efe`: `skills/animate-expo/RECIPES.md:79-82` and `skills/apple-design/SKILL.md:158-160`: `function rubberband(overshoot, dimension, constant = 0.55) { return (overshoot * dimension * constant) / (dimension + constant * Math.abs(overshoot)); }`. Algebraically identical to `(1 - 1 / (overshoot * 0.55 / size + 1)) * size` for `overshoot >= 0`. |

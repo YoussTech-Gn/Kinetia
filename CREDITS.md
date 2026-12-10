@@ -28,6 +28,17 @@ Eyes
 - yschimke - skills / compose-preview (Apache-2.0): deterministic animated previews, hash-gated
   observation and artifact integrity checks.
 
+Craft, gestures and benchmark references (Day 24, D-22)
+- Emil Kowalski - skills (MIT, (c) 2026 Emil Kowalski): craft defaults studied as starting values
+  (press scale, non-zero enter scale, blur cap, tooltip delay, hover media guard, rubber-band
+  resistance, velocity-aware gesture release) and review table framing. Kinetia keeps contextual
+  `ease-in` for exits (derived as the point mirror of Provenia's ease-out curve, not from any
+  external source) instead of adopting a blanket ease-in ban.
+- Paul Bakaus - impeccable (Apache-2.0, Copyright 2025 Paul Bakaus): studied as a benchmark
+  reference and for motion review comparisons. Nothing is copied.
+- Apple Human Interface Guidelines (Motion and Playing haptics): primary platform guidance on
+  optional motion and complementary haptic feedback. Nothing is copied.
+
 Unless THIRD_PARTY_NOTICES.md lists a file, no text or code from these projects is copied: Kinetia
 re-expresses their ideas, and every number is traced to a primary source in
 skills/kinetia/references/sources.md. Names are used to credit, not to imply endorsement.
