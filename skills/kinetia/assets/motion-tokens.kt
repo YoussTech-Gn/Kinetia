@@ -17,9 +17,9 @@ object MotionDurations {
 }
 
 object MotionEase {
-    val out = doubleArrayOf(0.23, 1, 0.32, 1)
-    val inOut = doubleArrayOf(0.77, 0, 0.175, 1)
-    val easeIn = doubleArrayOf(0.68, 0, 0.77, 0)
+    val out = doubleArrayOf(0.23, 1.0, 0.32, 1.0)
+    val inOut = doubleArrayOf(0.77, 0.0, 0.175, 1.0)
+    val easeIn = doubleArrayOf(0.68, 0.0, 0.77, 0.0)
 }
 
 data class MotionSpring(val damping: Int, val stiffness: Int, val mass: Int)

@@ -123,9 +123,13 @@ if (existsSync(cssPath) && existsSync(tsPath)) {
     }
     for (const name of ["out", "inOut", "easeIn"]) {
       const tsEase = nums(grab(ts, new RegExp(`\\b${name}:\\s*cubicBezier\\(([^)]*)\\)`)));
-      const ktEase = nums(grab(kt, new RegExp(`\\b${name}\\s*=\\s*doubleArrayOf\\(([^)]*)\\)`)));
+      const ktRaw = grab(kt, new RegExp(`\\b${name}\\s*=\\s*doubleArrayOf\\(([^)]*)\\)`));
+      const ktEase = nums(ktRaw);
       const dartEase = nums(grab(dart, new RegExp(`\\b${name}\\s*=\\s*\\[([^\\]]*)\\]`)));
       if (!ktEase || ktEase.join() !== tsEase.join()) errors.push(`token parity: ease ${name} ts=${tsEase} kt=${ktEase}`);
+      if (ktRaw && ktRaw.split(",").some((x) => !/^-?\d+\.\d+$/.test(x.trim()))) {
+        errors.push(`motion-tokens.kt: ease ${name} doubleArrayOf() must use decimal literals (e.g. 0.0, 1.0), got (${ktRaw})`);
+      }
       if (!dartEase || dartEase.join() !== tsEase.join()) errors.push(`token parity: ease ${name} ts=${tsEase} dart=${dartEase}`);
     }
     const spring = (text, name, kind) => grab(text, new RegExp(`\\b${name}\\b[\\s\\S]{0,200}?${kind}\\s*[:=]\\s*(\\d+)`));
