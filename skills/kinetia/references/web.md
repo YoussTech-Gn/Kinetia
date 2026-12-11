@@ -156,6 +156,6 @@ An item that enters or leaves a stack also moves every sibling. That move is par
 5. **Cap the stack.** A stack taller than the viewport is a finding. Show a fixed number and queue or collapse the rest; the product chooses the number (starting point: what fits in half the viewport) [inferred, not from a source].
 6. **Reduced motion.** Space still changes, in one frame; opacity may fade.
 
-**Prove it** with the stack check in [PROBE_STACK.md](../../../docs/PROBE_STACK.md): no sibling jumps and no sibling restarts when an item is added or removed mid-motion.
+**Prove it** by code read (the automated stack probe is `NOT_IMPLEMENTED`): verify that sibling space is animated on add/remove, mid-motion changes retarget without jumping or restarting siblings, remaining items settle within the declared duration plus stagger budget, and reduced motion collapses travel to one frame.
 
 Studies indexed for the notes added after v1.0.0: [K56], [K57], [K58], [K59], [K60], [K61], [K62], [K63], [K64].
