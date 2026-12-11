@@ -141,4 +141,21 @@ The Implement step points here for web. The cells below were moved unchanged fro
 - Use the same commit order, fling threshold and edge resistance as [mobile.md](mobile.md#release-thresholds-starting-values), with units converted to pixels per second.
 - Settle with the transition or spring from the current position; never jump.
 
+## Stacks and queues (toasts, chips, list rows)
+
+An item that enters or leaves a stack also moves every sibling. That move is part of the motion and must be animated, from where the siblings are now.
+
+**The defect to avoid.** A toast added at full size with only `opacity` and `transform` transitions takes its space in the first frame, so every sibling jumps by its height. Twelve toasts of about 49 px each jump 588 px at once. In the Phase 1 benchmark all three arms shipped this.
+
+**Rules**
+
+1. **Space is animated.** Wrap each item. Animate the wrapper's size from zero on entry and back to zero on exit (`grid-template-rows: 0fr → 1fr` with a clipped child, as in the fold recipe above), or animate siblings with FLIP: measure before and after, then transition `transform` from the difference to zero.
+2. **Exit order.** Fade the item, collapse its space, remove it on `transitionend` for the size property, with a timeout fallback (a canceled transition sends no event).
+3. **Retarget, never restart.** Adding or dismissing an item while another is moving only changes target values. Do not recreate elements, re-add the entering class, or use `@keyframes`: transitions pick up from the current value, keyframes restart from zero.
+4. **One batch, one frame.** Insert all items of a batch together and stagger with `transition-delay` in whole `--motion-stagger-step` multiples, inside the stagger cap. A visible item is already interactive.
+5. **Cap the stack.** A stack taller than the viewport is a finding. Show a fixed number and queue or collapse the rest; the product chooses the number (starting point: what fits in half the viewport) [inferred, not from a source].
+6. **Reduced motion.** Space still changes, in one frame; opacity may fade.
+
+**Prove it** with the stack check in [PROBE_STACK.md](../../../docs/PROBE_STACK.md): no sibling jumps and no sibling restarts when an item is added or removed mid-motion.
+
 Studies indexed for the notes added after v1.0.0: [K56], [K57], [K58], [K59], [K60], [K61], [K62], [K63], [K64].
