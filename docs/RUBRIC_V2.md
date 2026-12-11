@@ -21,7 +21,7 @@ Groups never add up. **N** decides who wins. **E** and **K** are reported with t
 | 02 drawer | V7 Interruptible: open then close at once, no jump | probe 80 ms | N |
 | 02, 04 | V8 Transitions or springs, no `@keyframes`, for repeatable motion | grep | N |
 | 02, 03 | V9 Exit duration is not longer than entrance | CSS read | N |
-| 03 toasts | V10 Stack check E1 to E3 (see `docs/PROBE_STACK.md`) | probe `--stack` | N |
+| 03 toasts | V10 Stack check E1 to E3 (see `docs/PROBE_STACK.md`, `NOT_IMPLEMENTED`) | code read until `probe --stack` is implemented | N |
 | 03 toasts | V11 Whole batch inside 500 ms and every toast interactive | computed from CSS and JS | N |
 | 03 toasts | V12 Exit not staggered in reverse | code read | E |
 | 04 save | V13 Double click saves once | script: two clicks, count `save()` calls | N |

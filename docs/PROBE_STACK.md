@@ -1,8 +1,10 @@
 # Probe specification: stack check
 
+Status: `NOT_IMPLEMENTED`. This document is a specification only; `--stack` does not exist in `skills/kinetia/scripts/interrupt_probe.mjs`. Until it is implemented and tested, verify stack rules by code read.
+
 Purpose: fail a stack (toasts, chips, rows) whose siblings jump or restart when an item is added or removed during motion. The current interruption check treats a second trigger as a reversal of one target; for a stack it measures only the first element and does not say what moved.
 
-## Run
+## Planned CLI (`NOT_IMPLEMENTED`)
 
 `node skills/kinetia/scripts/interrupt_probe.mjs --stack --url <page> --trigger <add selector> --item <item selector> [--remove <remove selector or auto>] [--runs 3] [--rtl] [--out stack.json]`
 
