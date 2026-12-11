@@ -11,11 +11,25 @@ Use these names in every project. Copy the template file that fits the stack; do
 | Gap between siblings in a stagger | `--motion-stagger-step` | `motionDurations.staggerStep` | 30 ms |
 | Whole stagger budget (default, not a ban) | `--motion-stagger-cap` | `motionDurations.staggerCap` | 500 ms |
 | Entering, settling | `--motion-ease-out` | `motionEase.out` | `cubic-bezier(0.23, 1, 0.32, 1)` |
+| Leaving the screen, accelerating away | `--motion-ease-in` | `motionEase.easeIn` | `cubic-bezier(0.42, 0, 1, 1)` |
 | Moving between two on-screen places | `--motion-ease-in-out` | `motionEase.inOut` | `cubic-bezier(0.77, 0, 0.175, 1)` |
 | Horizontal direction | `--motion-dir` | `motionDir` | `1` LTR, `-1` RTL |
 | Distance multiplier | `--motion-travel` | `useReducedMotion()` | `1`, or `0` under reduced motion |
 
 Templates: [motion-tokens.css](../assets/motion-tokens.css), [motion-tokens.ts](../assets/motion-tokens.ts), [motion-tokens.kt](../assets/motion-tokens.kt) and [motion-tokens.dart](../assets/motion-tokens.dart). The Kotlin object is `MotionDurations` / `MotionEase` / `MotionSprings`. The Dart classes use the same names. `tools/check_repo.mjs` compares all four files.
+
+## Which easing
+
+The choice depends on the motion's role. It is not one rule for everything.
+
+| Role | Curve | Duration |
+|---|---|---|
+| Entering, settling, press and release feedback, hover | ease-out | its token |
+| Leaving the screen or fading out of use (an exit) | ease-in | one token shorter than the entrance (`slow` → `base`, `base` → `fast`, `fast` stays `fast`) |
+| Moving between two on-screen places, or leaving but staying nearby and callable back (side panel, drawer) | ease-in-out | its token |
+| Released by a finger | spring with the release velocity | a preset below |
+
+Never ease in a response to input (a tap, press, hover or open): its slow start reads as lag. An exit may use ease-in because the user has already moved on. The ease-in curve is Apple's Core Animation `easeIn`, the same curve Shopify Polaris uses; Material's accelerate curves are close to it. Provenia has no ease-in token yet; if it adds one with other numbers, use theirs. The TypeScript, Kotlin and Dart name is `easeIn`, because `in` is a reserved word in Kotlin and Dart.
 
 ## Rules the templates encode
 
