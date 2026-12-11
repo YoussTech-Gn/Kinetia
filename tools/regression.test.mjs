@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 function fixture(t) {
   const cwd = mkdtempSync(join(tmpdir(), "kinetia review "));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
-  for (const path of ["skills/kinetia", "tools", "CHANGELOG.md", "CREDITS.md", "THIRD_PARTY_NOTICES.md", "docs/RESEARCH_LOG.md",
+  for (const path of ["skills/kinetia", "tools", "CHANGELOG.md", "CREDITS.md", "THIRD_PARTY_NOTICES.md", "docs/RESEARCH_LOG.md", "docs/PROBE_STACK.md",
     "evals/run_tasks.mjs", "evals/run_triggers.mjs", "evals/sibling-descriptions.json", "evals/triggers.json"]) {
     const dest = join(cwd, path);
     mkdirSync(dirname(dest), { recursive: true });
