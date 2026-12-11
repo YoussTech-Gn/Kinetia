@@ -1,0 +1,224 @@
+{
+  "generatedAt": "2026-12-11T18:10:45.450Z",
+  "environment": "Desktop Chromium (Playwright headless), 960x640, animation scale 1.0, 60 fps CFR H.264",
+  "results": [
+    {
+      "group": "drawers",
+      "id": "R01",
+      "status": "PASS",
+      "durationS": 5.817,
+      "fps": "60/1",
+      "nbFrames": 349,
+      "capturedFrames": 108,
+      "bytes": 61658,
+      "pageErrors": []
+    },
+    {
+      "group": "drawers",
+      "id": "R02",
+      "status": "PASS",
+      "durationS": 5.567,
+      "fps": "60/1",
+      "nbFrames": 334,
+      "capturedFrames": 96,
+      "bytes": 60818,
+      "pageErrors": []
+    },
+    {
+      "group": "drawers",
+      "id": "R14",
+      "status": "PASS",
+      "durationS": 5.5,
+      "fps": "60/1",
+      "nbFrames": 330,
+      "capturedFrames": 88,
+      "bytes": 58830,
+      "pageErrors": []
+    },
+    {
+      "group": "toasts",
+      "id": "R03",
+      "status": "PASS",
+      "durationS": 5.05,
+      "fps": "60/1",
+      "nbFrames": 303,
+      "capturedFrames": 93,
+      "bytes": 182647,
+      "pageErrors": []
+    },
+    {
+      "group": "toasts",
+      "id": "R04",
+      "status": "PASS",
+      "durationS": 5.367,
+      "fps": "60/1",
+      "nbFrames": 322,
+      "capturedFrames": 149,
+      "bytes": 171649,
+      "pageErrors": []
+    },
+    {
+      "group": "toasts",
+      "id": "R09",
+      "status": "PASS",
+      "durationS": 5.367,
+      "fps": "60/1",
+      "nbFrames": 322,
+      "capturedFrames": 110,
+      "bytes": 250726,
+      "pageErrors": []
+    },
+    {
+      "group": "dropdowns",
+      "id": "R07",
+      "status": "PASS",
+      "durationS": 5.633,
+      "fps": "60/1",
+      "nbFrames": 338,
+      "capturedFrames": 71,
+      "bytes": 53014,
+      "pageErrors": []
+    },
+    {
+      "group": "dropdowns",
+      "id": "R11",
+      "status": "PASS",
+      "durationS": 5.667,
+      "fps": "60/1",
+      "nbFrames": 340,
+      "capturedFrames": 89,
+      "bytes": 52729,
+      "pageErrors": []
+    },
+    {
+      "group": "dropdowns",
+      "id": "R12",
+      "status": "PASS",
+      "durationS": 5.683,
+      "fps": "60/1",
+      "nbFrames": 341,
+      "capturedFrames": 94,
+      "bytes": 59291,
+      "pageErrors": []
+    },
+    {
+      "group": "save-buttons",
+      "id": "R08",
+      "status": "PASS",
+      "durationS": 6,
+      "fps": "60/1",
+      "nbFrames": 360,
+      "capturedFrames": 181,
+      "bytes": 42624,
+      "pageErrors": []
+    },
+    {
+      "group": "save-buttons",
+      "id": "R10",
+      "status": "PASS",
+      "durationS": 6,
+      "fps": "60/1",
+      "nbFrames": 360,
+      "capturedFrames": 215,
+      "bytes": 48651,
+      "pageErrors": []
+    },
+    {
+      "group": "save-buttons",
+      "id": "R15",
+      "status": "PASS",
+      "durationS": 6,
+      "fps": "60/1",
+      "nbFrames": 360,
+      "capturedFrames": 189,
+      "bytes": 50029,
+      "pageErrors": []
+    }
+  ],
+  "sheets": [
+    {
+      "sheet": "sheet-drawers.png",
+      "items": [
+        "R01",
+        "R02",
+        "R14"
+      ],
+      "sampleTimesS": [
+        0,
+        0.7,
+        1.4,
+        2.1,
+        2.8,
+        3.5,
+        4.2,
+        4.9
+      ],
+      "ok": true,
+      "rows": 3,
+      "bytes": 47781
+    },
+    {
+      "sheet": "sheet-toasts.png",
+      "items": [
+        "R03",
+        "R04",
+        "R09"
+      ],
+      "sampleTimesS": [
+        0,
+        0.7,
+        1.4,
+        2.1,
+        2.8,
+        3.5,
+        4.2,
+        4.9
+      ],
+      "ok": true,
+      "rows": 3,
+      "bytes": 138050
+    },
+    {
+      "sheet": "sheet-dropdowns.png",
+      "items": [
+        "R07",
+        "R11",
+        "R12"
+      ],
+      "sampleTimesS": [
+        0,
+        0.7,
+        1.4,
+        2.1,
+        2.8,
+        3.5,
+        4.2,
+        4.9
+      ],
+      "ok": true,
+      "rows": 3,
+      "bytes": 48077
+    },
+    {
+      "sheet": "sheet-save-buttons.png",
+      "items": [
+        "R08",
+        "R10",
+        "R15"
+      ],
+      "sampleTimesS": [
+        0,
+        0.7,
+        1.4,
+        2.1,
+        2.8,
+        3.5,
+        4.2,
+        4.9
+      ],
+      "ok": true,
+      "rows": 3,
+      "bytes": 51394
+    }
+  ]
+}
