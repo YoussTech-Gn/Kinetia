@@ -58,4 +58,4 @@ Rules from a user or a brief are checked against the sources above before they a
 
 ## 5. Report
 
-For each finding: screen, element, what the user does, what happens, what should happen, the rule above it breaks, and the fix. Fix the cause in the shared component when one exists, so every screen gets it.
+For each finding: screen, element, what the user does, what happens, what should happen, the rule above it breaks, and the fix. Fix the cause in the shared component when one exists, so every screen gets it. Present the findings in the table of [review.md](review.md).
