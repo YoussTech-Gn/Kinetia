@@ -133,4 +133,12 @@ The Implement step points here for web. The cells below were moved unchanged fro
 | Scroll-linked | `animation-timeline` inside `@supports` |
 | Gesture with release velocity | Motion drag, or Pointer Events + WAAPI |
 
+## Pointer drag and release
+
+- On `pointerdown`, call `setPointerCapture` so the drag continues outside the element. End on `pointerup` and on `pointercancel`; both must settle to a valid state.
+- Set `touch-action` to the axis the browser may keep: `pan-y` for a horizontal drag, `pan-x` for a vertical one, so scrolling across the element still works.
+- Measure release velocity from the last 100 ms of moves, not from the whole drag [own heuristic, unverified].
+- Use the same commit order, fling threshold and edge resistance as [mobile.md](mobile.md#release-thresholds-starting-values), with units converted to pixels per second.
+- Settle with the transition or spring from the current position; never jump.
+
 Studies indexed for the notes added after v1.0.0: [K56], [K57], [K58], [K59], [K60], [K61], [K62], [K63], [K64].
