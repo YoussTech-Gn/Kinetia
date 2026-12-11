@@ -135,6 +135,13 @@ On 2026-12-04 the core [shorthand rule](https://stylelint.io/user-guide/rules/de
 - **Decision:** Kinetia 2.0 adds `references/compose.md` and `references/flutter.md` as adapters, with kt and dart token files. SwiftUI is out of scope for 2.0. Adapters decide which smallest API fits the motion and state its lifecycle; they add no new shared numbers.
 - **Consequences:** Token parity is enforced across css, ts, kt and dart. The `SKILL.md` description mentions Compose and Flutter only if the round3 trigger run passes (D-16). SwiftUI work needs a new decision.
 
+## D-25 · `UNVALIDATED` never hides or downgrades evidence · ACCEPTED
+
+- **Status:** ACCEPTED
+- **Date:** 2026-12-11
+- **Decision:** A check whose status is UNVALIDATED must never hide or downgrade evidence; the evidence stays visible next to the status.
+- **Consequences:** `Verified` is written as `UNVALIDATED (evidence: <level>)` (for example `UNVALIDATED (evidence: PARTIAL)`), as specified in `skills/kinetia/references/spec-record.md`. Only a person approving the Intent clears `UNVALIDATED`.
+
 ## D-26 · Layer 2 runs do not share a temp parent · ACCEPTED
 
 - **Status:** ACCEPTED
