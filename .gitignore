@@ -4,3 +4,7 @@ result.json
 evidence.json
 .promptfoo/
 evals/results/raw/
+evals/results/**/key.json
+evals/results/**/*key*.json
+*.pem
+*.key
