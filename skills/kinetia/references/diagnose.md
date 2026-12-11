@@ -33,3 +33,17 @@ Record the trigger, starting state, expected destination and actual result befor
 3. Resize or rotate during motion. Verify the new bounds, attachment and hit targets. Repeat in RTL.
 4. Enable reduced motion, restart if the runtime reads it at launch [K35], and repeat. Confirm that meaning and controls survive.
 5. Change one cause and replay the same sequence. Save observations separately from hypotheses. Mark missing runs `NOT_TESTED` and report any remaining failure.
+
+## Performance ladder
+
+Use it when motion exists and stutters. Go in order; stop at the first step that explains it, change one thing, then repeat the same recording.
+
+1. **Reproduce on the target build.** Debug builds and dev servers are slower than release; a stutter seen only there is `PARTIAL` evidence.
+2. **Measure, do not feel.** Record the run (L4) or take a performance trace. Note frame intervals against the table in [physics.md](physics.md#frame-intervals).
+3. **Name what animates.** `transform` and `opacity` are cheap; layout and paint properties are not.
+4. **Check the other thread.** During the motion, is JavaScript (or the main thread) busy with a rerender, a layout read or a timer? The animation must not wait for it.
+5. **Cut the work.** Fewer animated items, smaller layers, no blur or large shadows animating, no `will-change` left on.
+6. **Move it off the busy thread.** Compositor properties on web; UI-thread worklets on React Native.
+7. **Repeat the recording** with the same trigger and viewport and compare. A different repro is not evidence.
+
+This ladder is Kinetia's own ordering from general practice; it is not copied from another skill.
