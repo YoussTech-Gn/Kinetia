@@ -72,6 +72,10 @@ Show the records to the user with the code, as code blocks in the final answer, 
 
 Implement: choose the tool for the need in `references/web.md` (web) or `references/mobile.md` (Expo). Do not guess an API from memory.
 
+**Craft and easing:** entering, settling and press use ease-out; only an element leaving the screen uses ease-in, one duration token shorter than its entrance ([tokens.md](references/tokens.md)). Small rules: `references/craft.md`. Several elements: `references/choreography.md`. Drag release and haptics: `references/mobile.md`.
+
+Report findings with `references/review.md`. Save a user's corrections only through `references/taste-capture.md`.
+
 - Reduced motion: remove travel, keep meaning. CSS: multiply distances by `--motion-travel`. Motion and Reanimated: `useReducedMotion()`. GSAP: `gsap.matchMedia()`.
 - Horizontal motion multiplies by `--motion-dir` (web) or `motionDir` (React Native).
 - Non-Baseline CSS goes inside `@supports` with a fallback that still opens and closes cleanly.
