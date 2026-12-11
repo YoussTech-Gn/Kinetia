@@ -17,3 +17,22 @@ Counts are warnings until they are measured on more than the fixture. A warning 
 Anything the code does that `Allowed` does not name is a tell, including a device that the table would otherwise excuse. See [intent.md](intent.md).
 
 The linter cannot read a Spec Record. It treats every infinite pulse and every overshoot as a warning. The allow comment is the only machine-readable exception for overshoot. A waiting loader still needs a person to mark it as not slop in the audit report.
+
+## Severity and machine output
+
+| Rule id | Finds | Severity | Level |
+|---|---|---|---|
+| `ban-transition-all` | `transition: all` and `transition-all` | CRITICAL | L1 |
+| `ban-hidden-by-transform` | closed element hidden by transform alone | CRITICAL | L1 (probe confirms, L2) |
+| `slop-infinite-pulse` | an infinite pulse on utility UI | HIGH | L1 |
+| `slop-bounce-utility` | spring overshoot on utility UI not named in `Allowed:` | HIGH | L1 |
+| `craft-scale-zero` | growth from `scale(0)` | HIGH | L1 |
+| `slop-blur-spread` | blur transitions on 3 or more components | MEDIUM | L1 |
+| `slop-hover-scale` | hover scale on 3 or more elements | MEDIUM | L1 |
+| `slop-stagger-spam` | staggers on 2 or more lists | MEDIUM | L1 |
+| `slop-uniform-fade` | 4 or more identical fade-ins | MEDIUM | L1 |
+| `slop-mount-static-text` | motion on mount for static text | MEDIUM | L1 |
+| `craft-hover-needs-media` | hover style outside `(hover: hover)` | MEDIUM | L1 |
+| `slop-bare-ease` | the bare `ease` keyword | MEDIUM | L1 |
+
+Output: JSON array of `{ ruleId, severity, file, line, message, level }`, and SARIF with CRITICAL as `error`, HIGH as `warning`, MEDIUM as `note`. Exit code 1 only on CRITICAL, so taste never fails CI; `--strict` also fails on HIGH. With `--probe probe.json` the report adds the probe's checks as rows with level `L2`. The editing hook prints at most five findings for the changed file and never blocks. Thresholds are the counts in the table (starting values).
