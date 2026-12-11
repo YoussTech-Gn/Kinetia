@@ -39,6 +39,18 @@ For direct manipulation use Gesture Handler and a shared value. Follow the insta
 - On release, select the destination from the current position and velocity. For an offset measured in points, use `offset.value = withSpring(target, { ...motionSprings.ui, velocity })` [K34]. Convert velocity to the same units and sign as the offset. Use damping, stiffness and mass together. Omit duration and dampingRatio from that preset.
 - On cancellation, settle to a valid state. Ignore stale completion callbacks after reversal. A second press must not duplicate a pending action.
 
+## Release thresholds (starting values)
+
+Decide on release in this order, then settle with the spring from the section above.
+
+1. Movement below the touch slop (about 8 dp [K48]) was a tap. Do nothing.
+2. If the release velocity (measured over the last 100 ms or so) is above the fling threshold, the direction decides: toward the destination commits, away returns, whatever the distance. Start near 500 points per second [K82] and tune on a device. Do not mix this with the 0.11 px/ms figure in the same source: that one is an average over the whole swipe, a different measure.
+3. Otherwise commit if the element passed about half of its travel [K49].
+
+Past the end of the travel, resist instead of stopping hard: `shown = (1 − 1 ÷ (overshoot × 0.55 ÷ size + 1)) × size`, where `overshoot` is the finger distance beyond the edge and `size` is the container size on that axis [K82]. Release springs back with the release velocity.
+
+These values are not measured facts. Test with a real finger: a slow drag past half, a short fast flick, a long slow drag under half, a fast flick backwards. Without that run they are `NOT_TESTED`.
+
 ## Reuse before building
 
 Check these before writing a sheet, swipe row or drag by hand. Verify each one against the project's versions; the facts below were checked on 2026-12-04.
