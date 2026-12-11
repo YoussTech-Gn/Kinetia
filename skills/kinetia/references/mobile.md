@@ -51,6 +51,14 @@ Past the end of the travel, resist instead of stopping hard: `shown = (1 âˆ’ 1 Ã
 
 These values are not measured facts. Test with a real finger: a slow drag past half, a short fast flick, a long slow drag under half, a fast flick backwards. Without that run they are `NOT_TESTED`.
 
+## Haptics
+
+- A haptic completes a motion; it is never the only signal [K84]. Keep the visual and the label; keep it short, one discrete event at a time [K84].
+- Fire it at the moment of commit: threshold crossed, snap into place, toggle flips. One haptic per event, none during a continuous drag.
+- Use the project's installed haptics API. If there is none, ask before adding a dependency, and check the current Expo documentation first; this skill does not name a package.
+- Respect the system setting. Haptics are independent of reduced motion: with reduced motion on, travel goes and the haptic can stay.
+- A haptic on the emulator cannot be felt: mark it `NOT_TESTED` unless a real device was used.
+
 ## Reuse before building
 
 Check these before writing a sheet, swipe row or drag by hand. Verify each one against the project's versions; the facts below were checked on 2026-12-04.
