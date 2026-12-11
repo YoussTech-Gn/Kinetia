@@ -40,7 +40,7 @@ Groups never add up. **N** decides who wins. **E** and **K** are reported with t
 ## Rules
 
 - Code read items need file:line. A yes without evidence is a no. NOT_RUN stays NOT_RUN and is never counted as no.
-- Not in the rubric on purpose: "no ease-in" (Kinetia keeps ease-in for exits, D-26) and press duration (Kinetia 90 ms, the other skill 100 to 160 ms).
+- Not in the rubric on purpose: "no ease-in" (Kinetia keeps ease-in for exits, D-27) and press duration (Kinetia 90 ms, the other skill 100 to 160 ms).
 - Three runs per cell before any claim. A gap smaller than the run-to-run range is a tie.
 - Phase 1 used one run per cell and Q2 returned NOT_RUN for the save button and the sheet. Fix those with V13, V14 and V18 to V21 before the next run.
 - The scorer is a separate session that never sees which arm made which output.
