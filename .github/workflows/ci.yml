@@ -1,7 +1,7 @@
 name: ci
 on:
   push:
-    branches: [main, 'day-*/**']
+    branches: [main, 'day-*/**', 'kinetia-2.0*']
   pull_request:
   workflow_dispatch: # repeated probe trials (plan day 10)
 jobs:
@@ -15,6 +15,13 @@ jobs:
       - name: Repo consistency (links, anchors, source IDs, version, token parity, eval shape)
         run: node tools/check_repo.mjs
 
+      # The regression and gesture tests need Stylelint and Chromium, so both install first.
+      - name: Install fixture tooling (Stylelint and plugins, Playwright)
+        working-directory: skills/kinetia/scripts
+        run: npm ci
+      - name: Install Chromium for the browser tests
+        working-directory: skills/kinetia/scripts
+        run: npx playwright install --with-deps chromium
       - name: Regression tests
         run: node --test tools/regression.test.mjs
       - name: Install ffmpeg for the recording analyzer
@@ -24,15 +31,12 @@ jobs:
       - name: Probe unit tests (no browser needed)
         if: hashFiles('tools/interrupt_probe.test.mjs') != ''
         run: node --test tools/interrupt_probe.test.mjs
-      - name: Install fixture tooling (Stylelint and plugins, Playwright)
-        working-directory: skills/kinetia/scripts
-        run: npm ci
+      - name: Slop checker, taste, review format and Android recorder tests
+        run: node --test tools/slop_check.test.mjs tools/taste.test.mjs tools/review_format.test.mjs tools/record_android.test.mjs
+      - name: Gesture release test (Chromium)
+        run: node --test tools/gesture_release.test.mjs
       - name: Stylelint passes good-motion and FAILS bad-motion (inverted check)
         run: node tools/run_fixture_checks.mjs --lint
-      - name: Install Chromium for the browser probe
-        if: hashFiles('skills/kinetia/scripts/interrupt_probe.mjs') != ''
-        working-directory: skills/kinetia/scripts
-        run: npx playwright install --with-deps chromium
       - name: Probe both fixtures (reduced motion, interruption, RTL direction; 3 runs each)
         if: hashFiles('skills/kinetia/scripts/interrupt_probe.mjs') != ''
         run: node tools/run_fixture_checks.mjs --probe

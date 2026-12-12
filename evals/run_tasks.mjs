@@ -12,7 +12,7 @@
 //   answer.md  (the agent's final message)   project/  (the project after the run)   run.json  (metadata)
 // The agent may only read and edit files (no shell), the same in both modes.
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join, relative, resolve } from "node:path";
+import { dirname, join, relative, parse, resolve } from "node:path";
 import { homedir, tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -150,7 +150,9 @@ export function visibleListing(work) {
 
 export function chooseFenceBase() {
   const candidates = [];
-  if (process.platform === "win32") candidates.push("<EVAL_ISOLATED_DIR>");
+  if (process.env.KINETIA_EVAL_DIR) candidates.push(resolve(process.env.KINETIA_EVAL_DIR));
+  // On Windows the temp dir sits under the user profile, whose .claude/skills would leak into a run.
+  if (process.platform === "win32") candidates.push(join(parse(tmpdir()).root, "kinetia-eval-tmp"));
   candidates.push(join(tmpdir(), "kinetia-eval-tmp"));
   const errors = [];
   for (const base of candidates) {
