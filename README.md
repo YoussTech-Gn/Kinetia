@@ -150,7 +150,7 @@ If Kinetia helped, star the repository or send one of the drafts in [docs/SHARIN
 
 ## Built on
 
-Kinetia is MIT. Its design draws on nine projects, credited in [CREDITS.md](CREDITS.md).
+Kinetia is MIT. Its design draws on 13 sources (eleven open projects and services, and two Apple references), credited in [CREDITS.md](CREDITS.md).
 
 ## License
 
