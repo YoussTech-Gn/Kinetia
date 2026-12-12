@@ -43,7 +43,7 @@ If motion stays, it must honor four principles:
 - **Origin:** it grows from, or travels to, the element that caused it (a menu from its button edge, also when flipped).
 - **Continuity:** the element is the same object from start to end; no cross-fading two copies when one can move.
 - **Momentum:** gestures keep the finger's velocity on release.
-- **Interruptibility:** any motion can be reversed mid-way from its current position. Prefer transitions and springs over paired `@keyframes`.
+- **Interruptibility:** any motion can be reversed mid-way from its current position. Repeatable feedback (shake, pulse, stacked items) uses transitions or WAAPI, never `@keyframes`; spinners are the exception.
 
 The decision is `animate`, `still` or `reduce`. Write it down.
 
