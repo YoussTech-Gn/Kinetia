@@ -6,10 +6,11 @@
 //   --hook: always 0 (never blocks; prints at most 5 findings)
 //   default: 1 only on CRITICAL findings, 0 otherwise
 //   --strict: 1 on CRITICAL or HIGH findings, 0 otherwise
-//   2 on bad CLI usage
+//   2 on bad CLI usage or an unreadable input file
 import { readFileSync } from "node:fs";
 import { basename, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { analyzeNative } from "./slop_native.mjs";
 
 const TEXT = /^(?:h[1-6]|p|li|span|label|blockquote|figcaption)$/i;
 const SEVERITY_RANK = { CRITICAL: 0, HIGH: 1, MEDIUM: 2 };
@@ -387,6 +388,14 @@ export function analyzeSource(text, filePath = "<input>") {
     }
   }
 
+  if (/\.[cm]?[jt]sx?$/i.test(file)) {
+    for (const { ruleId, severity, index, message } of analyzeNative(text)) {
+      const line = lineAt(text, index);
+      // The CSS pass also reads one-line object literals, so it can report the same defect.
+      if (!findings.some((f) => f.ruleId === ruleId && f.line === line)) push(ruleId, severity, line, message);
+    }
+  }
+
   return sortFindings(findings);
 }
 
@@ -537,12 +546,17 @@ if (isMain) {
     process.exit(2);
   }
 
-  const text = readFileSync(file, "utf8");
-  let findings = analyzeSource(text, file);
-  if (probePath) {
-    const probeData = JSON.parse(readFileSync(probePath, "utf8"));
-    findings = mergeProbe(findings, probeData, probePath);
-  }
+  const load = (path, parse = (raw) => raw) => {
+    try {
+      return parse(readFileSync(path, "utf8"));
+    } catch (error) {
+      console.error(`Cannot read ${path}: ${error.message}`);
+      // --hook never blocks an edit.
+      process.exit(hook ? 0 : 2);
+    }
+  };
+  let findings = analyzeSource(load(file), file);
+  if (probePath) findings = mergeProbe(findings, load(probePath, JSON.parse), probePath);
 
   if (hook) {
     const out = formatHookOutput(findings, 5);

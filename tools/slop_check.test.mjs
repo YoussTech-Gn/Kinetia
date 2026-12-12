@@ -112,3 +112,38 @@ test("CLI --hook and slop_hook.mjs print at most 5 findings and exit 0", () => {
 test("formatHookOutput returns empty string when there are no findings", () => {
   assert.equal(formatHookOutput([]), "");
 });
+
+test("React Native fixture: all four patterns are flagged and look-alikes are not", () => {
+  const found = analyzeSource(readFixture("slop-native.tsx"), "slop-native.tsx");
+  assert.deepEqual(found.map((f) => [f.ruleId, f.line]), [
+    ["ban-transition-all", 10],
+    ["slop-infinite-pulse", 7],
+    ["slop-bounce-utility", 8],
+    ["craft-scale-zero", 11],
+  ]);
+  assert.deepEqual(analyzeSource(readFixture("good-native.tsx"), "good-native.tsx"), []);
+});
+
+test("React Native variants: reps 0, shared spring config, scale shared value", () => {
+  const source = [
+    "v.value = withRepeat(withSequence(withTiming(1), withTiming(0)), 0);",
+    "const spring = { damping: 4 };",
+    "const cardScale = useSharedValue(0);",
+    "v.value = withSpring(1, spring);",
+  ].join("\n");
+  assert.deepEqual(analyzeSource(source, "a.ts").map((f) => f.ruleId).sort(), [
+    "craft-scale-zero",
+    "slop-bounce-utility",
+    "slop-infinite-pulse",
+  ]);
+});
+
+test("CLI exits 2 with one line, not a stack trace, for an unreadable input", () => {
+  const cli = join(root, "tools/slop_check.mjs");
+  const good = join(root, "evals/fixtures/good-motion.html");
+  for (const args of [["no-such-file.tsx"], [good, "--probe", "no-such-probe.json"]]) {
+    const r = spawnSync(process.execPath, [cli, ...args], { encoding: "utf8" });
+    assert.equal(r.status, 2);
+    assert.match(r.stderr, /^Cannot read no-such-[^\n]+\n$/);
+  }
+});
