@@ -72,7 +72,7 @@ Show the records to the user with the code, as code blocks in the final answer, 
 
 Implement: choose the tool for the need in `references/web.md` (web) or `references/mobile.md` (Expo). Do not guess an API from memory.
 
-**Craft and easing:** entering, settling and press use ease-out; only an element leaving the screen uses ease-in, one duration token shorter than its entrance ([tokens.md](references/tokens.md)). Small rules: `references/craft.md`. Several elements: `references/choreography.md`. Drag release and haptics: `references/mobile.md`. Stacks and queues: adding or removing an item never restarts or jumps its siblings; see `references/web.md`.
+**Craft and easing:** entering, settling and press use ease-out; only an element leaving the screen uses ease-in, one duration token shorter than its entrance ([tokens.md](references/tokens.md)). Small rules: `references/craft.md`. Several elements: `references/choreography.md`. Drag release and haptics: `references/mobile.md`. Stacks and queues: adding or removing an item never restarts or jumps its siblings, exits start together and finish sooner than entrances, and no visible item waits in a queue; see `references/web.md`.
 
 Report findings with `references/review.md`. Save a user's corrections only through `references/taste-capture.md`.
 
