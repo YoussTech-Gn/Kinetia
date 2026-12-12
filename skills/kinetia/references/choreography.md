@@ -2,6 +2,8 @@
 
 Use this only when more than one element moves for one cause. One element needs no choreography, and `still` stays valid.
 
+The usual mistake is adding a delay per item and animating the container and its children. Cut movers first, then run what is left together.
+
 ## Roles
 
 Give each element one role before you write timing.
