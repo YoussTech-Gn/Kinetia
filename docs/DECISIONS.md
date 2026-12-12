@@ -156,3 +156,11 @@ On 2026-12-04 the core [shorthand rule](https://stylelint.io/user-guide/rules/de
 - **Why:** the benchmark (2026-12-10) found a contradiction: `interaction.md` taught ease-in for exits [K50] while the token contract had no ease-in curve. One public motion skill bans ease-in in product UI [K82]. The maintainer decided on 2026-12-10 not to copy the ban: some motions need ease-in and some need ease-out, so the rule depends on the motion's role.
 - **Effect:** new token `--motion-ease-in` / `motionEase.easeIn` = `cubic-bezier(0.42, 0, 1, 1)`, Apple's Core Animation `easeIn` curve, chosen by the maintainer on 2026-12-10 for an Apple-like premium feel. Progress of the distance at 25 / 50 / 75 / 90% of the duration: 9.3 / 31.5 / 62.2 / 83.9 (computed by Gemini). Provenia has no ease-in token and is read-only here, so the token is proposed upstream in `docs/upstream/` and Kinetia carries it until Provenia answers. If Provenia picks another curve, Kinetia follows it. Not yet seen on a device.
 - **Rejected:** the point-mirror curve `(0.68, 0, 0.77, 0)` (3.4% progress at mid-exit, measured); "no ease-in in UI" [K82] (an element that leaves while decelerating looks stuck); "exit uses ease-out only" (needs no new token, but the maintainer chose to keep ease-in).
+
+## D-28 · RUBRIC_V2 V1 stays; the skill changes to match it · ACCEPTED
+
+- **Status:** ACCEPTED
+- **Date:** 2026-12-12
+- **Context:** In the blind Phase 2 competitor run (`docs/LEARN_FROM_EMIL.md`), Kinetia's `03-toasts` output followed `references/web.md` rule 1 and `SKILL.md` default 2 by animating `grid-template-rows: 0fr → 1fr` on toast wrappers, which failed `RUBRIC_V2` V1 (no animated layout property). The skill and the rubric disagreed.
+- **Decision:** `RUBRIC_V2` V1 stays unchanged; Kinetia's skill text changes to match it. Sibling movement in stacks and queues uses FLIP on `transform`, while `grid-template-rows: 0fr → 1fr` or `interpolate-size` (inside `@supports`) is reserved for a single disclosure only.
+- **Consequences:** `docs/RUBRIC_V2.md` V1 is kept as-is. `skills/kinetia/SKILL.md` and `skills/kinetia/references/web.md` are updated via D1 from `docs/LEARN_FROM_EMIL.md`.
