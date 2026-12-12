@@ -27,4 +27,6 @@ Give each element one role before you write timing.
 - The control the user touched still answers on the press token, whatever the sequence does later.
 - "Every screen needs three layers" is not a rule here. Use the layer idea only to audit a screen that already moves: name the lead; if you cannot, the motion has no purpose.
 
+Before code, list every moving element with start and duration. If the last one ends after the cap, shorten, group or cut, and write the number in `Expect:`. A queue does not count as meeting the cap.
+
 Write the roles into the Spec Record's `Intent:` line, and list each moving element with its role in the final answer.
