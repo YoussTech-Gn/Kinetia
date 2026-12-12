@@ -149,11 +149,11 @@ An item that enters or leaves a stack also moves every sibling. That move is par
 
 **Rules**
 
-1. **Space is animated.** Wrap each item. Animate the wrapper's size from zero on entry and back to zero on exit (`grid-template-rows: 0fr → 1fr` with a clipped child, as in the fold recipe above), or animate siblings with FLIP: measure before and after, then transition `transform` from the difference to zero.
-2. **Exit order.** Fade the item, collapse its space, remove it on `transitionend` for the size property, with a timeout fallback (a canceled transition sends no event).
+1. Siblings move by FLIP: measure before and after the change, then transition `transform` from the difference to zero. Do not animate the item's height or grid rows in a stack.
+2. An item leaving frees its space at the start of its exit. Fade and gap closing run together, and the whole exit is shorter than the entrance.
 3. **Retarget, never restart.** Adding or dismissing an item while another is moving only changes target values. Do not recreate elements, re-add the entering class, or use `@keyframes`: transitions pick up from the current value, keyframes restart from zero.
 4. **One batch, one frame.** Insert all items of a batch together and stagger with `transition-delay` in whole `--motion-stagger-step` multiples, inside the stagger cap. A visible item is already interactive.
-5. **Cap the stack.** A stack taller than the viewport is a finding. Show a fixed number and queue or collapse the rest; the product chooses the number (starting point: what fits in half the viewport) [inferred, not from a source].
+5. Never queue a visible item. If the stack would pass the viewport, fold the overflow into one "+N" item that appears with the batch.
 6. **Reduced motion.** Space still changes, in one frame; opacity may fade.
 
 **Prove it** by code read (the automated stack probe is `NOT_IMPLEMENTED`): verify that sibling space is animated on add/remove, mid-motion changes retarget without jumping or restarting siblings, remaining items settle within the declared duration plus stagger budget, and reduced motion collapses travel to one frame.

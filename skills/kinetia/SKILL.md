@@ -91,7 +91,7 @@ Report findings with `references/review.md`. Save a user's corrections only thro
 **Defaults (allowed to break, with a reason written in the Spec Record):**
 
 1. Total stagger ≤ 500 ms. Skip the stagger for fewer than two items. Otherwise use `gap ≤ (500 − item duration) ÷ (count − 1)`. If one item exceeds the budget, shorten it or document the exception.
-2. Animate `transform` and `opacity`. For height, use `grid-template-rows: 0fr → 1fr`, or `interpolate-size` inside `@supports`.
+2. Animate `transform` and `opacity`. Move an item's siblings with FLIP, never by animating size. Use `grid-template-rows: 0fr → 1fr` or `interpolate-size` (inside `@supports`) for one disclosure only.
 3. Repeated actions (typing, keyboard navigation) get ≤ 150 ms or no motion.
 
 ## 6. Prove
